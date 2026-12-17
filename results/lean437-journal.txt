@@ -1,0 +1,40 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+200a386ae9fc38ef72bb4cda1adf76b016e13d7037780c8d65fb3e27f7af9240 sources.sha256
+10c436d3ce080d1609299c0b07e17d32b0509967381893fa7e25af8cf891ac48 JournalProblem.lean
+00018b2c99203fb8b40751fb4999f5e501f44dd7d5a0a8b91973928c1e394a1d JournalAudit.lean
+Compiled JournalProblem.lean in problem
+b4d19dd51f53fbf143efbca34411f4abeba4bc741994bbcb221662517c983d29  journal-spec.ndjson  (180914563 bytes)
+journal-spec.ndjson has 3126253 expressions and 34497 declarations.
+Declaration counts {'axiom': 3, 'ctors': 914, 'def': 7520, 'opaque': 2, 'quot': 4, 'recs': 833, 'thm': 24390, 'types': 831}
+Axioms propext Classical.choice Quot.sound
+Compiled Question.lean in problem
+4b3d3368e70c595f22bf94d1bc8d4a197122674e755127ac12d571d91da9f34c  question.ndjson  (180914931 bytes)
+Exact prefix of question.ndjson matches journal-spec.ndjson (180914563 bytes).
+Compiled JournalAudit.lean in solution
+JournalAudit.verified : Journal.Finite ∧ Sharp
+'JournalAudit.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+737a330bca325f90adbd996523b2f2f299b2e2510c7407baa701ab266e501bc5  journal-proof.ndjson  (512467534 bytes)
+Exact prefix of journal-proof.ndjson matches journal-spec.ndjson (180914563 bytes).
+Exact theorem type JournalAudit.verified : (Journal.Finite ∧ Journal.Sharp)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 36 requested project constants from 3 modules.
+journal-proof.ndjson has 9165888 expressions and 64567 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1175, 'def': 11747, 'opaque': 2, 'quot': 4, 'recs': 1083, 'thm': 49472, 'types': 1081}
+Axioms propext Classical.choice Quot.sound
+Single proof root reaches both graph identities and Stability.audited_source_model.
+Running con-ron
+con-ron: accepted 32751 declarations, 1 axioms justified by the solution journal-proof.ndjson (62309 declarations accepted) (--verified)
+con-ron: axiom JournalAudit.verified justified by the solution
+Running con-leche
+con-leche: accepted 32751 declarations, 1 axioms justified by the solution journal-proof.ndjson (62309 declarations accepted) (--verified)
+con-leche: axiom JournalAudit.verified justified by the solution
+Control removes the minus sign of MS (2.9) only in the separate problem.
+Compiled JournalProblem.lean in positive-disjoint
+Compiled Question.lean in positive-disjoint
+1dafeac6cf8908893a93754d153fad387449890b0e6ffcc98bc33d6fe14bf29d  different-sign.ndjson  (180914881 bytes)
+Running con-ron-negative
+con-ron: rejected: axiom JournalAudit.verified is not justified by the solution: its type reads Journal.MSForm, which the solution does not declare alike [at axiom JournalAudit.verified, fold position 32750] (--verified) t=214.833s
+Running con-leche-negative
+con-leche: invalid: axiom JournalAudit.verified is not justified by the solution: its type reads Journal.MSForm, which the solution does not declare alike [at axiom JournalAudit.verified, fold position 32750] (--verified) t=309.0s
+Both comparators rejected the changed disjoint exchange.
+Standalone journal verification succeeded in 1260.8 s.

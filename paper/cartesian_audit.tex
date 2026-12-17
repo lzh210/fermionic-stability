@@ -73,7 +73,7 @@ The kernel recomputes the inequalities for every supplied witness. The Python re
 
 The file \code{formal/JournalProblem.lean} imports only Mathlib. It takes \cite[Eq.~(2.2)]{MS} literally, forming the regular space by two successive completions of spans of simple tensors. It uses the alternating double sum in \cite[Eq.~(2.3)]{MS}, with the spectator obtained by complementing a two-valued label. The relative trimer has its own split in position and Fourier variables as in \cite[Eqs.~(2.7)--(2.15)]{CDFMT}.
 
-The comparison file \code{formal/JournalAudit.lean} proves equality of the particle energy graphs at the same parameter values. In particular it derives the product weight $W_4$ from the tensor spans. Its theorem \code{JournalAudit.verified} concludes \code{Journal.Finite} and \code{Journal.Sharp}, which use only the separate transcription. The first asserts integrability and reality of the exchange terms for every admissible decomposition, along with integrability of the regular and diagonal terms. The second gives the threshold, the comparison with both trimers, the lower bound and collapse. To check this comparison after the first source build, run
+\code{formal/JournalAudit.lean} derives $W_4$ from the tensor spans and identifies the energy graphs at identical parameters. Its theorem \code{JournalAudit.verified} proves two statements in this transcription. For every admissible split, \code{Journal.Finite} gives integrability of all terms and reality of each exchange integral. \code{Journal.Sharp} gives the threshold, the comparison with both trimers, the lower bound and collapse. After the first build run
 \begin{verbatim}
 python3 scripts/journal_verify.py --verification "$PWD/verification" \
     --work "$PWD/journal-check"
@@ -82,7 +82,7 @@ python3 scripts/journal_verify.py --verification "$PWD/verification" \
 \paragraph{Materials and preparation.}
 The supporting files include the Lean statements, proofs, verification scripts and rational arithmetic checks.
 \ifx\RepositoryURL\empty\else
-\par\noindent Source repository\quad\expandafter\url\expandafter{\RepositoryURL}\par\noindent
+\par\noindent Source repository\quad\expandafter\url\expandafter{\RepositoryURL}\quad\href{\RepositoryURL/releases/tag/v\SoftwareVersion}{v\SoftwareVersion}\par\noindent
 \fi
 OpenAI Codex was used extensively in deriving the mathematical argument, drafting the manuscript, writing the Lean proofs and computational checks, and auditing the results. The machine checks establish the formal propositions. Responsibility for their interpretation and the contents of the paper rests with the author.
 

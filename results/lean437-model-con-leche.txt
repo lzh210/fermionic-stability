@@ -1,32 +1,38 @@
 con-leche: reading challenge.ndjson
 con-leche: reading all.ndjson
-con-leche: checking: 64178 declarations on 12 workers t=1.4s
-con-leche: check 54407 (84%) t=16.8s busy=11/12
-con-leche: check 54515 (84%) t=31.8s busy=11/12
-con-leche: check 54626 (85%) t=47.1s busy=11/12
-con-leche: check 54737 (85%) t=62.4s busy=11/12
-con-leche: check 54855 (85%) t=77.5s busy=11/12
-con-leche: check 54966 (85%) t=93.1s busy=11/12
-con-leche: check 55080 (85%) t=108.5s busy=11/12
-con-leche: check 55191 (85%) t=123.8s busy=11/12
-con-leche: check 55305 (86%) t=139.4s busy=11/12
-con-leche: check 55422 (86%) t=154.8s busy=11/12
-con-leche: check 55533 (86%) t=170.2s busy=11/12
-con-leche: check 55644 (86%) t=185.8s busy=11/12
-con-leche: check 55755 (86%) t=200.9s busy=11/12
-con-leche: check 55869 (87%) t=216.2s busy=11/12
-con-leche: check 55980 (87%) t=231.3s busy=11/12
-con-leche: check 56091 (87%) t=246.7s busy=11/12
-con-leche: check done: 64178 declarations t=254.9s (check 253.4s)
-con-leche: done: parse 1.4s, check 253.4s, 12 workers t=254.9s
-con-leche: stats: phases: parse 1.4s (index 0.0s), check 253.4s
-con-leche: stats: check pool: 253.454s wall, 12 workers, 64178 records, busy 3032.706s (99.7%); tail 0.926s after the last start, 12 busy then, 2.482s worker-time in it (22.3%)
-con-leche: stats: peak RSS 4.91 GiB
-con-leche: checking: 34518 declarations on 12 workers t=255.7s
-con-leche: check done: 34518 declarations t=257.2s (check 1.5s)
-con-leche: done: parse 255.7s, check 1.5s, 12 workers t=257.2s
-con-leche: stats: phases: parse 255.7s (index 0.1s), check 1.5s
-con-leche: stats: check pool: 1.511s wall, 12 workers, 34518 records, busy 16.999s (93.7%); tail 0.100s after the last start, 12 busy then, 0.132s worker-time in it (10.9%)
-con-leche: stats: peak RSS 4.91 GiB
+con-leche: checking: 64178 declarations on 12 workers t=2.9s
+con-leche: check 54401 (84%) t=18.3s busy=11/12
+con-leche: check 54482 (84%) t=35.1s busy=11/12
+con-leche: check 54575 (85%) t=50.1s busy=11/12
+con-leche: check 54653 (85%) t=65.2s busy=11/12
+con-leche: check 54737 (85%) t=80.3s busy=11/12
+con-leche: check 54825 (85%) t=96.2s busy=11/12
+con-leche: check 54903 (85%) t=112.5s busy=11/12
+con-leche: check 54981 (85%) t=127.7s busy=11/12
+con-leche: check 55065 (85%) t=145.2s busy=11/12
+con-leche: check 55146 (85%) t=161.3s busy=11/12
+con-leche: check 55227 (86%) t=176.7s busy=11/12
+con-leche: check 55311 (86%) t=192.6s busy=11/12
+con-leche: check 55398 (86%) t=207.7s busy=11/12
+con-leche: check 55482 (86%) t=222.8s busy=11/12
+con-leche: check 55554 (86%) t=238.1s busy=11/12
+con-leche: check 55635 (86%) t=253.5s busy=11/12
+con-leche: check 55710 (86%) t=268.8s busy=11/12
+con-leche: check 55788 (86%) t=283.9s busy=11/12
+con-leche: check 55881 (87%) t=300.8s busy=11/12
+con-leche: check 55998 (87%) t=316.5s busy=11/12
+con-leche: check 56117 (87%) t=331.9s busy=11/12
+con-leche: check done: 64178 declarations t=338.0s (check 335.1s)
+con-leche: done: parse 2.9s, check 335.1s, 12 workers t=338.0s
+con-leche: stats: phases: parse 2.9s (index 0.0s), check 335.1s
+con-leche: stats: check pool: 335.145s wall, 12 workers, 64178 records, busy 4000.831s (99.4%); tail 1.941s after the last start, 12 busy then, 2.532s worker-time in it (10.8%)
+con-leche: stats: slowest checks: 10.646s theorem Stability.cell_heavy_005._proof_2 (#54363)
+con-leche: stats: peak RSS 5.25 GiB
+con-leche: checking: 34518 declarations on 12 workers t=339.0s
+con-leche: check done: 34518 declarations t=340.6s (check 1.5s)
+con-leche: done: parse 339.0s, check 1.5s, 12 workers t=340.6s
+con-leche: stats: phases: parse 339.0s (index 0.0s), check 1.5s
+con-leche: stats: check pool: 1.593s wall, 12 workers, 34518 records, busy 17.815s (93.1%); tail 0.113s after the last start, 12 busy then, 0.142s worker-time in it (10.4%)
+con-leche: stats: peak RSS 5.25 GiB
 con-leche: accepted 34518 declarations, 1 axioms justified by the solution all.ndjson (64178 declarations accepted) (--verified)
 con-leche: axiom Stability.audited_source_model justified by the solution

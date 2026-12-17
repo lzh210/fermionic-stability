@@ -1,19 +1,23 @@
 con-ron: reading challenge.ndjson
 con-ron: reading all.ndjson
-con-ron: parse done: 64178 fold records — the file's 64178, 0 built-in prelude records synthesised; store 9361714 expression, 3315 level, 381793 name nodes t=4.443s (parse 4.443s)
-con-ron: checking: 64178 declarations on 12 workers t=4.443s
-con-ron: check 54509 (84%) t=19.634s
-con-ron: check 54764 (85%) t=35.006s
-con-ron: check 55023 (85%) t=50.421s
-con-ron: check 55269 (86%) t=65.541s
-con-ron: check 55515 (86%) t=80.556s
-con-ron: check 55755 (86%) t=95.569s
-con-ron: check 56001 (87%) t=110.762s
-con-ron: check done: 64178 declarations t=120.155s (check 115.712s)
-con-ron: done: parse 4.443s, check 115.712s, 12 workers t=120.155s
-con-ron: parse done: 34518 fold records — the file's 34518, 0 built-in prelude records synthesised; store 9361714 expression, 3315 level, 381793 name nodes t=120.806s (parse 120.806s)
-con-ron: checking: 34518 declarations on 12 workers t=120.806s
-con-ron: check done: 34518 declarations t=121.623s (check 0.817s)
-con-ron: done: parse 120.806s, check 0.817s, 12 workers t=121.623s
+con-ron: parse done: 64178 fold records — the file's 64178, 0 built-in prelude records synthesised; store 9361714 expression, 3315 level, 381793 name nodes t=7.234s (parse 7.234s)
+con-ron: checking: 64178 declarations on 12 workers t=7.234s
+con-ron: check 54422 (84%) t=22.325s
+con-ron: check 54587 (85%) t=37.328s
+con-ron: check 54752 (85%) t=52.469s
+con-ron: check 54918 (85%) t=68.020s
+con-ron: check 55098 (85%) t=83.611s
+con-ron: check 55284 (86%) t=99.036s
+con-ron: check 55455 (86%) t=114.131s
+con-ron: check 55635 (86%) t=129.133s
+con-ron: check 55821 (86%) t=144.216s
+con-ron: check 55938 (87%) t=159.377s
+con-ron: check 56067 (87%) t=174.638s
+con-ron: check done: 64178 declarations t=183.870s (check 176.636s)
+con-ron: done: parse 7.234s, check 176.636s, 12 workers t=183.870s
+con-ron: parse done: 34518 fold records — the file's 34518, 0 built-in prelude records synthesised; store 9361714 expression, 3315 level, 381793 name nodes t=184.674s (parse 184.674s)
+con-ron: checking: 34518 declarations on 12 workers t=184.674s
+con-ron: check done: 34518 declarations t=185.493s (check 0.819s)
+con-ron: done: parse 184.674s, check 0.819s, 12 workers t=185.493s
 con-ron: accepted 34518 declarations, 1 axioms justified by the solution all.ndjson (64178 declarations accepted) (--verified)
 con-ron: axiom Stability.audited_source_model justified by the solution

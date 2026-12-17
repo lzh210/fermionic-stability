@@ -2,7 +2,7 @@
 
 **Zih-Heng Liang** · Peking University
 
-[Repository](https://github.com/lzh210/fermionic-stability) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
+[Release v1.0.0](https://github.com/lzh210/fermionic-stability/releases/tag/v1.0.0) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
 
 For the three-dimensional $2+2$ contact form of [Moser and Seiringer](https://research-explorer.ista.ac.at/download/154/5729#page=3), stability holds **if and only if the larger mass divided by the smaller one is at most the critical trimer ratio**. Equality is included. For masses $1/2$ and $m/2$ the criterion is
 
@@ -19,6 +19,22 @@ $$
 $$
 
 Stability means bounded energy from below on the unit sphere for a **fixed, finite real form coupling**. The choice of coupling does not change the mass criterion. The theorem gives a lower bound throughout the stable interval, a closed form and its self-adjoint Hamiltonian there, and normalized waves with arbitrarily negative energy outside. It concerns the specified quadratic form. A finite-range limit and a classification of other extensions lie outside its scope.
+
+## Related work
+
+[Bo Chen (`bochencs`), Physics Commons PC-1130, #792](https://github.com/OpenRSI-Foundation/physics-commons/issues/792) established nonnegativity of the charge form in all sectors up to a mass ratio of $51/5=10.2$. Chen also proved positivity throughout the closed trimer window for charges odd under simultaneous reversal of the centered spectator momenta. The theorem here covers both reflection sectors throughout that window. See the [pinned proof and certificate](https://github.com/bochencs/pc1130-fermion-stability-102/tree/2aca71dfedc6675e29e6e61564689b256924e703) and our [reproduction notes](LITERATURE.md#bo-chens-partial-solution).
+
+## Verification reports
+
+[The full GitHub Actions rebuild](https://github.com/lzh210/fermionic-stability/actions/runs/49998863745) and both clean local builds with Lean 4.24.0 passed empty-environment kernel replay and produced the same proof export. The [hosted report](results/lean-actions.txt) records the checked commit and all three targets. The proof uses `propext`, `Classical.choice` and `Quot.sound`. The Lean 4.37.0 comparison kept the five problem files unchanged.
+
+| Check | Evidence |
+|---|---|
+| Full proof and all 595 integration cells | [Clean build](results/lean-model-report.txt) · [Repeat](results/lean-model-repeat.txt) · [Dependencies](results/lean-model-dependencies.txt) |
+| Article theorem and independent transcription | [Article](results/lean-article.txt) · [Source equations](results/lean-journal.txt) |
+| Second toolchain and negative controls | [Lean 4.37](results/lean437-model-report.txt) · [Endpoint and invalid proof](results/lean437-controls.txt) · [Exchange sign](results/lean437-journal.txt) |
+
+The [verification guide](VERIFICATION.md) explains how to reproduce these checks and what they establish. The release and the arXiv source package contain the same proof files and reports.
 
 ## Start with the statements
 

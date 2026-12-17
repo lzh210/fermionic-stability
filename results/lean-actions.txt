@@ -1,0 +1,192 @@
+GitHub Actions Verify run 49998863745
+https://github.com/lzh210/fermionic-stability/actions/runs/49998863745/job/154120020292
+Commit 31a8a7f2fab32f47db46e588b24b3c1654c0362c
+Event workflow_dispatch with rebuild=true on main
+The arithmetic and kernel jobs both passed.
+
+The three reports below come from the final report step, with GitHub log timestamps removed.
+Only the main check requests --fresh in this workflow. See lean-article.txt and lean-journal.txt
+for the separate local downstream replays.
+
+Linux x86_64, 4 threads, isolated HOME, project Stability.TensorAudit
+Source build with LAKE_NO_CACHE=true and MATHLIB_NO_CACHE_ON_UPDATE=1
+b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec lean-4.24.0-linux.tar.zst
+extract-lean passed in 6.8 s
+7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43 lean-4.37.0-linux.tar.zst
+extract-nanoda passed in 5.2 s
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434 lean-toolchain
+59b47ca87868eb717a1dfc79c1fbb971c7e0856cb4cb3698c242bfb6f2f251bb lakefile.toml
+6cc2df5478dcc967e337422c1fbf6985723c2c1ad608ffc68f447e4395c8e81d lake-manifest.json
+62d03570df510b4af85427e7aad9a295b5c53088bcf5b1339eca52f9fe022c1f Stability/PhysicalModel.lean
+ad26acce241ee139c63bf84f56d15fe38af3d2b0df7dd45f1a04e2016516c33f Stability/PhysicalAudit.lean
+3e17aa953ca661241876aed10a178ade05515b139725cf9bf0c9d465f405d093 Stability/PhysicalClosure.lean
+111c38e45da09aa9bb9a54cf14d787fc9444f3fb3adeb86d55bcd4ab0eb0d736 Stability/PositionSpec.lean
+ba0917200c53458de0fce3cd30cb29e366ef84ffdb4a0990fe2928be42410078 Stability/TensorSpec.lean
+Using a local Git origin for the pinned Mathlib source.
+mathlib passed in 1.3 s
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7 mathlib
+Using local Git origin for plausible
+local-plausible passed in 0.1 s
+checkout-plausible passed in 0.0 s
+Using local Git origin for LeanSearchClient
+local-LeanSearchClient passed in 0.0 s
+checkout-LeanSearchClient passed in 0.0 s
+Using local Git origin for importGraph
+local-importGraph passed in 0.0 s
+checkout-importGraph passed in 0.0 s
+Using local Git origin for proofwidgets
+local-proofwidgets passed in 0.0 s
+checkout-proofwidgets passed in 0.0 s
+Using local Git origin for aesop
+local-aesop passed in 0.0 s
+checkout-aesop passed in 0.0 s
+Using local Git origin for Qq
+local-Qq passed in 0.0 s
+checkout-Qq passed in 0.0 s
+Using local Git origin for batteries
+local-batteries passed in 0.0 s
+checkout-batteries passed in 0.0 s
+Using local Git origin for Cli
+local-Cli passed in 0.0 s
+checkout-Cli passed in 0.0 s
+clone passed in 1.9 s
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7 mathlib
+dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805 plausible
+99657ad92e23804e279f77ea6dbdeebaa1317b98 LeanSearchClient
+d768126816be17600904726ca7976b185786e6b9 importGraph
+556caed0eadb7901e068131d1be208dd907d07a2 proofwidgets
+725ac8cd67acd70a7beaf47c3725e23484c1ef50 aesop
+dea6a3361fa36d5a13f87333dc506ada582e025c Qq
+8da40b72fece29b7d3fe3d768bac4c8910ce9bee batteries
+91c18fa62838ad0ab7384c03c9684d99d306e1da Cli
+c55e692bcf8de76c5be780666e07d0c0cd523100c86fc6eb7197c65808edff74 ProofWidgets4.tar.gz
+javascript-only passed in 0.3 s
+Prebuild project .olean files .lake/packages/mathlib/.lake/lakefile.olean .lake/packages/proofwidgets/.lake/lakefile.olean
+Using local Git origin for lean4checker
+clone-lean4checker passed in 0.0 s
+da26eb05e9959402afcb9bd6dfe5dc4f700f70d6 lean4checker
+build-lean4checker passed in 2.4 s
+Using local Git origin for lean4export
+clone-lean4export passed in 0.1 s
+f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd lean4export
+build-lean4export passed in 15.1 s
+problem passed in 3221.5 s
+Build completed successfully (2419 jobs).
+seal passed in 19.3 s
+Writing kernel.ndjson
+a881beacc9c2eec0dd8ba80f71882e14fc98ca2a6915061a9b027bb40e61ff7a  kernel.ndjson  (13039 bytes)
+Writing spec.ndjson
+b25d9e1394d7a2d8003a76dcef4aac1bf37cb4b922017d465ae3ba6d97d14245  spec.ndjson  (171809908 bytes)
+Exact prefix of spec.ndjson matches kernel.ndjson (13039 bytes).
+spec.ndjson has 2962498 expressions and 32400 declarations.
+Declaration counts {'axiom': 3, 'ctors': 816, 'def': 6796, 'opaque': 34, 'quot': 4, 'recs': 733, 'thm': 23283, 'types': 731}
+Axioms propext Classical.choice Quot.sound
+cb679e7eca83fbd133e116f1ee12323fb67425592afa3c335d699c7fb5761198 sources.sha256 (309 files)
+solution passed in 3864.9 s
+Build completed successfully (3586 jobs).
+PhysicalAudit passed in 32.6 s
+'Stability.audited_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysicalClosureAudit passed in 18.7 s
+'Stability.audited_physical_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositionAudit passed in 26.8 s
+'Stability.audited_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+TensorAudit passed in 13.4 s
+'Stability.audited_source_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+visitor passed in 1.5 s
+dependencies passed in 15.5 s
+Lean 4.24.0. Dependencies of the position and tensor model.
+Excluded 18 compiler ._unsafe_rec declarations.
+All project declarations    299 project modules, 7184 local constants (5824 theorems), cells 150+445
+  axioms [propext, Classical.choice, Quot.sound]
+Stability.audited_source_model    289 project modules, 5493 local constants (4549 theorems), cells 150+445
+  axioms [propext, Classical.choice, Quot.sound]
+  contains [Stability.audited_position, Stability.audited_physical_result, Stability.audited_threshold, Contact.WellDefined, Contact.Threshold, Contact.ClosureAtThreshold, Contact.FourierEquivalence, Contact.TensorEquivalence, Contact.stable, Contact.lower, Contact.collapse, Contact.form4, Contact.form3, Contact.energy4, Contact.energy3, Contact.position4, Contact.position3, Contact.completed, Contact.associated, Contact.realizes, Contact.simpleTensor, Contact.tensorSpace, Stability.contact_well_defined, Stability.contact_threshold, Stability.contact_closure, Stability.contact_tensors, Stability.contact_fourier, Stability.source_score, Stability.ms_form_scale, Stability.cdf_form_equality, Stability.critical_ratio_unique, Stability.critical_ratio_bracket, Stability.heavy_rectangle, Stability.light_rectangle, Stability.outside_critical_interval, Stability.contact_completed_shift, Stability.units_form_selfadjoint, Stability.form_map_injective, Stability.source_operator_graph, Stability.source_form_complete, Stability.source_closable]
+Stability.contact_fourier    13 project modules, 157 local constants (90 theorems), cells 0+0
+  axioms [propext, Quot.sound, Classical.choice]
+  contains [Stability.position_four_iff, Stability.position_three_iff, Stability.position_regular_anti, Stability.position_equivalent, Stability.position_completed, Stability.chart_fourier, Stability.chart_swap, Stability.split_axes_volume, Stability.angular_fourier_exists, Stability.unitary_l2_fourier, Stability.schwartz_plancherel, Stability.schwartz_into_dense]
+Stability.contact_tensors    26 project modules, 191 local constants (132 theorems), cells 0+0
+  axioms [propext, Quot.sound, Classical.choice]
+  contains [Stability.tensor_model, Stability.tensor_fourier, Stability.tensor_anti_total, Stability.tensor_span_all, Stability.tensor_span_sector, Stability.tensor_total, Stability.tensor_pair_inner, Stability.bessel_coordinates, Stability.bessel_onto]
+Model dependency audit passed.
+probe passed in 10.0 s
+Writing sample.ndjson
+c8ce74c06be1a862584ba4ba3806f01f176270f24ff98976402f9a1584e1eed5  sample.ndjson  (630555 bytes)
+eedc11141f9d96e53d4088c04622b1589763624d0b26af7bff1a15946f5444e4  sample.json  (359 bytes)
+Running Nanoda on sample.ndjson
+Checked 402 declarations with no errors
+19c2d8da63b62ae9f680a016f1be10cde8dc5c1be44a1a87efd24e30130bab6d  bad-proof.json  (365 bytes)
+Running Nanoda on bad-proof.ndjson
+Rejected bad-proof.ndjson as expected (exit 101).
+31e8d2cbe52aa37f34a65c0da1258f23935c50732feaab9e1da9c637c1bc129a  bad-axiom.json  (365 bytes)
+Running Nanoda on bad-axiom.ndjson
+Rejected bad-axiom.ndjson as expected (exit 1).
+check passed in 1036.1 s
+a881beacc9c2eec0dd8ba80f71882e14fc98ca2a6915061a9b027bb40e61ff7a  kernel.ndjson  (13039 bytes)
+b25d9e1394d7a2d8003a76dcef4aac1bf37cb4b922017d465ae3ba6d97d14245  spec.ndjson  (171809908 bytes)
+Exact prefix of spec.ndjson matches kernel.ndjson (13039 bytes).
+Writing roots.jsonl
+Writing proof.ndjson
+3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3  proof.ndjson  (490673183 bytes)
+Exact prefix of proof.ndjson matches spec.ndjson (171809908 bytes).
+Exact theorem type Stability.audited_source_model : ((((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧ Contact.TensorEquivalence)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 7184 requested project constants from 299 modules.
+proof.ndjson has 8770870 expressions and 61871 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1108, 'def': 11142, 'opaque': 52, 'quot': 4, 'recs': 1000, 'thm': 47564, 'types': 998}
+Axioms propext Classical.choice Quot.sound
+ad7e932b136330fd3ca28612568721d016b956fbda2ee3905c1191359345b1ec  proof.json  (1725 bytes)
+Running Nanoda on proof.ndjson
+Checked 61871 declarations with no errors
+313105ca22aacbf944a4bfa85d8286ff1cd107f6ce420d1ec2189d9370fc6439  proof.pp  (79329 bytes)
+Model export audit passed.
+wrapper passed in 2.6 s
+fresh passed in 5117.3 s
+lean4checker --fresh succeeded on FreshRoot importing Stability.TensorAudit.
+Clean physical model verification succeeded in 13415.6 s.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3 proof.ndjson
+cb679e7eca83fbd133e116f1ee12323fb67425592afa3c335d699c7fb5761198 sources.sha256
+Exact prefix of proof.ndjson matches spec.ndjson (171809908 bytes).
+93f9383bbfc8f30c9b2c666bae79ac8136565e292a619dbf9b75966653300315 ArticleAudit.lean
+Compiled and exported article in 34.9 s
+4852d87379bc1a1ef5db8c4f7c76127c33307e1da1b1e5228bbf79e2e159ca95  article.ndjson  (490906859 bytes)
+'ArticleAudit.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact prefix of article.ndjson matches proof.ndjson (490673183 bytes).
+Exact theorem type Stability.audited_source_model : ((((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧ Contact.TensorEquivalence)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 7186 requested project constants from 300 modules.
+article.ndjson has 8775009 expressions and 61875 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1108, 'def': 11143, 'opaque': 52, 'quot': 4, 'recs': 1000, 'thm': 47567, 'types': 998}
+Axioms propext Classical.choice Quot.sound
+b27e958de288478b9fcea7b03b1229e95fa260a623bc846c24d6776797b5ea4b  article.json  (419 bytes)
+Running Nanoda on article.ndjson
+Checked 61875 declarations with no errors
+Article comparison passed.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+cb679e7eca83fbd133e116f1ee12323fb67425592afa3c335d699c7fb5761198 sources.sha256
+10c436d3ce080d1609299c0b07e17d32b0509967381893fa7e25af8cf891ac48 JournalProblem.lean
+00018b2c99203fb8b40751fb4999f5e501f44dd7d5a0a8b91973928c1e394a1d JournalAudit.lean
+Compiled JournalProblem.lean in problem
+e22d88a97c2895ca7262fd17f13d1c27d94d61c2b16d35fd6fc566d1152518da  journal-spec.ndjson  (161146713 bytes)
+journal-spec.ndjson has 2776030 expressions and 31141 declarations.
+Declaration counts {'axiom': 3, 'ctors': 806, 'def': 6637, 'opaque': 31, 'quot': 4, 'recs': 725, 'thm': 22212, 'types': 723}
+Axioms propext Classical.choice Quot.sound
+Compiled JournalAudit.lean in solution
+JournalAudit.verified : Journal.Finite ∧ Sharp
+'JournalAudit.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+450ca35a7b0520726ae2eba36711b749d6633565d2f63bc3aa24f98e444be460  journal-proof.ndjson  (481559983 bytes)
+Exact prefix of journal-proof.ndjson matches journal-spec.ndjson (161146713 bytes).
+Exact theorem type JournalAudit.verified : (Journal.Finite ∧ Journal.Sharp)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 36 requested project constants from 3 modules.
+journal-proof.ndjson has 8614083 expressions and 60001 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1066, 'def': 10628, 'opaque': 49, 'quot': 4, 'recs': 974, 'thm': 46305, 'types': 972}
+Axioms propext Classical.choice Quot.sound
+Single proof root reaches both graph identities and Stability.audited_source_model.
+f842302702b12696fd1748c55e1b00f5c2caea1093c6562ebb9ee5f2415b377e  journal-proof.json  (1225 bytes)
+Running Nanoda on journal-proof.ndjson
+Checked 60001 declarations with no errors
+46a2e8591d7d0ad9e8e2a76d0db5f4d81e6f1527705e148d262a529151866567  journal-proof.pp  (30594 bytes)
+Standalone journal verification succeeded in 1078.5 s.

@@ -26,15 +26,6 @@ EXTRAS = (
     "tests/test_cartesian.py", "tests/test_rectangle.py",
     "cert/moser.py", "numerics/known.py", "results/moser.txt", "results/known.json",
 )
-RECORDS = (
-    "lean-model-build", "lean-model-comparison", "lean-model-complement",
-    "lean-article-check", "lean-article-statement", "lean-article-rendering", "lean424-inputs",
-    "lean437-inputs", "lean437-model-con-leche", "lean437-model-con-ron",
-    "lean437-model-report", "lean437-model-statement", "lean437-model-sources",
-    "lean437-article", "lean437-article-statement", "lean437-controls",
-    "lean4lean-437",
-    "lean-journal-check", "lean-journal-rendering",
-)
 DISTRIBUTIONS = (
     "stability-arxiv.zip", "stability-github.zip", "arxiv-metadata.txt", "pdf/cartesian.pdf",
 )
@@ -57,6 +48,15 @@ def verify_sources(files):
         digest, name = line.split("  ")
         require(p.checksum(files["formal/" + name]) == digest, f"changed verified input {name}")
     for path, suffix in (
+        ("lean-actions", r"Standalone journal verification succeeded in [0-9.]+ s\."),
+        ("lean-model-report", r"Clean physical model verification succeeded in [0-9.]+ s\."),
+        ("lean-model-repeat", r"Clean physical model verification succeeded in [0-9.]+ s\."),
+        ("lean-model-replay", r"Kernel replay succeeded for 7183 declarations in 299 project modules\."),
+        ("lean-article", r"Article comparison passed\."),
+        ("lean-journal", r"Standalone journal verification succeeded in [0-9.]+ s\."),
+        ("lean437-journal", r"Standalone journal verification succeeded in [0-9.]+ s\."),
+        ("lean437-model-paranoid", r"Time .*, exit status 0"),
+        ("lean4lean-424", r"Supplemental Lean4Lean verification succeeded in [0-9.]+ s\."),
         ("lean-model-build", r"Model export audit passed\."),
         ("lean437-model-report", r"External comparison completed in [0-9.]+ s\."),
         ("lean437-controls", r"Both external comparators rejected both controls\."),
@@ -67,6 +67,41 @@ def verify_sources(files):
     ):
         last = files[f"results/{path}.txt"].decode().strip().splitlines()[-1]
         require(re.fullmatch(suffix, last), f"incomplete record {path}")
+
+    hosted = files["results/lean-actions.txt"]
+    for source in PINNED:
+        if source != "results/lean437-model-sources.txt":
+            require(PINNED[source].encode() in hosted, f"hosted record does not cover {source}")
+    for log, artifact in (("model-report", "proof"), ("model-repeat", "proof"),
+                          ("article", "article"), ("journal", "journal-proof")):
+        record = files[f"results/lean-{log}.txt"]
+        digest = re.search(rb"(?m)^([0-9a-f]{64})  " + artifact.encode() + rb"\.ndjson  \(", record)
+        require(digest and digest[0] in hosted, f"hosted export differs for {log}")
+    for marker in (b"lean4checker --fresh succeeded on FreshRoot importing Stability.TensorAudit.",
+                   b"Clean physical model verification succeeded", b"Article comparison passed.",
+                   b"Checked 60001 declarations with no errors"):
+        require(marker in hosted, "incomplete hosted verification")
+
+    for short, full in (("model-build", "model-report"), ("article-check", "article"),
+                        ("journal-check", "journal")):
+        require(files[f"results/lean-{full}.txt"].startswith(files[f"results/lean-{short}.txt"]),
+                f"report excerpt out of sync for {short}")
+    for log in ("model-report", "model-repeat", "article", "journal"):
+        marker = b"Fresh kernel replay succeeded" if log in ("article", "journal") else (
+            b"lean4checker --fresh succeeded on FreshRoot importing Stability.TensorAudit.")
+        require(marker in files[f"results/lean-{log}.txt"], f"fresh replay missing for {log}")
+
+
+def check_pair(files):
+    """Validate the actual ZIP entries, including every shared ancillary file."""
+    with p.ZipFile(OUT / "stability-arxiv.zip") as paper:
+        shared = set(p.proof())
+        names = {"main.tex", "anc/SHA256SUMS", "anc/README.md"} | {"anc/" + n for n in shared}
+        require(set(paper.namelist()) == names, "unexpected arXiv archive layout")
+        for name in shared:
+            require(paper.read("anc/" + name) == files[name], f"package mismatch in {name}")
+        require(paper.read("main.tex") == p.manuscript()[0].encode("ascii"), "article mismatch")
+        print(f"Both packages contain the same {len(shared)} shared supporting files.")
 
 
 def review_files(files):
@@ -98,9 +133,6 @@ def repository():
     for name in DOCS:
         files[name] = p.data((TEMPLATE / name).relative_to(ROOT))
     files.update({f: p.data(f) for f in EXTRAS})
-    for name in RECORDS:
-        path = f"results/{name}.txt"
-        files[path] = p.data(path)
     verify_sources(files)
     review_files(files)
     files["SHA256SUMS"] = p.sums(files)
@@ -118,6 +150,7 @@ def release(check):
         p.write(ROOT / "SHA256SUMS", files["SHA256SUMS"], check)
     p.emit_zip(OUT / "stability-github.zip",
                {"fermionic-stability/" + n: v for n, v in files.items()}, check)
+    check_pair(files)
     p.write(OUT / "SHA256SUMS", p.sums({f: (OUT / f).read_bytes() for f in DISTRIBUTIONS}), check)
     print("Release artifacts verified.")
 

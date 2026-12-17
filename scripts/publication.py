@@ -44,6 +44,18 @@ SUPPORT = (
     "scripts/prepare_sources.py",
     "scripts/lean4lean_verify.py", "scripts/lean4lean-424.patch", "scripts/lean4lean-437.patch",
 )
+RECORDS = (
+    "lean-actions",
+    "lean-model-build", "lean-model-comparison", "lean-model-complement",
+    "lean-article-check", "lean-article-statement", "lean-article-rendering", "lean424-inputs",
+    "lean437-inputs", "lean437-model-con-leche", "lean437-model-con-ron",
+    "lean437-model-report", "lean437-model-statement", "lean437-model-sources",
+    "lean437-article", "lean437-article-statement", "lean437-controls",
+    "lean-model-report", "lean-model-repeat", "lean-model-replay", "lean-model-replay-names",
+    "lean-article", "lean-journal", "lean437-journal", "lean437-model-paranoid",
+    "lean4lean-424", "lean4lean-437",
+    "lean-journal-check", "lean-journal-rendering",
+)
 INTRO = """# Supporting sources for the mass-threshold article
 
 Keep the extracted file structure. Run these commands in the directory
@@ -78,6 +90,12 @@ equality of the energy graphs and the theorem JournalAudit.verified
 using the completed build, run
 
     python3 scripts/journal_verify.py --work "$PWD/journal-check" --verification "$PWD/verification"
+
+The hosted rebuild report is in results/lean-actions.txt.
+The full local logs are in results/lean-model-report.txt,
+results/lean-model-repeat.txt, results/lean-article.txt and
+results/lean-journal.txt. The two local downstream runs also used
+--fresh. The repository and ancillary files share these reports.
 
 The separate Lean 4.37 comparison and negative controls are optional.
 The last command also tests changing the disjoint exchange sign.
@@ -151,6 +169,9 @@ def proof():
 """ + replay[b:]
     items["formal/Replay.lean"] = replay.encode()
     items.update({n: data(n) for n in SUPPORT})
+    for name in RECORDS:
+        path = f"results/{name}.txt"
+        items[path] = data(path)
     # The standalone proof ZIP has a different directory name. Give readers
     # of either publication package commands relative to this guide.
     guide = items["VERIFY-MODEL.md"].decode()
@@ -189,6 +210,7 @@ def manuscript():
 def metadata(source):
     fields = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^{}]*)\}",
                              (PAPER / "metadata.tex").read_text()))
+    require(re.fullmatch(r"\d+\.\d+\.\d+", fields["SoftwareVersion"]), "invalid version")
     repo = fields["RepositoryURL"]
     require(not repo or re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+", repo, re.ASCII),
             "provide a GitHub repository URL or leave RepositoryURL empty")
@@ -213,6 +235,7 @@ def cite(fields):
             'type: software\n'
             f'title: {json.dumps("Lean 4 proof of " + fields["PaperTitle"].lower())}\n'
             f'authors:\n{author}license: Apache-2.0\n')
+    text += f'version: {json.dumps(fields["SoftwareVersion"])}\n'
     if fields["RepositoryURL"]:
         text += f'repository-code: {json.dumps(fields["RepositoryURL"])}\n'
     text += ('preferred-citation:\n'
@@ -279,7 +302,7 @@ def compile_paper(source, fields):
 def submission(fields, pages):
     comments = f"{pages} pages, 0 figures. Lean 4 proofs and verification scripts in ancillary files."
     if fields["RepositoryURL"]:
-        comments += " Code at " + fields["RepositoryURL"]
+        comments += " Code at " + fields["RepositoryURL"] + "/releases/tag/v" + fields["SoftwareVersion"]
     rows = [
         ("Title", fields["PaperTitle"]),
         ("Authors", fields["PaperAuthor"] + " (" + fields["PaperAffiliation"] + ")"),

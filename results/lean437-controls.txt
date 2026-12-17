@@ -7,21 +7,12 @@ Changed  (stable (form4 w m μ γ) ↔ 1/α ≤ m ∧ m < α)
 Replaced the proof of the final theorem by its own type in a separate control.
 c29c6ff57896e1d2fc737685f0a13232b986004354e1fc6557fee958984f1105 strict-endpoint.ndjson
 e5f1d6b0471ef7ecae8d2b273751b83eb5a5bfb6b1823a58aefe2c84665bf0ec ill-typed.ndjson
-con-ron-strict exit 1 after 122.4 s
-con-ron: rejected: axiom Stability.audited_source_model is not justified by the solution: its type reads Contact.Threshold, which the solution does not declare alike [at axiom Stability.audited_source_model, fold position 34517] (--verified) t=122.382s
-con-ron-ill-typed exit 1 after 119.6 s
-con-ron: rejected: the solution .//ill-typed.ndjson: invalid: type mismatch in theorem [at theorem Stability.audited_source_model, fold position 62233] (--verified) t=119.472s
-con-leche-strict exit 1 after 231.7 s
- (#54363); 10.770s theorem Stability.cell_heavy_003._proof_2 (#54357); 10.769s theorem Stability.cell_heavy_000._proof_2 (#54348); 10.674s theorem Stability.cell_heavy_007._proof_2 (#54369)
-con-leche: stats: peak RSS 5.03 GiB
-con-leche: stats: phases: parse 229.9s (index 0.0s), check 1.7s
-con-leche: stats: check pool: 1.704s wall, 12 workers, 34518 records, busy 19.526s (95.4%); tail 0.082s after the last start, 12 busy then, 0.116s worker-time in it (11.6%)
-con-leche: stats: peak RSS 5.03 GiB
-con-leche: invalid: axiom Stability.audited_source_model is not justified by the solution: its type reads Contact.Threshold, which the solution does not declare alike [at axiom Stability.audited_source_model, fold position 34517] (--verified) t=231.6s
-con-leche-ill-typed exit 1 after 248.5 s
- 247.1s
-con-leche: stats: check pool: 247.153s wall, 12 workers, 62234 records, busy 2936.800s (99.0%); tail 2.825s after the last start, 12 busy then, 4.938s worker-time in it (14.5%)
-con-leche: stats: slowest checks: 13.950s theorem Stability.cell_heavy_008._proof_2 (#54372); 13.793s theorem Stability.cell_heavy_001._proof_2 (#54351); 13.684s theorem Stability.cell_heavy_006._proof_2 (#54366); 13.588s theorem Stability.cell_heavy_003._proof_2 (#54357); 13.415s theorem Stability.cell_heavy_000._proof_2 (#54348)
-con-leche: stats: peak RSS 4.92 GiB
-con-leche: the solution .//ill-typed.ndjson: invalid: type mismatch in theorem Stability.audited_source_model [at theorem Stability.audited_source_model, fold position 62233] (--verified) t=248.4s
+con-ron-strict exit 1 after 169.8 s
+con-ron: rejected: axiom Stability.audited_source_model is not justified by the solution: its type reads Contact.Threshold, which the solution does not declare alike [at axiom Stability.audited_source_model, fold position 34517] (--verified) t=169.768s
+con-ron-ill-typed exit 1 after 165.9 s
+con-ron: rejected: the solution ill-typed.ndjson: invalid: type mismatch in theorem [at theorem Stability.audited_source_model, fold position 62233] (--verified) t=165.827s
+con-leche-strict exit 1 after 298.9 s
+con-leche: invalid: axiom Stability.audited_source_model is not justified by the solution: its type reads Contact.Threshold, which the solution does not declare alike [at axiom Stability.audited_source_model, fold position 34517] (--verified) t=298.8s
+con-leche-ill-typed exit 1 after 256.9 s
+con-leche: the solution ill-typed.ndjson: invalid: type mismatch in theorem Stability.audited_source_model [at theorem Stability.audited_source_model, fold position 62233] (--verified) t=256.8s
 Both external comparators rejected both controls.

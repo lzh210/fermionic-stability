@@ -1,0 +1,5 @@
+05348adc9a0672694915e2c7e8d7509e4b7fe926d20c4e81217fe45d4a0047ec  lean-4.37.0-linux/bin/leanchecker-paranoid
+4b19c9fc36272c50b42ec028545a09d941c20c1e6da0c756a9271dc5dbf68f8b  exports/all.ndjson
+leanchecker-paranoid --from-export exports/all.ndjson
+Lean default kernel accepts the solution
+Time 1:08:11, peak RSS 1080896 KiB, exit status 0
