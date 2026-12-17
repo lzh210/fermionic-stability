@@ -1,0 +1,43 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Rebuild Lean and Mathlib and run kernel verification
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make quick
+      - name: Check numerical diagnostics in a virtual environment
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+          make test PYTHON=.venv/bin/python
+
+  kernel:
+    if: github.event_name == 'workflow_dispatch' && inputs.rebuild
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make integrity
+      - run: make verify JOBS=4
+      - run: make article JOBS=4
+      - run: make journal JOBS=4
+      - name: Report completed checks
+        run: cat .checks/lean424/report.txt .checks/article424/report.txt .checks/journal424/report.txt

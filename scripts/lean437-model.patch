@@ -1,0 +1,231 @@
+--- a/Stability/FourierChart.lean
++++ b/Stability/FourierChart.lean
+@@ -20,20 +20,20 @@
+   volume_eq : MeasurePreserving coords
+   pairing : ∀ x y, d (coords x) (coords y)=inner ℝ x y
+ 
+-def singleChart : PhysicalChart Contact.V (Fin 3) (fun x p => inner ℝ x p) :=
++noncomputable def singleChart : PhysicalChart Contact.V (Fin 3) (fun x p => inner ℝ x p) :=
+   ⟨MeasurableEquiv.refl _,MeasurePreserving.id volume,fun _ _ => rfl⟩
+ 
+ def splitAxes (ι κ : Type) [Fintype ι] [Fintype κ] :
+     AxisSpace (ι ⊕ κ) ≃ᵐ (AxisSpace ι × AxisSpace κ) :=
+-  (EuclideanSpace.measurableEquiv (ι ⊕ κ)).trans
++  (MeasurableEquiv.toLp 2 ((ι ⊕ κ) → ℝ)).symm.trans
+     ((MeasurableEquiv.sumPiEquivProdPi (fun _ => ℝ)).trans
+-      ((EuclideanSpace.measurableEquiv ι).symm.prodCongr (EuclideanSpace.measurableEquiv κ).symm))
++      ((MeasurableEquiv.toLp 2 (ι → ℝ)).prodCongr (MeasurableEquiv.toLp 2 (κ → ℝ))))
+ 
+ lemma split_axes_volume : MeasurePreserving (splitAxes ι κ) :=
+-  ((EuclideanSpace.volume_preserving_measurableEquiv ι).symm.prod
+-    (EuclideanSpace.volume_preserving_measurableEquiv κ).symm).comp
++  ((EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).symm.prod
++    (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp κ).symm).comp
+       (volume_measurePreserving_sumPiEquivProdPi (fun _ : ι ⊕ κ => ℝ)) |>.comp
+-        (EuclideanSpace.volume_preserving_measurableEquiv (ι ⊕ κ))
++        (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (ι ⊕ κ))
+ 
+ lemma split_axes_pair (x y : AxisSpace (ι ⊕ κ)) :
+     inner ℝ (splitAxes ι κ x).1 (splitAxes ι κ y).1 +
+--- a/Stability/FourierDense.lean
++++ b/Stability/FourierDense.lean
+@@ -1,6 +1,6 @@
+ import Stability.PhysicalModel
+ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+-import Mathlib.Analysis.Distribution.FourierSchwartz
++import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+ 
+ /-! Plancherel's identity on Schwartz functions and density of their L² classes. The Fourier convention in this module is the Mathlib character with 2π. -/
+@@ -19,7 +19,7 @@
+     SchwartzMap V ℂ →L[ℂ] L V := SchwartzMap.toLpCLM ℂ ℂ 2 volume
+ 
+ lemma schwartz_into_ae (g : SchwartzMap V ℂ) : schwartzInto V g =ᵐ[volume] g :=
+-  g.coeFn_toLp 2 volume
++  g.coeFn_toLp (p:=2) (by norm_num) volume
+ 
+ lemma schwartz_test (g : SchwartzMap V ℂ) (f : L V) :
+     ⟪schwartzInto V g,f⟫ = ∫ x, f x*conj (g x) := by
+@@ -54,14 +54,14 @@
+ 
+ lemma fourier_conj_inv (f : V → ℂ) (y : V) :
+     𝓕 (fun x => conj (f x)) y = conj (𝓕⁻ f y) := by
+-  rw [Real.fourierIntegral_eq',Real.fourierIntegralInv_eq',← integral_conj]
++  rw [Real.fourier_eq',Real.fourierInv_eq',← integral_conj]
+   apply integral_congr_ae
+   filter_upwards with x
+   rw [smul_eq_mul,smul_eq_mul,map_mul,← Complex.exp_conj,map_mul,Complex.conj_ofReal,Complex.conj_I]
+   simp only [neg_mul,Complex.ofReal_neg,mul_neg]
+ 
+ lemma fourier_adjoint_l1 {f g : V → ℂ} (hf : Integrable f) (hg : Integrable g) :
+-    (∫ y, 𝓕 f y * conj (g y)) = ∫ x, f x * conj (𝓕⁻ g x) := by
++    (∫ y, 𝓕 (f : V → ℂ) y * conj (g y)) = ∫ x, f x * conj (𝓕⁻ g x) := by
+   have hc : Integrable (fun x => conj (g x)) := by
+     refine hg.norm.mono' (Complex.continuous_conj.comp_aestronglyMeasurable hg.1) ?_
+     filter_upwards with x
+@@ -76,23 +76,23 @@
+   exact h
+ 
+ theorem schwartz_plancherel (f g : SchwartzMap V ℂ) :
+-    ⟪schwartzInto V (SchwartzMap.fourierTransformCLE ℂ g),
+-      schwartzInto V (SchwartzMap.fourierTransformCLE ℂ f)⟫ =
++    ⟪schwartzInto V (FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ) g),
++      schwartzInto V (FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ) f)⟫ =
+     ⟪schwartzInto V g,schwartzInto V f⟫ := by
+-  let G := SchwartzMap.fourierTransformCLE ℂ g
++  let G := FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ) g
+   rw [schwartz_test,schwartz_test]
+   calc
+-    _ = ∫ y, 𝓕 f y * conj (G y) := by
++    _ = ∫ y, 𝓕 (f : V → ℂ) y * conj (G y) := by
+       apply integral_congr_ae
+-      filter_upwards [schwartz_into_ae (SchwartzMap.fourierTransformCLE ℂ f)] with y hy
++      filter_upwards [schwartz_into_ae (FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ) f)] with y hy
+       rw [hy]
+       rfl
+-    _ = ∫ x, f x * conj (𝓕⁻ G x) := fourier_adjoint_l1 f.integrable G.integrable
++    _ = ∫ x, f x * conj (𝓕⁻ (G : V → ℂ) x) := fourier_adjoint_l1 f.integrable G.integrable
+     _ = _ := by
+-      have he : 𝓕⁻ G = g := by
+-        rw [← SchwartzMap.fourierTransformCLE_symm_apply ℂ]
++      have he : 𝓕⁻ (G : V → ℂ) = (g : V → ℂ) := by
++        rw [← SchwartzMap.fourierInv_coe]
+         exact congrArg (fun h : SchwartzMap V ℂ => (h : V → ℂ))
+-          ((SchwartzMap.fourierTransformCLE ℂ).symm_apply_apply g)
++          ((FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ)).symm_apply_apply g)
+       rw [he]
+       apply integral_congr_ae
+       filter_upwards [schwartz_into_ae f] with x hx
+--- a/Stability/FourierPlancherel.lean
++++ b/Stability/FourierPlancherel.lean
+@@ -30,9 +30,9 @@
+     intro x
+     exact closure_mono (s:=range i) (t:=range S.subtypeL) (fun _ ⟨a,ha⟩ => ⟨j a,ha⟩) (hd x)
+   have he : IsUniformInducing S.subtypeL := isometry_subtype_coe.isUniformInducing
+-  let T := F.toContinuousLinearMap.extend S.subtypeL ds he
++  let T := F.toContinuousLinearMap.extend S.subtypeL
+   have ht (x : G) : T (i x)=i (u x) := by
+-    exact (F.toContinuousLinearMap.extend_eq S.subtypeL ds he (j x)).trans (h₁ x)
++    exact (F.toContinuousLinearMap.extend_eq ds he (j x)).trans (h₁ x)
+   have hp (x : H) : ‖T x‖=‖x‖ := by
+     apply hd.induction_on (p:=fun y => ‖T y‖=‖y‖) x
+       (isClosed_eq T.continuous.norm continuous_norm)
+@@ -49,9 +49,9 @@
+ 
+ theorem unitary_schwartz :
+     ∃ U : L V ≃ₗᵢ[ℂ] L V, ∀ f : SchwartzMap V ℂ,
+-      U (schwartzInto V f) = schwartzInto V (SchwartzMap.fourierTransformCLE ℂ f) := by
+-  apply unitary_from_dense (schwartzInto V).toLinearMap (SchwartzMap.injective_toLp 2 volume)
+-    schwartz_into_dense (SchwartzMap.fourierTransformCLE ℂ).toLinearEquiv
++      U (schwartzInto V f) = schwartzInto V (FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ) f) := by
++  apply unitary_from_dense (schwartzInto V).toLinearMap (SchwartzMap.injective_toLp (p:=2) (by norm_num) volume)
++    schwartz_into_dense (FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ)).toLinearEquiv
+   intro f
+   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+   rw [norm_sq_eq_re_inner (𝕜:=ℂ),norm_sq_eq_re_inner (𝕜:=ℂ)]
+@@ -59,24 +59,24 @@
+ 
+ 
+ theorem unitary_l2_fourier :
+-    ∃ U : L V ≃ₗᵢ[ℂ] L V, ∀ f : L V, Integrable f → U f =ᵐ[volume] 𝓕 f := by
++    ∃ U : L V ≃ₗᵢ[ℂ] L V, ∀ f : L V, Integrable f → U f =ᵐ[volume] 𝓕 (f : V → ℂ) := by
+   obtain ⟨U,hU⟩ := unitary_schwartz (V:=V)
+   refine ⟨U,?_⟩
+   intro f hf
+-  have ht : Continuous (𝓕 f) := VectorFourier.fourierIntegral_continuous (L:=innerₗ V)
++  have ht : Continuous (𝓕 (f : V → ℂ)) := VectorFourier.fourierIntegral_continuous (L:=innerₗ V)
+     Real.continuous_fourierChar continuous_inner hf
+   apply ae_eq_of_integral_contDiff_smul_eq
+     ((Lp.memLp _).locallyIntegrable (by norm_num)) ht.locallyIntegrable
+   intro g hd hc
+   obtain ⟨h,hh⟩ := smooth_test g hd hc
+-  let A : SchwartzMap V ℂ ≃L[ℂ] SchwartzMap V ℂ := SchwartzMap.fourierTransformCLE ℂ
++  let A : SchwartzMap V ℂ ≃L[ℂ] SchwartzMap V ℂ := FourierTransform.fourierCLE ℂ (SchwartzMap V ℂ)
+   have he : U (schwartzInto V (A.symm h)) = schwartzInto V h := by
+     rw [hU]
+     exact congrArg (schwartzInto V) (A.apply_symm_apply h)
+   have hk : ⟪schwartzInto V h,U f⟫ = ⟪schwartzInto V (A.symm h),f⟫ := by
+     rw [← he,U.inner_map_map]
+   rw [schwartz_test,schwartz_test] at hk
+-  have hi : (A.symm h : V → ℂ) = 𝓕⁻ h := SchwartzMap.fourierTransformCLE_symm_apply ℂ h
++  have hi : (A.symm h : V → ℂ) = 𝓕⁻ (h : V → ℂ) := SchwartzMap.fourierInv_coe h
+   rw [hi,← fourier_adjoint_l1 hf h.integrable] at hk
+   simp_rw [hh,Complex.conj_ofReal,mul_comm] at hk
+   simpa only [Complex.real_smul] using hk
+--- a/Stability/FourierUnits.lean
++++ b/Stability/FourierUnits.lean
+@@ -29,7 +29,7 @@
+     measurable_const.mul ((Lp.stronglyMeasurable f).measurable.comp (measurable_const_smul c))
+   rw [memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable]
+   simp_rw [variable_norm f hc]
+-  have hi := (memLp_two_iff_integrable_sq_norm (Lp.memLp f).1).mp (Lp.memLp f)
++  have hi := (memLp_two_iff_integrable_sq_norm (Lp.memLp f).aestronglyMeasurable).mp (Lp.memLp f)
+   exact ((integrable_comp_smul_iff volume _ hc.ne').mpr hi).const_mul _
+ 
+ def variableLp (hc : 0 < c) (f : L V) : L V := (variable_mem f hc).toLp _
+@@ -89,6 +89,11 @@
+     norm_map' := variable_isometry hc }
+   exact LinearIsometryEquiv.ofSurjective A fun f => ⟨_,variable_inverse hc f⟩
+ 
++lemma angular_character (x p : V) :
++    -2*π*inner ℝ x ((2*π)⁻¹ • p) = -inner ℝ x p := by
++  rw [real_inner_smul_right,neg_mul,← mul_assoc,neg_mul,mul_inv_cancel₀ (by positivity),
++    neg_mul,one_mul]
++
+ theorem angular_fourier_exists :
+     ∃ U : L V ≃ₗᵢ[ℂ] L V, ∀ f : L V, Integrable f →
+       ∀ᵐ p : V, U f p = (√(((2*π)⁻¹)^finrank ℝ V) : ℂ) *
+@@ -99,14 +104,13 @@
+   intro f hf
+   filter_upwards [variable_lp_ae hc (U f),
+     (Measure.quasiMeasurePreserving_smul volume hc.ne').ae (hU _ hf)] with p hp ht
+-  change U f ((2*π)⁻¹ • p) = 𝓕 f ((2*π)⁻¹ • p) at ht
++  change U f ((2*π)⁻¹ • p) = 𝓕 (f : V → ℂ) ((2*π)⁻¹ • p) at ht
+   change variableLp hc (U f) p = _
+-  rw [hp,changeVariable,ht,Real.fourierIntegral_eq']
+-  congr 1
++  rw [hp,changeVariable,ht,Real.fourier_eq']
++  apply congrArg (fun z : ℂ => (√(((2*π)⁻¹)^finrank ℝ V) : ℂ) * z)
+   apply integral_congr_ae
+   filter_upwards with x
+-  rw [smul_eq_mul,real_inner_smul_right,neg_mul,← mul_assoc,neg_mul,mul_inv_cancel₀ (by positivity),
+-    neg_mul,one_mul]
++  rw [smul_eq_mul,angular_character]
+ 
+ end
+ end Stability
+--- a/Stability/TensorPair.lean
++++ b/Stability/TensorPair.lean
+@@ -18,8 +18,8 @@
+       ((Lp.stronglyMeasurable g).measurable.comp measurable_snd)
+   rw [memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable]
+   simp_rw [norm_mul,mul_pow]
+-  exact ((memLp_two_iff_integrable_sq_norm (Lp.memLp f).1).mp (Lp.memLp f)).mul_prod
+-    ((memLp_two_iff_integrable_sq_norm (Lp.memLp g).1).mp (Lp.memLp g))
++  exact ((memLp_two_iff_integrable_sq_norm (Lp.memLp f).aestronglyMeasurable).mp (Lp.memLp f)).mul_prod
++    ((memLp_two_iff_integrable_sq_norm (Lp.memLp g).aestronglyMeasurable).mp (Lp.memLp g))
+ 
+ def tensorPair (f g : L D) : L (D × D) := (tensor_pair_mem f g).toLp _
+ 
+--- a/Stability/TensorTotal.lean
++++ b/Stability/TensorTotal.lean
+@@ -43,7 +43,7 @@
+     change (volume.prod volume) (s ×ˢ t) ≠ ⊤
+     rw [Measure.prod_prod]
+     exact ENNReal.mul_ne_top hsf htf
+-  have hmem := (Lp.memLp u).indicator hm
++  have hmem := (Lp.memLp u).indicator hm.nullMeasurableSet
+   let v := hmem.toLp _
+   have hi : Integrable v := by
+     letI : IsFiniteMeasure (volume.restrict R) := ⟨by rw [Measure.restrict_apply_univ]; exact lt_top_iff_ne_top.mpr hf⟩
+--- a/Stability/TensorWeights.lean
++++ b/Stability/TensorWeights.lean
+@@ -48,7 +48,7 @@
+     rw [← real_inner_self_eq_norm_sq,L2.inner_def]
+     simp only [real_inner_self_eq_norm_sq]
+   rw [hn,integral_congr_ae he]
+-  exact ⟨((memLp_two_iff_integrable_sq_norm (Lp.memLp x).1).mp (Lp.memLp x)).congr he,rfl⟩
++  exact ⟨((memLp_two_iff_integrable_sq_norm (Lp.memLp x).aestronglyMeasurable).mp (Lp.memLp x)).congr he,rfl⟩
+ 
+ lemma bessel_onto (U : L D ≃ₗᵢ[ℂ] L D) (hw : Measurable w) (h : ∀ p, 1 ≤ w p) (x : L D) :
+     ∃! f, bessel U w f x := by

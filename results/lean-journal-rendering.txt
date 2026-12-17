@@ -1,0 +1,616 @@
+theorem JournalAudit.verified : And Journal.Finite Journal.Sharp := _
+
+def Journal.Finite :
+  Prop :=
+  forall (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P) (C : Journal.Transform Journal.Q)
+    (D₄ : Journal.Transform Journal.X),
+  Journal.transforms A B C D₄ → (forall (m μ : Real),
+  LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → And
+    (forall (ψ φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.X) x))
+      (ξ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.Q) x)),
+    Journal.admissible A B C D₄ m μ ψ φ ξ → And
+      (MeasureTheory.Integrable (Journal.kinetic m μ (DFunLike.coe D₄ φ)) MeasureTheory.MeasureSpace.volume)
+      (And (MeasureTheory.Integrable (Journal.diagonal m μ (DFunLike.coe C ξ)) MeasureTheory.MeasureSpace.volume)
+        (forall (i j : Bool),
+        Or (Eq i Bool.true) (Eq j Bool.true) → And
+          (MeasureTheory.Integrable (Journal.off m μ (DFunLike.coe C ξ) i j) MeasureTheory.MeasureSpace.volume)
+          (Eq
+            (Complex.im
+              (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                (fun (p : Journal.X) => Journal.off m μ (DFunLike.coe C ξ) i j p))) (OfNat.ofNat 0)))))
+    (forall (ψ φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.P) x))
+      (ξ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.V Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.V) x)) (η : Real),
+    Journal.relative A B m μ ψ φ ξ → And
+      (MeasureTheory.Integrable
+        (fun (p : Journal.P) =>
+        HMul.hMul (Journal.symbol m p)
+          (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe B φ)) p)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume)
+      (And (MeasureTheory.Integrable (Journal.diag3 m μ η (DFunLike.coe A ξ)) MeasureTheory.MeasureSpace.volume)
+        (And (MeasureTheory.Integrable (Journal.off3 m μ (DFunLike.coe A ξ)) MeasureTheory.MeasureSpace.volume)
+          (Eq
+            (Complex.im
+              (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                (fun (p : Journal.P) => Journal.off3 m μ (DFunLike.coe A ξ) p))) (OfNat.ofNat 0))))))
+
+def Journal.Sharp :
+  Prop :=
+  And
+    (Exists
+      (fun (A : Journal.Transform Journal.V) =>
+      Exists
+        (fun (B : Journal.Transform Journal.P) =>
+        Exists
+          (fun (C : Journal.Transform Journal.Q) =>
+          Exists (fun (D₄ : Journal.Transform Journal.X) => Journal.transforms A B C D₄)))))
+    (Exists
+      (fun (α : Real) =>
+      And
+        (forall (r : Real),
+        Iff (And (LT.lt (OfNat.ofNat 0) r) (Eq (Journal.Λ (HDiv.hDiv (OfNat.ofNat 1) r)) (OfNat.ofNat 1))) (Eq r α))
+        (And (LT.lt (HDiv.hDiv (OfNat.ofNat 136069656978993) (OfNat.ofNat 10000000000000)) α)
+          (And (LT.lt α (HDiv.hDiv (OfNat.ofNat 136069656978995) (OfNat.ofNat 10000000000000)))
+            (forall (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P)
+              (C : Journal.Transform Journal.Q) (D₄ : Journal.Transform Journal.X),
+            Journal.transforms A B C D₄ → (forall (m μ s t γ η ζ : Real),
+            LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) s → LT.lt (OfNat.ofNat 0)
+                t →
+            (let F :
+              Subtype
+                  (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Journal.Wave Journal.X) x) →
+              Real → Prop :=
+              Journal.MSForm A B C D₄ m μ γ;
+            And
+              (Exists
+                (fun (ψ :
+                    Subtype
+                      (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Journal.Wave Journal.X) x)) =>
+                Exists (fun (e : Real) => And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (F ψ e))))
+              (And (Iff (Journal.bounded F) (LE.le (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) α))
+                (And
+                  (Iff (Journal.bounded F)
+                    (And (Journal.bounded (Journal.CDFMTForm A B m s η))
+                      (Journal.bounded (Journal.CDFMTForm A B (HDiv.hDiv (OfNat.ofNat 1) m) t ζ))))
+                  (And
+                    (LE.le (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) α → (forall (ψ :
+                        Subtype
+                          (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+                          Membership.mem (Journal.Wave Journal.X) x)) (e : Real),
+                    F ψ e → LE.le
+                      (HMul.hMul
+                        (HDiv.hDiv
+                          (Neg.neg
+                            (HMul.hMul (OfNat.ofNat 625)
+                              (HPow.hPow (Max.max (OfNat.ofNat 0) (Neg.neg γ)) (OfNat.ofNat 2))))
+                          (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 4))
+                            (HPow.hPow (HDiv.hDiv m (HAdd.hAdd m (OfNat.ofNat 1))) (OfNat.ofNat 3))))
+                        (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2))) e))
+                    (LT.lt α (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) → (forall (b : Real),
+                    Exists
+                      (fun (ψ :
+                          Subtype
+                            (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+                            Membership.mem (Journal.Wave Journal.X) x)) =>
+                      Exists
+                        (fun (e : Real) =>
+                        And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (And (F ψ e) (LT.lt e b))))))))))))))))
+
+def Journal.Fourier :
+  forall {D : Type 0} [inst._@.JournalProblem.3505552419._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  Nat → (D → D → Real) → Journal.Transform D → Prop :=
+  fun {D : Type 0} [inst._@.JournalProblem.3505552419._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D] (n : Nat)
+    (dot : D → D → Real) (U : Journal.Transform D) =>
+  Exists
+    (fun (c : Real) =>
+    And (LT.lt (OfNat.ofNat 0) c)
+      (And
+        (Eq (HMul.hMul (HPow.hPow c (OfNat.ofNat 2)) (HPow.hPow (HMul.hMul (OfNat.ofNat 2) Real.pi) n)) (OfNat.ofNat 1))
+        (forall (f :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Journal.Wave D) x)),
+        MeasureTheory.Integrable (MeasureTheory.AEEqFun.cast (Subtype.val f)) MeasureTheory.MeasureSpace.volume →
+        Filter.Eventually
+          (fun (p : D) =>
+          Eq (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p)
+            (HMul.hMul (Complex.ofReal c)
+              (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                (fun (x : D) =>
+                HMul.hMul (Complex.exp (HMul.hMul (Neg.neg Complex.I) (Complex.ofReal (dot x p))))
+                  (MeasureTheory.AEEqFun.cast (Subtype.val f) x)))))
+          (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))))
+
+def Journal.transforms (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P)
+  (C : Journal.Transform Journal.Q) (D₄ : Journal.Transform Journal.X) :
+  Prop :=
+  And (Journal.Fourier (OfNat.ofNat 3) (fun (x p : Journal.V) => Inner.inner Real x p) A)
+    (And
+      (Journal.Fourier (OfNat.ofNat 6)
+        (fun (x p : Journal.P) =>
+        HAdd.hAdd (Inner.inner Real (Prod.fst x) (Prod.fst p)) (Inner.inner Real (Prod.snd x) (Prod.snd p))) B)
+      (And
+        (Journal.Fourier (OfNat.ofNat 9)
+          (fun (x p : Journal.Q) =>
+          HAdd.hAdd (Inner.inner Real (Prod.fst x) (Prod.fst p))
+            (HAdd.hAdd (Inner.inner Real (Prod.fst (Prod.snd x)) (Prod.fst (Prod.snd p)))
+              (Inner.inner Real (Prod.snd (Prod.snd x)) (Prod.snd (Prod.snd p))))) C)
+        (Journal.Fourier (OfNat.ofNat 12)
+          (fun (x p : Journal.X) =>
+          HAdd.hAdd
+            (HAdd.hAdd (Inner.inner Real (Prod.fst (Prod.fst x)) (Prod.fst (Prod.fst p)))
+              (Inner.inner Real (Prod.snd (Prod.fst x)) (Prod.snd (Prod.fst p))))
+            (HAdd.hAdd (Inner.inner Real (Prod.fst (Prod.snd x)) (Prod.fst (Prod.snd p)))
+              (Inner.inner Real (Prod.snd (Prod.snd x)) (Prod.snd (Prod.snd p))))) D₄)))
+
+def Journal.Sob :
+  forall {D : Type 0} [inst._@.JournalProblem.2585881466._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  Journal.Transform D → (D → Real) → Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave D) x) →
+  Prop :=
+  fun {D : Type 0} [inst._@.JournalProblem.2585881466._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (U : Journal.Transform D) (w : D → Real)
+    (f :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave D) x)) =>
+  MeasureTheory.Integrable
+    (fun (p : D) =>
+    HMul.hMul (w p)
+      (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p)) (OfNat.ofNat 2)))
+    MeasureTheory.MeasureSpace.volume
+
+def Journal.tensor :
+  forall {D : Type 0} [inst._@.JournalProblem.1234455399._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave D) x) →
+    Prop) →
+  Journal.Transform (Prod D D) → (Prod D D → Real) → Subtype
+      (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave (Prod D D)) x) →
+  Prop :=
+  fun {D : Type 0} [inst._@.JournalProblem.1234455399._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (S :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave D) x) →
+      Prop) (T : Journal.Transform (Prod D D)) (w : Prod D D → Real)
+    (h :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave (Prod D D)) x)) =>
+  let graph :
+    Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave (Prod D D)) x) →
+    Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave (Prod D D)) x) →
+    Prop :=
+    fun (f z :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave (Prod D D)) x)) =>
+    Filter.Eventually
+      (fun (p : Prod D D) =>
+      Eq (MeasureTheory.AEEqFun.cast (Subtype.val z) p)
+        (HMul.hMul (Complex.ofReal (Real.sqrt (w p))) (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe T f)) p)))
+      (MeasureTheory.ae MeasureTheory.MeasureSpace.volume);
+  Exists
+    (fun (z :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave (Prod D D)) x)) =>
+    And (graph h z)
+      (Membership.mem
+        (closure
+          (SetLike.coe
+            (Submodule.span Complex
+              (setOf
+                (fun (v :
+                    Subtype
+                      (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Journal.Wave (Prod D D)) x)) =>
+                Exists
+                  (fun (f :
+                      Subtype
+                        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                        Membership.mem (Journal.Wave D) x)) =>
+                  Exists
+                    (fun (g :
+                        Subtype
+                          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                          Membership.mem (Journal.Wave D) x)) =>
+                    Exists
+                      (fun (u :
+                          Subtype
+                            (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                            Membership.mem (Journal.Wave (Prod D D)) x)) =>
+                      And (S f)
+                        (And (S g)
+                          (And
+                            (Filter.Eventually
+                              (fun (x : Prod D D) =>
+                              Eq (MeasureTheory.AEEqFun.cast (Subtype.val u) x)
+                                (HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val f) (Prod.fst x))
+                                  (MeasureTheory.AEEqFun.cast (Subtype.val g) (Prod.snd x))))
+                              (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)) (graph u v))))))))))) z))
+
+def Journal.w₁ (p : Journal.V) : Real := HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2))
+
+def Journal.w₂ (p : Journal.P) : Real := HMul.hMul (Journal.w₁ (Prod.fst p)) (Journal.w₁ (Prod.snd p))
+
+def Journal.anti (f :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.P) x)) :
+  Prop :=
+  Filter.Eventually
+    (fun (x : Journal.P) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val f) (Prod.mk (Prod.snd x) (Prod.fst x)))
+      (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val f) x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Journal.pair (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P)
+  (f :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.P) x)) :
+  Prop :=
+  And (Journal.anti f) (Journal.tensor (Journal.Sob A Journal.w₁) B Journal.w₂ f)
+
+def Journal.regular (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P)
+  (D₄ : Journal.Transform Journal.X) :
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun (Prod Journal.P Journal.P) Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave (Prod Journal.P Journal.P)) x) →
+  Prop :=
+  Journal.tensor (Journal.pair A B) D₄
+    (fun (p : Prod Journal.P Journal.P) => HMul.hMul (Journal.w₂ (Prod.fst p)) (Journal.w₂ (Prod.snd p)))
+
+def Journal.sector (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.X) x)) :
+  Prop :=
+  And
+    (Filter.Eventually
+      (fun (x : Journal.X) =>
+      Eq
+        (MeasureTheory.AEEqFun.cast (Subtype.val ψ)
+          (Prod.mk (Prod.mk (Prod.snd (Prod.fst x)) (Prod.fst (Prod.fst x))) (Prod.snd x)))
+        (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val ψ) x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+    (Filter.Eventually
+      (fun (x : Journal.X) =>
+      Eq
+        (MeasureTheory.AEEqFun.cast (Subtype.val ψ)
+          (Prod.mk (Prod.fst x) (Prod.mk (Prod.snd (Prod.snd x)) (Prod.fst (Prod.snd x)))))
+        (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val ψ) x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+
+def Journal.shifted (m μ : Real) (p : Journal.X) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd
+      (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst (Prod.fst p))) (OfNat.ofNat 2))
+        (HPow.hPow (Norm.norm (Prod.snd (Prod.fst p))) (OfNat.ofNat 2)))
+      (HMul.hMul (Inv.inv m)
+        (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst (Prod.snd p))) (OfNat.ofNat 2))
+          (HPow.hPow (Norm.norm (Prod.snd (Prod.snd p))) (OfNat.ofNat 2))))) μ
+
+def Journal.atLabel (p : Journal.P) (i : Bool) : Journal.V := ite (Eq i Bool.true) (Prod.snd p) (Prod.fst p)
+
+def Journal.trace (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) (p : Journal.X) (i j : Bool) :
+  Complex :=
+  MeasureTheory.AEEqFun.cast (Subtype.val v)
+    (Prod.mk (HAdd.hAdd (Journal.atLabel (Prod.fst p) i) (Journal.atLabel (Prod.snd p) j))
+      (Prod.mk (Journal.atLabel (Prod.fst p) (Bool.not i)) (Journal.atLabel (Prod.snd p) (Bool.not j))))
+
+def Journal.potential (m μ : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) (p : Journal.X) :
+  Complex :=
+  Finset.sum Finset.univ
+    (fun (i : Bool) =>
+    Finset.sum Finset.univ
+      (fun (j : Bool) =>
+      HMul.hMul
+        (HMul.hMul (ite (Eq i j) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1)))
+          (Inv.inv (Complex.ofReal (Journal.shifted m μ p)))) (Journal.trace v p i j)))
+
+def Journal.admissible (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P)
+  (C : Journal.Transform Journal.Q) (D₄ : Journal.Transform Journal.X) (m μ : Real)
+  (ψ φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.X) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) :
+  Prop :=
+  And (Journal.sector ψ)
+    (And (Journal.regular A B D₄ φ)
+      (And
+        (Journal.Sob C
+          (fun (q : Journal.Q) =>
+          Real.sqrt
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst q)) (OfNat.ofNat 2)))
+                (HPow.hPow (Norm.norm (Prod.fst (Prod.snd q))) (OfNat.ofNat 2)))
+              (HPow.hPow (Norm.norm (Prod.snd (Prod.snd q))) (OfNat.ofNat 2)))) ξ)
+        (Filter.Eventually
+          (fun (p : Journal.X) =>
+          Eq (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe D₄ ψ)) p)
+            (HAdd.hAdd (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe D₄ φ)) p)
+              (Journal.potential m μ (DFunLike.coe C ξ) p))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))))
+
+def Journal.kinetic (m μ : Real)
+  (u :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.X) x)) (p : Journal.X) :
+  Real :=
+  HMul.hMul (Journal.shifted m μ p)
+    (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val u) p)) (OfNat.ofNat 2))
+
+def Journal.diagonal (m μ : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) (q : Journal.Q) :
+  Real :=
+  HMul.hMul (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val v) q)) (OfNat.ofNat 2))
+    (Real.sqrt
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HDiv.hDiv (HPow.hPow (Norm.norm (Prod.fst q)) (OfNat.ofNat 2)) (HAdd.hAdd (OfNat.ofNat 1) m))
+            (HPow.hPow (Norm.norm (Prod.fst (Prod.snd q))) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HPow.hPow (Norm.norm (Prod.snd (Prod.snd q))) (OfNat.ofNat 2)) m)) μ))
+
+def Journal.off (m μ : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) (i j : Bool) (p : Journal.X) :
+  Complex :=
+  HDiv.hDiv
+    (HMul.hMul (DFunLike.coe (starRingEnd Complex) (Journal.trace v p Bool.false Bool.false)) (Journal.trace v p i j))
+    (Complex.ofReal (Journal.shifted m μ p))
+
+def Journal.MSForm (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P) (C : Journal.Transform Journal.Q)
+  (D₄ : Journal.Transform Journal.X) (m μ γ : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.X) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.X) x)) =>
+    Exists
+      (fun (ξ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Journal.Wave Journal.Q) x)) =>
+      And (Journal.admissible A B C D₄ m μ ψ φ ξ)
+        (let Φ₀ : Real :=
+          HMul.hMul
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+              (HPow.hPow (HDiv.hDiv m (HAdd.hAdd m (OfNat.ofNat 1))) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (q : Journal.Q) => Journal.diagonal m μ (DFunLike.coe C ξ) q));
+        let Φ₁ : Complex :=
+          MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (p : Journal.X) => Journal.off m μ (DFunLike.coe C ξ) Bool.true Bool.false p);
+        let Φ₂ : Complex :=
+          MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (p : Journal.X) => Journal.off m μ (DFunLike.coe C ξ) Bool.false Bool.true p);
+        let Φ₃ : Complex :=
+          Neg.neg
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (p : Journal.X) => Journal.off m μ (DFunLike.coe C ξ) Bool.true Bool.true p));
+        Eq
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (Complex.ofReal
+                (HSub.hSub
+                  (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                    (fun (p : Journal.X) => Journal.kinetic m μ (DFunLike.coe D₄ φ) p))
+                  (HMul.hMul μ (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2)))))
+              (HMul.hMul (OfNat.ofNat 4) (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (Complex.ofReal Φ₀) Φ₁) Φ₂) Φ₃)))
+            (Complex.ofReal (HMul.hMul (HMul.hMul (OfNat.ofNat 4) γ) (HPow.hPow (Norm.norm ξ) (OfNat.ofNat 2)))))
+          (Complex.ofReal a._@._internal._hyg.0))))
+
+def Journal.symbol (m : Real) (p : Journal.P) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst p)) (OfNat.ofNat 2))
+      (HPow.hPow (Norm.norm (Prod.snd p)) (OfNat.ofNat 2)))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (HAdd.hAdd m (OfNat.ofNat 1))) (Inner.inner Real (Prod.fst p) (Prod.snd p)))
+
+def Journal.G (m s : Real) (p : Journal.P) : Complex := Inv.inv (Complex.ofReal (HAdd.hAdd (Journal.symbol m p) s))
+
+def Journal.L (m s : Real) (p : Journal.V) : Real :=
+  HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+    (Real.sqrt
+      (HAdd.hAdd
+        (HMul.hMul
+          (HDiv.hDiv (HMul.hMul m (HAdd.hAdd m (OfNat.ofNat 2)))
+            (HPow.hPow (HAdd.hAdd m (OfNat.ofNat 1)) (OfNat.ofNat 2))) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2))) s))
+
+def Journal.relative (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P) (m s : Real)
+  (ψ φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.P) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.V) x)) :
+  Prop :=
+  And (Journal.anti ψ)
+    (And (Journal.anti φ)
+      (And
+        (Journal.Sob B
+          (fun (p : Journal.P) =>
+          HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst p)) (OfNat.ofNat 2)))
+            (HPow.hPow (Norm.norm (Prod.snd p)) (OfNat.ofNat 2))) φ)
+        (And (Journal.Sob A (fun (p : Journal.V) => Real.sqrt (Journal.w₁ p)) ξ)
+          (Filter.Eventually
+            (fun (p : Journal.P) =>
+            Eq (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe B ψ)) p)
+              (HAdd.hAdd (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe B φ)) p)
+                (HMul.hMul (Journal.G m s p)
+                  (HSub.hSub (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe A ξ)) (Prod.snd p))
+                    (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe A ξ)) (Prod.fst p))))))
+            (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)))))
+
+def Journal.diag3 (m s η : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.V) x)) (p : Journal.V) :
+  Real :=
+  HMul.hMul (HAdd.hAdd η (Journal.L m s p))
+    (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val v) p)) (OfNat.ofNat 2))
+
+def Journal.off3 (m s : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.V) x)) (p : Journal.P) :
+  Complex :=
+  HMul.hMul
+    (HMul.hMul (DFunLike.coe (starRingEnd Complex) (MeasureTheory.AEEqFun.cast (Subtype.val v) (Prod.fst p)))
+      (MeasureTheory.AEEqFun.cast (Subtype.val v) (Prod.snd p))) (Journal.G m s p)
+
+def Journal.CDFMTForm (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P) (m s η : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.P) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Journal.P Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave Journal.P) x)) =>
+    Exists
+      (fun (ξ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Journal.V Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Journal.Wave Journal.V) x)) =>
+      And (Journal.relative A B m s ψ φ ξ)
+        (Eq
+          (HAdd.hAdd
+            (Complex.ofReal
+              (HAdd.hAdd
+                (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                  (fun (p : Journal.P) =>
+                  HMul.hMul (Journal.symbol m p)
+                    (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe B φ)) p))
+                      (OfNat.ofNat 2))))
+                (HMul.hMul s
+                  (HSub.hSub (HPow.hPow (Norm.norm φ) (OfNat.ofNat 2)) (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2))))))
+            (HMul.hMul (OfNat.ofNat 2)
+              (HAdd.hAdd
+                (Complex.ofReal
+                  (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                    (fun (p : Journal.V) => Journal.diag3 m s η (DFunLike.coe A ξ) p)))
+                (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                  (fun (p : Journal.P) => Journal.off3 m s (DFunLike.coe A ξ) p)))))
+          (Complex.ofReal a._@._internal._hyg.0))))
+
+def Journal.Λ (a._@._internal._hyg.0 : Real) : Real :=
+  HMul.hMul
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) Real.pi)
+      (HPow.hPow (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+    (HSub.hSub
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (Real.sqrt (HMul.hMul a._@._internal._hyg.0 (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))))
+      (Real.arcsin (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))))
+
+def Journal.bounded :
+  forall {D : Type 0} [inst._@.JournalProblem.2980847219._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.JournalProblem.2980847219._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave D) x) →
+      Real → Prop) =>
+  Exists
+    (fun (b : Real) =>
+    forall (ψ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Journal.Wave D) x)) (e : Real),
+    Eq (Norm.norm ψ) (OfNat.ofNat 1) → F ψ e → LE.le b e)
+
+theorem JournalAudit.regular_iff :
+  forall {A : Journal.Transform Journal.V} {B : Journal.Transform Journal.P} {C : Journal.Transform Journal.Q}
+    {T : Journal.Transform Journal.X},
+  Contact.TensorEquivalence → Journal.transforms A B C T → (forall (φ :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun Journal.X Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Journal.Wave Journal.X) x)),
+  Iff (Journal.regular A B T φ)
+    (And (Contact.fermion4 φ) (Journal.Sob T (Contact.weight Contact.Regularity.particles) φ))) :=
+  _
+
+theorem JournalAudit.potential_eq (m μ : Real)
+  (v :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Journal.Q Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Journal.Wave Journal.Q) x)) (p : Journal.X) :
+  Eq (Journal.potential m μ v p)
+    (HDiv.hDiv
+      (HAdd.hAdd (HSub.hSub (HSub.hSub (Contact.c11 v p) (Contact.c12 v p)) (Contact.c21 v p)) (Contact.c22 v p))
+      (Complex.ofReal (HAdd.hAdd (Contact.free4 m p) μ))) :=
+  _
+
+theorem JournalAudit.four_eq :
+  forall {A : Journal.Transform Journal.V} {B : Journal.Transform Journal.P} {C : Journal.Transform Journal.Q}
+    {T : Journal.Transform Journal.X},
+  Contact.TensorEquivalence → Journal.transforms A B C T → (forall (m μ γ : Real),
+  Eq (Journal.MSForm A B C T m μ γ) (Contact.position4 T C Contact.Regularity.particles m μ γ)) :=
+  _
+
+theorem JournalAudit.three_eq (A : Journal.Transform Journal.V) (B : Journal.Transform Journal.P) (m s η : Real) :
+  Eq (Journal.CDFMTForm A B m s η) (Contact.position3 B A m s η) :=
+  _
+
+theorem Stability.audited_source_model :
+  And (And (And (And Contact.WellDefined Contact.Threshold) Contact.ClosureAtThreshold) Contact.FourierEquivalence)
+    Contact.TensorEquivalence :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

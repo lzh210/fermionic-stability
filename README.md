@@ -1,0 +1,77 @@
+# The sharp mass threshold for two pairs of fermions with point interactions
+
+**Zih-Heng Liang** · Peking University
+
+[Repository](https://github.com/lzh210/fermionic-stability) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
+
+For the three-dimensional $2+2$ contact form of [Moser and Seiringer](https://research-explorer.ista.ac.at/download/154/5729#page=3), stability holds **if and only if the larger mass divided by the smaller one is at most the critical trimer ratio**. Equality is included. For masses $1/2$ and $m/2$ the criterion is
+
+$$
+\max(m,1/m)\leq \alpha_*,\qquad
+13.6069656978993<\alpha_*<13.6069656978995 .
+$$
+
+The exact value is $\alpha_*=a_*/(1-a_*)$, where $a_*$ is the unique root in $(0,1)$ of
+
+$$
+\frac{2}{\pi a_*^2}
+\left(\frac{a_*}{\sqrt{1-a_*^2}}-\arcsin a_*\right)=1 .
+$$
+
+Stability means bounded energy from below on the unit sphere for a **fixed, finite real form coupling**. The choice of coupling does not change the mass criterion. The theorem gives a lower bound throughout the stable interval, a closed form and its self-adjoint Hamiltonian there, and normalized waves with arbitrarily negative energy outside. It concerns the specified quadratic form. A finite-range limit and a classification of other extensions lie outside its scope.
+
+## Start with the statements
+
+For the closest transcription of the published equations, read [JournalProblem.lean](formal/JournalProblem.lean). It imports only Mathlib. The proof of [`JournalAudit.verified`](formal/JournalAudit.lean) checks that the energy graphs agree, including the completed tensor products in the regular part and the signs of the exchanges. It proves integrability of all terms as well as the sharp criterion.
+
+The position-space result is [`ArticleAudit.article`](formal/ArticleAudit.lean). It follows from a single theorem with no hypotheses, whose five propositions are defined independently of the proof.
+
+```lean
+Stability.audited_source_model :
+  (((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧
+    Contact.FourierEquivalence) ∧ Contact.TensorEquivalence
+```
+
+| Question | Lean definitions |
+|---|---|
+| Which waves, energies, mass ratio and trimer are compared? | [PhysicalModel.lean](formal/Stability/PhysicalModel.lean) |
+| Are all integrals defined and is the form nonvacuous? | [PhysicalAudit.lean](formal/Stability/PhysicalAudit.lean) |
+| Which closure and which Hamiltonian? | [PhysicalClosure.lean](formal/Stability/PhysicalClosure.lean) |
+| How are position and momentum related? | [PositionSpec.lean](formal/Stability/PositionSpec.lean) |
+| How are the regular Sobolev tensor products interpreted? | [TensorSpec.lean](formal/Stability/TensorSpec.lean) |
+
+[Section 11 of the paper](output/pdf/cartesian.pdf#page=26) maps the argument to Lean declarations. The [model audit](MODEL_AUDIT.md) compares the sources equation by equation. Neither kernel replay nor an automated comparison can decide which physical model to use.
+
+## Reproduce the result
+
+On Linux x86-64, with Python 3.10 or newer and GNU Make, run the following from this directory. The short checks use the Python standard library and GNU `sha256sum`.
+
+```sh
+make quick
+```
+
+To rebuild the theorem from source, also install Git, wget, GNU tar, zstd and a C toolchain. Allow several hours, internet access to public GitHub repositories and at least 12 GiB of free space. Each build uses a fresh directory. Run in order.
+
+```sh
+make verify JOBS=4
+make article JOBS=4
+make journal JOBS=4
+```
+
+The first command rebuilds dependencies and all 299 proof modules with Lean 4.24.0, exports the standalone definitions before compiling the proof, checks the result with Nanoda, then runs `lean4checker --fresh`. The other two commands check the position-space corollary and the separate transcription with Nanoda. The [verification guide](VERIFICATION.md) includes the independent Lean 4.37.0 build, tests with deliberately incorrect inputs and optional additional replays. [VERIFY-MODEL.md](VERIFY-MODEL.md) gives direct commands for inspecting individual modules.
+
+For additional diagnostics, install the pinned packages in a separate Python 3.10–3.12 environment.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+make check PYTHON=.venv/bin/python
+```
+
+The integer programs in [cert](cert) recompute the inequalities. The two [generators](scripts) can reproduce the Lean witnesses. Lean verifies all 595 cells and both covers in its kernel. No simulation, quadrature in floating point or Python calculation is a premise.
+
+## Article and citation
+
+[LaTeX sources](paper/cartesian.tex) · [Citation metadata](CITATION.cff) · [Building the release](RELEASE.md)
+
+Please cite the article if you use this work. Code and certificate data are distributed under the [Apache License 2.0](LICENSE). The paper and research notes are licensed under [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) for attributions and the paper for the disclosure of AI assistance.

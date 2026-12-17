@@ -1,0 +1,100 @@
+Lean 4.37.0, isolated source build on Linux x86-64, 12 workers
+7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43 lean-4.37.0-linux.tar.zst
+extract passed in 7.5 s
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06 con-leche
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de con-ron
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542 leanexport
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e lean-toolchain
+ac16dca3c5560083b79770c61072113dcd1c8022b7e45573a61a02a34979bf8c lakefile.toml
+c66f609b878c3e45396165485c25559f5d422ccb78d3d809d5a1406ff7d31fa8 lake-manifest.json
+62d03570df510b4af85427e7aad9a295b5c53088bcf5b1339eca52f9fe022c1f Stability/PhysicalModel.lean
+ad26acce241ee139c63bf84f56d15fe38af3d2b0df7dd45f1a04e2016516c33f Stability/PhysicalAudit.lean
+3e17aa953ca661241876aed10a178ade05515b139725cf9bf0c9d465f405d093 Stability/PhysicalClosure.lean
+111c38e45da09aa9bb9a54cf14d787fc9444f3fb3adeb86d55bcd4ab0eb0d736 Stability/PositionSpec.lean
+ba0917200c53458de0fce3cd30cb29e366ef84ffdb4a0990fe2928be42410078 Stability/TensorSpec.lean
+init-mathlib passed in 0.0 s
+fetch-mathlib passed in 1.9 s
+checkout-mathlib passed in 2.1 s
+Using local Git origin for mathlib
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a mathlib
+init-plausible passed in 0.0 s
+fetch-plausible passed in 0.1 s
+checkout-plausible passed in 0.0 s
+Using local Git origin for plausible
+a8bf4891aaf66ddc65658bd750547a9bf92d24e9 plausible
+init-LeanSearchClient passed in 0.0 s
+fetch-LeanSearchClient passed in 0.1 s
+checkout-LeanSearchClient passed in 0.0 s
+Using local Git origin for LeanSearchClient
+bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c LeanSearchClient
+init-importGraph passed in 0.0 s
+fetch-importGraph passed in 1.2 s
+checkout-importGraph passed in 0.3 s
+Using local Git origin for importGraph
+f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 importGraph
+init-proofwidgets passed in 0.0 s
+fetch-proofwidgets passed in 0.4 s
+checkout-proofwidgets passed in 0.1 s
+Using local Git origin for proofwidgets
+b73b2425e20b658d63cd5ae2ed30be6348834470 proofwidgets
+init-aesop passed in 0.0 s
+fetch-aesop passed in 0.6 s
+checkout-aesop passed in 0.0 s
+Using local Git origin for aesop
+ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 aesop
+init-Qq passed in 0.0 s
+fetch-Qq passed in 0.1 s
+checkout-Qq passed in 0.0 s
+Using local Git origin for Qq
+18f91fdfbd847b5caa9f53cab0431d61a070bb7e Qq
+init-batteries passed in 0.0 s
+fetch-batteries passed in 0.3 s
+checkout-batteries passed in 0.0 s
+Using local Git origin for batteries
+18769424d1fbdc9c879be31a1c59d2f3aa5622b1 batteries
+init-Cli passed in 0.0 s
+fetch-Cli passed in 0.0 s
+checkout-Cli passed in 0.0 s
+Using local Git origin for Cli
+34f029c3662d55f9d83b8231c636030769aaa555 Cli
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a mathlib
+a8bf4891aaf66ddc65658bd750547a9bf92d24e9 plausible
+bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c LeanSearchClient
+f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 importGraph
+b73b2425e20b658d63cd5ae2ed30be6348834470 proofwidgets
+ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 aesop
+18f91fdfbd847b5caa9f53cab0431d61a070bb7e Qq
+18769424d1fbdc9c879be31a1c59d2f3aa5622b1 batteries
+34f029c3662d55f9d83b8231c636030769aaa555 Cli
+Prebuild .olean files .lake/config/1/lakefile.olean .lake/config/5/lakefile.olean
+problem passed in 461.9 s
+Build completed successfully (6094 jobs).
+cee7b794f047a31200c77e59342c586f541321d3cba58035aba53b1d10ef5608 kernel.ndjson (13039 bytes)
+2275dca32533e84371826391d5dc9cd503e8480225be8c5373c25112c323db06 spec.ndjson (195043507 bytes)
+challenge passed in 1.4 s
+f3f0589b1200bf38fb5a3ef24f35df9f80d404552ef8e97bc0c16e0bc1f7a2e0 challenge.ndjson (195044317 bytes)
+556f526ce6c02546a8ca6377bea3274cb93b3f34ad037f7019625118ce686006 lean437.patch
+lean437.patch passed in 0.0 s
+a07934b36428af5b651bd4f5e5cbcf36dfcb91d1779dd9aff3366667e9a976fe lean437-model.patch
+lean437-model.patch passed in 0.0 s
+200a386ae9fc38ef72bb4cda1adf76b016e13d7037780c8d65fb3e27f7af9240 sources.sha256
+solution passed in 794.6 s
+Build completed successfully (8406 jobs).
+statement passed in 1.6 s
+Stability.audited_source_model :
+  (((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧
+    Contact.TensorEquivalence
+'Stability.audited_source_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+roots passed in 35.5 s
+41b84a63004277f87329c52c6c385e261c746f73bceccd848a22c146d16c7278 proof.ndjson (511437584 bytes)
+4b19c9fc36272c50b42ec028545a09d941c20c1e6da0c756a9271dc5dbf68f8b all.ndjson (521876740 bytes)
+66504 declarations, including 7333 safe project constants.
+con-ron passed in 121.6 s
+con-ron: accepted 34518 declarations, 1 axioms justified by the solution all.ndjson (64178 declarations accepted) (--verified)
+con-ron: axiom Stability.audited_source_model justified by the solution
+con-leche passed in 257.9 s
+con-leche: accepted 34518 declarations, 1 axioms justified by the solution all.ndjson (64178 declarations accepted) (--verified)
+con-leche: axiom Stability.audited_source_model justified by the solution
+sources passed in 0.1 s
+External comparison completed in 1810.6 s.

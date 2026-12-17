@@ -1,0 +1,6 @@
+0fd71e2a4ec1dbea9ec299f669983d0b21a58898358423c21103ddf4e0afa5ee proof.ndjson (490673183 bytes)
+3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3 proof.ndjson (490673183 bytes)
+Hygiene name 300080 changed from 155 to 157, binder uses [('forallE', 5600205), ('forallE', 5600221), ('lam', 5600250), ('lam', 5603625)].
+Hygiene name 300085 changed from 179 to 181, binder uses [('lam', 5600242)].
+Hygiene name 300100 changed from 130 to 132, binder uses [('lam', 5603758)].
+Equality up to 3 binder labels verified.

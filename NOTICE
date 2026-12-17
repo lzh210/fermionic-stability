@@ -1,0 +1,22 @@
+The sharp mass threshold for two pairs of fermions with point interactions
+Copyright 2026 Zih-Heng Liang
+
+The code, including the Lean formalization, verification tools, numerical
+programs and certificate data, is released under the Apache License,
+Version 2.0. See LICENSE.
+
+The manuscript, its LaTeX sources and the accompanying research notes
+are released under Creative Commons Attribution 4.0 International.
+See paper/LICENSE and https://creativecommons.org/licenses/by/4.0/.
+
+The optional compatibility patches scripts/lean4lean-424.patch and
+scripts/lean4lean-437.patch contain context from Lean4Lean, distributed
+under the Apache License, Version 2.0.
+https://github.com/digama0/lean4lean
+Main.lean and Lean4Lean/Replay.lean
+Copyright (c) 2023 Scott Morrison. All rights reserved.
+
+The patches modify the build pins, environment interfaces and replay
+entry point for this verification. The 4.37 patch also adapts a primitive
+lemma name and enables quotient checks. The upstream checker itself,
+Lean, Mathlib and downloaded dependencies retain their own licenses.

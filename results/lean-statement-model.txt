@@ -1,0 +1,1656 @@
+theorem Stability.audited_source_model :
+  And (And (And (And Contact.WellDefined Contact.Threshold) Contact.ClosureAtThreshold) Contact.FourierEquivalence)
+    Contact.TensorEquivalence :=
+  _
+
+def Contact.WellDefined :
+  Prop :=
+  forall (m μ s γ : Real),
+  LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) s → And (Contact.validity3 m μ γ)
+    (And (forall (w : Contact.Regularity), Contact.validity4 w m μ γ)
+      (And (Eq (Contact.form3 m μ γ) (Contact.form3 m s γ))
+        (And
+          (Eq (Contact.form4 Contact.Regularity.isotropic m μ γ) (Contact.form4 Contact.Regularity.isotropic m s γ))
+          (forall (w v : Contact.Regularity) (b : Real),
+          Iff (Contact.lower (Contact.form4 w m μ γ) b) (Contact.lower (Contact.form4 v m s γ) b)))))
+
+def Contact.Threshold :
+  Prop :=
+  Exists
+    (fun (α : Real) =>
+    And (Contact.critical α)
+      (And (forall (β : Real), Contact.critical β → Eq β α)
+        (And (LT.lt (HDiv.hDiv (OfNat.ofNat 136069656978993) (OfNat.ofNat 10000000000000)) α)
+          (And (LT.lt α (HDiv.hDiv (OfNat.ofNat 136069656978995) (OfNat.ofNat 10000000000000)))
+            (forall (m μ s t γ η₁ η₂ : Real),
+            LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) s → LT.lt (OfNat.ofNat 0)
+                t →
+            (forall (w : Contact.Regularity),
+            And
+              (Iff (Contact.stable (Contact.form4 w m μ γ))
+                (And (LE.le (HDiv.hDiv (OfNat.ofNat 1) α) m) (LE.le m α)))
+              (And (Iff (Contact.stable (Contact.form3 m s η₁)) (LE.le (HDiv.hDiv (OfNat.ofNat 1) α) m))
+                (And
+                  (Iff (Contact.stable (Contact.form4 w m μ γ))
+                    (And (Contact.stable (Contact.form3 m s η₁))
+                      (Contact.stable (Contact.form3 (HDiv.hDiv (OfNat.ofNat 1) m) t η₂))))
+                  (And
+                    (LE.le m (OfNat.ofNat 1) → Iff (Contact.stable (Contact.form4 w m μ γ))
+                      (Contact.stable (Contact.form3 m s η₁)))
+                    (And
+                      (And (LE.le (HDiv.hDiv (OfNat.ofNat 1) α) m) (LE.le m α) → Contact.lower
+                        (Contact.form4 w m μ γ)
+                        (HDiv.hDiv
+                          (HMul.hMul (Neg.neg (OfNat.ofNat 625))
+                            (HPow.hPow (Max.max (OfNat.ofNat 0) (Neg.neg γ)) (OfNat.ofNat 2)))
+                          (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 4))
+                            (HPow.hPow (HDiv.hDiv m (HAdd.hAdd m (OfNat.ofNat 1))) (OfNat.ofNat 3)))))
+                      (And
+                        (Or (LT.lt m (HDiv.hDiv (OfNat.ofNat 1) α)) (LT.lt α m) → Contact.collapse
+                          (Contact.form4 w m μ γ))
+                        (LT.lt m (HDiv.hDiv (OfNat.ofNat 1) α) → Contact.collapse
+                          (Contact.form3 m s η₁)))))))))))))
+
+def Contact.ClosureAtThreshold :
+  Prop :=
+  forall (m μ s γ : Real),
+  LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) s → And
+    (Contact.stable (Contact.form3 m μ γ) → Contact.closureLaw (Contact.form3 m μ γ) Contact.fermion3)
+    (forall (w : Contact.Regularity),
+    Contact.stable (Contact.form4 w m μ γ) → And (Contact.closureLaw (Contact.form4 w m μ γ) Contact.fermion4)
+      (forall (v : Contact.Regularity),
+      Eq (Contact.completed (Contact.form4 w m μ γ)) (Contact.completed (Contact.form4 v m s γ))))
+
+def Contact.FourierEquivalence :
+  Prop :=
+  And
+    (ExistsUnique
+      (fun (U :
+          LinearIsometryEquiv (RingHom.id Complex)
+            (Subtype
+              (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L Contact.X) x))
+            (Subtype
+              (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L Contact.X) x))) =>
+      Contact.unitaryFourier (OfNat.ofNat 12) Contact.dot12 U))
+    (And
+      (ExistsUnique
+        (fun (C :
+            LinearIsometryEquiv (RingHom.id Complex)
+              (Subtype
+                (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L Contact.Y) x))
+              (Subtype
+                (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L Contact.Y) x))) =>
+        Contact.unitaryFourier (OfNat.ofNat 9) Contact.dot9 C))
+      (And
+        (ExistsUnique
+          (fun (U :
+              LinearIsometryEquiv (RingHom.id Complex)
+                (Subtype
+                  (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L Contact.Z) x))
+                (Subtype
+                  (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L Contact.Z) x))) =>
+          Contact.unitaryFourier (OfNat.ofNat 6) Contact.dot6 U))
+        (And
+          (ExistsUnique
+            (fun (C :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))) =>
+            Contact.unitaryFourier (OfNat.ofNat 3) (fun (x p : Contact.V) => Inner.inner Real x p) C))
+          (forall (m μ γ : Real),
+          LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → And
+            (forall (U :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.X) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.X) x)))
+              (C :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.Y) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.Y) x))),
+            Contact.unitaryFourier (OfNat.ofNat 12) Contact.dot12 U → Contact.unitaryFourier (OfNat.ofNat 9)
+                Contact.dot9 C →
+            (forall (w : Contact.Regularity),
+            Contact.equivalent U Contact.fermion4 (Contact.position4 U C w m μ γ) (Contact.form4 w m μ γ)))
+            (forall (U :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.Z) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.Z) x)))
+              (C :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))),
+            Contact.unitaryFourier (OfNat.ofNat 6) Contact.dot6 U → Contact.unitaryFourier (OfNat.ofNat 3)
+                (fun (x p : Contact.V) => Inner.inner Real x p) C →
+            Contact.equivalent U Contact.fermion3 (Contact.position3 U C m μ γ) (Contact.form3 m μ γ))))))
+
+def Contact.TensorEquivalence :
+  Prop :=
+  forall (C :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.V) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.V) x)))
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.Z) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.Z) x)))
+    (T :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.X) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.X) x))),
+  Contact.unitaryFourier (OfNat.ofNat 3) (fun (x p : Contact.V) => Inner.inner Real x p) C → Contact.unitaryFourier
+      (OfNat.ofNat 6) Contact.dot6 U →
+  Contact.unitaryFourier (OfNat.ofNat 12) Contact.dot12 T → And
+    (Contact.tensorSpace C U Contact.oneWeight Contact.bothWeight
+      (fun (x._@.Stability.TensorSpec.636830358._hygCtx._hyg.52 :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.V) x)) =>
+      True)
+      (fun (x._@.Stability.TensorSpec.636830358._hygCtx._hyg.59 :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun (Prod Contact.V Contact.V) Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L (Prod Contact.V Contact.V)) x)) =>
+      True))
+    (And
+      (Contact.tensorSpace U T Contact.twoWeight (Contact.weight Contact.Regularity.species) Contact.fermion3
+        Contact.fermion4)
+      (Contact.tensorSpace U T Contact.bothWeight (Contact.weight Contact.Regularity.particles) Contact.fermion3
+        Contact.fermion4))
+
+def Contact.trimerScore (a._@._internal._hyg.0 : Real) : Real :=
+  HMul.hMul
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) Real.pi)
+      (HPow.hPow (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+    (HSub.hSub
+      (HDiv.hDiv (OfNat.ofNat 1)
+        (Real.sqrt (HMul.hMul a._@._internal._hyg.0 (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 2)))))
+      (Real.arcsin (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd a._@._internal._hyg.0 (OfNat.ofNat 1)))))
+
+def Contact.critical (a._@._internal._hyg.0 : Real) : Prop :=
+  And (LT.lt (OfNat.ofNat 0) a._@._internal._hyg.0)
+    (Eq (Contact.trimerScore (HDiv.hDiv (OfNat.ofNat 1) a._@._internal._hyg.0)) (OfNat.ofNat 1))
+
+def Contact.stable :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  BddBelow
+    (setOf
+      (fun (e : Real) =>
+      Exists
+        (fun (ψ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (F ψ e))))
+
+def Contact.lower :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.3510535531._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Real → Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalModel.3510535531._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) (b : Real) =>
+  forall (ψ :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+    (e : Real),
+  F ψ e → LE.le (HMul.hMul b (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2))) e
+
+def Contact.collapse :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalModel.1200890646._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  forall (b : Real),
+  Exists
+    (fun (ψ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)) =>
+    Exists (fun (e : Real) => And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (And (F ψ e) (LT.lt e b))))
+
+def Contact.form4 (w : Contact.Regularity) (m μ γ : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.X) x)) =>
+    Exists
+      (fun (ξ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.Y) x)) =>
+      And (Contact.inputs4 w φ ξ)
+        (And (Contact.split4 m μ ψ φ ξ)
+          (Eq (Contact.energy4 m μ γ ψ φ ξ) (Complex.ofReal a._@._internal._hyg.0)))))
+
+def Contact.form3 (m s η : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  Exists
+    (fun (ξ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.V) x)) =>
+    And (Contact.inputs3 m s ψ ξ) (Eq (Contact.energy3 m s η ψ ξ) (Complex.ofReal a._@._internal._hyg.0)))
+
+def Contact.energy4 (m μ γ : Real)
+  (ψ φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) :
+  Complex :=
+  HAdd.hAdd
+    (HAdd.hAdd
+      (Complex.ofReal
+        (HSub.hSub
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (x : Contact.X) => Contact.kinetic4 m μ φ x))
+          (HMul.hMul μ (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2)))))
+      (HMul.hMul (OfNat.ofNat 4) (Contact.charge4 m μ ξ)))
+    (Complex.ofReal (HMul.hMul (HMul.hMul (OfNat.ofNat 4) γ) (HPow.hPow (Norm.norm ξ) (OfNat.ofNat 2))))
+
+def Contact.energy3 (m s η : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.V) x)) :
+  Complex :=
+  HAdd.hAdd
+    (Complex.ofReal
+      (HSub.hSub
+        (HAdd.hAdd
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (z : Contact.Z) =>
+            HMul.hMul (Contact.free3 m z) (HPow.hPow (Norm.norm (Contact.regular3 m s ψ ξ z)) (OfNat.ofNat 2))))
+          (HMul.hMul s
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (z : Contact.Z) => HPow.hPow (Norm.norm (Contact.regular3 m s ψ ξ z)) (OfNat.ofNat 2)))))
+        (HMul.hMul s (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2)))))
+    (HMul.hMul (OfNat.ofNat 2)
+      (HAdd.hAdd
+        (Complex.ofReal
+          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+            (fun (p : Contact.V) => Contact.diagonal3 m s η ξ p)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume (fun (z : Contact.Z) => Contact.exchange3 m s ξ z))))
+
+def Contact.charge4 (m μ : Real)
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) :
+  Complex :=
+  HSub.hSub
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (Complex.ofReal
+          (HMul.hMul
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+              (HPow.hPow (HDiv.hDiv m (HAdd.hAdd m (OfNat.ofNat 1))) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2))))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (y : Contact.Y) => Contact.diagonal4 m μ ξ y))))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : Contact.X) => Contact.exchange4 m μ ξ Contact.c21 x)))
+      (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+        (fun (x : Contact.X) => Contact.exchange4 m μ ξ Contact.c12 x)))
+    (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+      (fun (x : Contact.X) => Contact.exchange4 m μ ξ Contact.c22 x))
+
+def Contact.inputs4 (w : Contact.Regularity)
+  (φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) :
+  Prop :=
+  And (Contact.fermion4 φ)
+    (And
+      (MeasureTheory.Integrable
+        (fun (x : Contact.X) =>
+        HMul.hMul (Contact.weight w x)
+          (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val φ) x)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume)
+      (MeasureTheory.Integrable
+        (fun (y : Contact.Y) =>
+        HMul.hMul
+          (Real.sqrt
+            (HAdd.hAdd
+              (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst y)) (OfNat.ofNat 2)))
+                (HPow.hPow (Norm.norm (Prod.fst (Prod.snd y))) (OfNat.ofNat 2)))
+              (HPow.hPow (Norm.norm (Prod.snd (Prod.snd y))) (OfNat.ofNat 2))))
+          (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val ξ) y)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume))
+
+def Contact.inputs3 (m s : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.V) x)) :
+  Prop :=
+  And (Contact.fermion3 ψ)
+    (And
+      (MeasureTheory.Integrable
+        (fun (p : Contact.V) =>
+        HMul.hMul (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2))))
+          (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val ξ) p)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume)
+      (MeasureTheory.Integrable
+        (fun (z : Contact.Z) =>
+        HMul.hMul
+          (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst z)) (OfNat.ofNat 2)))
+            (HPow.hPow (Norm.norm (Prod.snd z)) (OfNat.ofNat 2)))
+          (HPow.hPow (Norm.norm (Contact.regular3 m s ψ ξ z)) (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume))
+
+def Contact.fermion4 (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x)) :
+  Prop :=
+  And
+    (Filter.Eventually
+      (fun (x : Contact.X) =>
+      Eq (MeasureTheory.AEEqFun.cast (Subtype.val ψ) (Prod.mk (Prod.swap (Prod.fst x)) (Prod.snd x)))
+        (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val ψ) x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+    (Filter.Eventually
+      (fun (x : Contact.X) =>
+      Eq (MeasureTheory.AEEqFun.cast (Subtype.val ψ) (Prod.mk (Prod.fst x) (Prod.swap (Prod.snd x))))
+        (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val ψ) x))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume))
+
+def Contact.fermion3 (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x)) :
+  Prop :=
+  Filter.Eventually
+    (fun (z : Contact.Z) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val ψ) (Prod.swap z))
+      (Neg.neg (MeasureTheory.AEEqFun.cast (Subtype.val ψ) z))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Contact.free4 (m : Real) (a._@._internal._hyg.0 : Contact.X) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst (Prod.fst a._@._internal._hyg.0))) (OfNat.ofNat 2))
+      (HPow.hPow (Norm.norm (Prod.snd (Prod.fst a._@._internal._hyg.0))) (OfNat.ofNat 2)))
+    (HDiv.hDiv
+      (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst (Prod.snd a._@._internal._hyg.0))) (OfNat.ofNat 2))
+        (HPow.hPow (Norm.norm (Prod.snd (Prod.snd a._@._internal._hyg.0))) (OfNat.ofNat 2))) m)
+
+def Contact.free3 (m : Real) (z : Contact.Z) : Real :=
+  HAdd.hAdd
+    (HAdd.hAdd (HPow.hPow (Norm.norm (Prod.fst z)) (OfNat.ofNat 2))
+      (HPow.hPow (Norm.norm (Prod.snd z)) (OfNat.ofNat 2)))
+    (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (HAdd.hAdd m (OfNat.ofNat 1))) (Inner.inner Real (Prod.fst z) (Prod.snd z)))
+
+def Contact.c11 (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) (x : Contact.X) :
+  Complex :=
+  MeasureTheory.AEEqFun.cast (Subtype.val ξ)
+    (Prod.mk (HAdd.hAdd (Prod.fst (Prod.fst x)) (Prod.fst (Prod.snd x)))
+      (Prod.mk (Prod.snd (Prod.fst x)) (Prod.snd (Prod.snd x))))
+
+def Contact.c12 (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) (x : Contact.X) :
+  Complex :=
+  MeasureTheory.AEEqFun.cast (Subtype.val ξ)
+    (Prod.mk (HAdd.hAdd (Prod.fst (Prod.fst x)) (Prod.snd (Prod.snd x)))
+      (Prod.mk (Prod.snd (Prod.fst x)) (Prod.fst (Prod.snd x))))
+
+def Contact.c21 (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) (x : Contact.X) :
+  Complex :=
+  MeasureTheory.AEEqFun.cast (Subtype.val ξ)
+    (Prod.mk (HAdd.hAdd (Prod.snd (Prod.fst x)) (Prod.fst (Prod.snd x)))
+      (Prod.mk (Prod.fst (Prod.fst x)) (Prod.snd (Prod.snd x))))
+
+def Contact.c22 (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) (x : Contact.X) :
+  Complex :=
+  MeasureTheory.AEEqFun.cast (Subtype.val ξ)
+    (Prod.mk (HAdd.hAdd (Prod.snd (Prod.fst x)) (Prod.snd (Prod.snd x)))
+      (Prod.mk (Prod.fst (Prod.fst x)) (Prod.fst (Prod.snd x))))
+
+def Contact.split4 (m μ : Real)
+  (ψ φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) :
+  Prop :=
+  Filter.Eventually
+    (fun (x : Contact.X) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val ψ) x)
+      (HAdd.hAdd (MeasureTheory.AEEqFun.cast (Subtype.val φ) x)
+        (HDiv.hDiv
+          (HAdd.hAdd (HSub.hSub (HSub.hSub (Contact.c11 ξ x) (Contact.c12 ξ x)) (Contact.c21 ξ x))
+            (Contact.c22 ξ x)) (Complex.ofReal (HAdd.hAdd (Contact.free4 m x) μ)))))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Contact.regular3 (m s : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x))
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.V) x)) (z : Contact.Z) :
+  Complex :=
+  HSub.hSub (MeasureTheory.AEEqFun.cast (Subtype.val ψ) z)
+    (HDiv.hDiv
+      (HSub.hSub (MeasureTheory.AEEqFun.cast (Subtype.val ξ) (Prod.snd z))
+        (MeasureTheory.AEEqFun.cast (Subtype.val ξ) (Prod.fst z))) (Complex.ofReal (HAdd.hAdd (Contact.free3 m z) s)))
+
+def Contact.kinetic4 (m μ : Real)
+  (φ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x)) (a._@._internal._hyg.0 : Contact.X) :
+  Real :=
+  HMul.hMul (HAdd.hAdd (Contact.free4 m a._@._internal._hyg.0) μ)
+    (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val φ) a._@._internal._hyg.0)) (OfNat.ofNat 2))
+
+def Contact.diagonal4 (m μ : Real)
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x)) (y : Contact.Y) :
+  Real :=
+  HMul.hMul (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val ξ) y)) (OfNat.ofNat 2))
+    (Real.sqrt
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (HDiv.hDiv (HPow.hPow (Norm.norm (Prod.fst y)) (OfNat.ofNat 2)) (HAdd.hAdd (OfNat.ofNat 1) m))
+            (HPow.hPow (Norm.norm (Prod.fst (Prod.snd y))) (OfNat.ofNat 2)))
+          (HDiv.hDiv (HPow.hPow (Norm.norm (Prod.snd (Prod.snd y))) (OfNat.ofNat 2)) m)) μ))
+
+def Contact.exchange4 (m μ : Real)
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Y) x))
+  (c :
+    Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.Y) x) →
+    Contact.X → Complex) (x : Contact.X) :
+  Complex :=
+  HDiv.hDiv (HMul.hMul (DFunLike.coe (starRingEnd Complex) (Contact.c11 ξ x)) (c ξ x))
+    (Complex.ofReal (HAdd.hAdd (Contact.free4 m x) μ))
+
+def Contact.diagonal3 (m s η : Real)
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.V) x)) (p : Contact.V) :
+  Real :=
+  HMul.hMul (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val ξ) p)) (OfNat.ofNat 2))
+    (HAdd.hAdd η
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow Real.pi (OfNat.ofNat 2)))
+        (Real.sqrt
+          (HAdd.hAdd
+            (HMul.hMul
+              (HDiv.hDiv (HMul.hMul m (HAdd.hAdd m (OfNat.ofNat 2)))
+                (HPow.hPow (HAdd.hAdd m (OfNat.ofNat 1)) (OfNat.ofNat 2))) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2)))
+            s))))
+
+def Contact.exchange3 (m s : Real)
+  (ξ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.V) x)) (z : Contact.Z) :
+  Complex :=
+  HDiv.hDiv
+    (HMul.hMul (DFunLike.coe (starRingEnd Complex) (MeasureTheory.AEEqFun.cast (Subtype.val ξ) (Prod.fst z)))
+      (MeasureTheory.AEEqFun.cast (Subtype.val ξ) (Prod.snd z))) (Complex.ofReal (HAdd.hAdd (Contact.free3 m z) s))
+
+def Contact.weight (a._@._internal._hyg.0 : Contact.Regularity) (a._@._internal._hyg.0 : Contact.X) : Real :=
+  Contact.weight.match_1
+    (fun (x._@.Stability.PhysicalModel.4179263664._hygCtx.9.Stability.PhysicalModel.4179263664._hygCtx._hyg.29 :
+        Contact.Regularity)
+      (x._@.Stability.PhysicalModel.4179263664._hygCtx.10.Stability.PhysicalModel.4179263664._hygCtx._hyg.32 :
+        Contact.X) =>
+    Real) a._@._internal._hyg.0 a._@._internal._hyg.0
+    (fun (p q k l : Contact.V) =>
+    HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2)))
+          (HPow.hPow (Norm.norm q) (OfNat.ofNat 2))) (HPow.hPow (Norm.norm k) (OfNat.ofNat 2)))
+      (HPow.hPow (Norm.norm l) (OfNat.ofNat 2)))
+    (fun (p q k l : Contact.V) =>
+    HMul.hMul
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2)))
+        (HPow.hPow (Norm.norm q) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm k) (OfNat.ofNat 2)))
+        (HPow.hPow (Norm.norm l) (OfNat.ofNat 2))))
+    (fun (p q k l : Contact.V) =>
+    HMul.hMul
+      (HMul.hMul
+        (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2)))
+          (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm q) (OfNat.ofNat 2))))
+        (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm k) (OfNat.ofNat 2))))
+      (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm l) (OfNat.ofNat 2))))
+
+def Contact.validity4 (w : Contact.Regularity) (p a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) : Prop :=
+  And
+    (forall (φ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.X) x))
+      (ξ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.Y) x)),
+    Contact.inputs4 w φ ξ → And
+      (MeasureTheory.Integrable (Contact.kinetic4 p a._@._internal._hyg.0 φ) MeasureTheory.MeasureSpace.volume)
+      (And (MeasureTheory.Integrable (Contact.diagonal4 p a._@._internal._hyg.0 ξ) MeasureTheory.MeasureSpace.volume)
+        (And
+          (forall (c :
+              Subtype
+                  (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L Contact.Y) x) →
+              Contact.X → Complex),
+          Membership.mem (Insert.insert Contact.c21 (Insert.insert Contact.c12 (Singleton.singleton Contact.c22))) c →
+          And
+            (MeasureTheory.Integrable (Contact.exchange4 p a._@._internal._hyg.0 ξ c)
+              MeasureTheory.MeasureSpace.volume)
+            (Eq
+              (Complex.im
+                (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                  (fun (x : Contact.X) => Contact.exchange4 p a._@._internal._hyg.0 ξ c x))) (OfNat.ofNat 0)))
+          (And
+            (ExistsUnique
+              (fun (ψ :
+                  Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.X) x)) =>
+              Contact.split4 p a._@._internal._hyg.0 ψ φ ξ))
+            (forall (ψ :
+                Subtype
+                  (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L Contact.X) x)),
+            Contact.split4 p a._@._internal._hyg.0 ψ φ ξ → And (Contact.fermion4 ψ)
+              (Eq (Complex.im (Contact.energy4 p a._@._internal._hyg.0 a._@._internal._hyg.0 ψ φ ξ))
+                (OfNat.ofNat 0)))))))
+    (And
+      (forall (ψ φ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.X) x))
+        (ξ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.Y) x))
+        (φ' :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.X) x))
+        (ξ' :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.Y) x)),
+      Contact.inputs4 w φ ξ → Contact.inputs4 w φ' ξ' → Contact.split4 p a._@._internal._hyg.0 ψ φ ξ →
+      Contact.split4 p a._@._internal._hyg.0 ψ φ' ξ' → And (Eq φ φ') (Eq ξ ξ'))
+      (Contact.properForm (Contact.form4 w p a._@._internal._hyg.0 a._@._internal._hyg.0) Contact.fermion4))
+
+def Contact.validity3 (p a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) : Prop :=
+  And
+    (forall (ψ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.Z) x))
+      (ξ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L Contact.V) x)),
+    Contact.inputs3 p a._@._internal._hyg.0 ψ ξ → And
+      (MeasureTheory.Integrable
+        (fun (z : Contact.Z) =>
+        HMul.hMul (Contact.free3 p z)
+          (HPow.hPow (Norm.norm (Contact.regular3 p a._@._internal._hyg.0 ψ ξ z)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume)
+      (And
+        (MeasureTheory.Integrable
+          (fun (z : Contact.Z) =>
+          HPow.hPow (Norm.norm (Contact.regular3 p a._@._internal._hyg.0 ψ ξ z)) (OfNat.ofNat 2))
+          MeasureTheory.MeasureSpace.volume)
+        (And
+          (MeasureTheory.Integrable (Contact.diagonal3 p a._@._internal._hyg.0 a._@._internal._hyg.0 ξ)
+            MeasureTheory.MeasureSpace.volume)
+          (And
+            (MeasureTheory.Integrable (Contact.exchange3 p a._@._internal._hyg.0 ξ) MeasureTheory.MeasureSpace.volume)
+            (And
+              (Eq
+                (Complex.im
+                  (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                    (fun (z : Contact.Z) => Contact.exchange3 p a._@._internal._hyg.0 ξ z))) (OfNat.ofNat 0))
+              (Eq (Complex.im (Contact.energy3 p a._@._internal._hyg.0 a._@._internal._hyg.0 ψ ξ))
+                (OfNat.ofNat 0)))))))
+    (And
+      (forall (ψ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.Z) x))
+        (ξ ξ' :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.V) x)),
+      Contact.inputs3 p a._@._internal._hyg.0 ψ ξ → Contact.inputs3 p a._@._internal._hyg.0 ψ ξ' → Eq ξ ξ')
+      (Contact.properForm (Contact.form3 p a._@._internal._hyg.0 a._@._internal._hyg.0) Contact.fermion3))
+
+def Contact.properForm :
+  forall {D : Type 0} [inst._@.Stability.PhysicalAudit.1478325579._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalAudit.1478325579._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (A :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Prop) =>
+  And
+    (Eq
+      (closure
+        (setOf
+          (fun (ψ :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) =>
+          Exists (fun (e : Real) => F ψ e))))
+      (setOf
+        (fun (ψ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        A ψ)))
+    (And
+      (Exists
+        (fun (ψ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        Exists (fun (e : Real) => And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (F ψ e))))
+      (And
+        (forall (ψ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) (e f : Real),
+        F ψ e → F ψ f → Eq e f)
+        (And
+          (forall (ψ :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) (e : Real),
+          F ψ e → (forall (z : Complex),
+          F (HSMul.hSMul z ψ) (HMul.hMul (HPow.hPow (Norm.norm z) (OfNat.ofNat 2)) e)))
+          (forall (ψ φ :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) (e f : Real),
+          F ψ e → F φ f → Exists
+            (fun (b : Real) =>
+            Exists
+              (fun (c : Real) =>
+              And (F (HAdd.hAdd ψ φ) b)
+                (And (F (HSub.hSub ψ φ) c) (Eq (HAdd.hAdd b c) (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd e f))))))))))
+
+def Contact.closureLaw :
+  forall {D : Type 0} [inst._@.Stability.PhysicalAudit.1478325579._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.2095516136._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (A :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Prop) =>
+  And (Contact.closable F)
+    (And (Contact.properForm (Contact.completed F) A)
+      (And (Contact.formComplete (Contact.completed F))
+        (And
+          (forall (x :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) (e : Real),
+          F x e → Contact.completed F x e)
+          (And (Eq (Contact.completed (Contact.completed F)) (Contact.completed F))
+            (And (forall (b : Real), Iff (Contact.lower (Contact.completed F) b) (Contact.lower F b))
+              (Exists
+                (fun (S :
+                    Submodule Complex
+                      (Subtype
+                        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                        Membership.mem (Contact.L D) x))) =>
+                Exists
+                  (fun (x._@.Stability.PhysicalClosure.2095516136._hygCtx._hyg.111 :
+                      CompleteSpace
+                        (Subtype
+                          (fun (x :
+                              Subtype
+                                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                Membership.mem (Contact.L D) x)) =>
+                          Membership.mem S x))) =>
+                  And
+                    (forall (x :
+                        Subtype
+                          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                          Membership.mem (Contact.L D) x)),
+                    Iff (Membership.mem S x) (A x))
+                    (ExistsUnique
+                      (fun (H :
+                          LinearPMap Complex
+                            (Subtype
+                              (fun (x :
+                                  Subtype
+                                    (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                    Membership.mem (Contact.L D) x)) =>
+                              Membership.mem S x))
+                            (Subtype
+                              (fun (x :
+                                  Subtype
+                                    (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                    Membership.mem (Contact.L D) x)) =>
+                              Membership.mem S x))) =>
+                      Contact.realizes F S H))))))))))
+
+def Contact.realizes :
+  forall {D : Type 0} [inst._@.Stability.PhysicalClosure.2147491060._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  (forall (S :
+      Submodule Complex
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)))
+    [inst._@.Stability.PhysicalClosure.2147491060._hygCtx._hyg.22 :
+      CompleteSpace
+        (Subtype
+          (fun (x :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) =>
+          Membership.mem S x))],
+  LinearPMap Complex
+      (Subtype
+        (fun (x :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        Membership.mem S x))
+      (Subtype
+        (fun (x :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        Membership.mem S x)) →
+  Prop) :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.2147491060._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (S :
+      Submodule Complex
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)))
+    [inst._@.Stability.PhysicalClosure.2147491060._hygCtx._hyg.22 :
+      CompleteSpace
+        (Subtype
+          (fun (x :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) =>
+          Membership.mem S x))]
+    (H :
+      LinearPMap Complex
+        (Subtype
+          (fun (x :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) =>
+          Membership.mem S x))
+        (Subtype
+          (fun (x :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)) =>
+          Membership.mem S x))) =>
+  And (IsSelfAdjoint H)
+    (And (LinearPMap.IsClosed H)
+      (And (Dense (SetLike.coe (LinearPMap.domain H)))
+        (And
+          (forall (x y :
+              Subtype
+                (fun (x :
+                    Subtype
+                      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Contact.L D) x)) =>
+                Membership.mem S x)),
+          Iff (Membership.mem (LinearPMap.graph H) (Prod.mk x y))
+            (Contact.associated F (Subtype.val x) (Subtype.val y)))
+          (And
+            (forall (x :
+                Subtype
+                  (fun (x :
+                      Subtype
+                        (fun (x :
+                            Subtype
+                              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                              Membership.mem (Contact.L D) x)) =>
+                        Membership.mem S x)) =>
+                  Membership.mem (LinearPMap.domain H) x)),
+            Contact.completed F (Subtype.val (Subtype.val x))
+              (Complex.re (Inner.inner Complex (LinearPMap.toFun' H x) (Subtype.val x))))
+            (forall (b : Real),
+            Iff (Contact.lower F b)
+              (forall (x :
+                  Subtype
+                    (fun (x :
+                        Subtype
+                          (fun (x :
+                              Subtype
+                                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                Membership.mem (Contact.L D) x)) =>
+                          Membership.mem S x)) =>
+                    Membership.mem (LinearPMap.domain H) x)),
+              LE.le (HMul.hMul b (HPow.hPow (Norm.norm (Subtype.val x)) (OfNat.ofNat 2)))
+                (Complex.re (Inner.inner Complex (LinearPMap.toFun' H x) (Subtype.val x)))))))))
+
+def Contact.associated :
+  forall {D : Type 0} [inst._@.Stability.PhysicalClosure.2276788761._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.2276788761._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (x y :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) =>
+  Exists
+    (fun (c : Real) =>
+    And (Contact.completed F x c)
+      (forall (v :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L D) x)) (e : Real),
+      Contact.completed F v e → Contact.completed F (HAdd.hAdd x v)
+        (HAdd.hAdd (HAdd.hAdd c e) (HMul.hMul (OfNat.ofNat 2) (Complex.re (Inner.inner Complex y v))))))
+
+def Contact.differences :
+  forall {D : Type 0} [inst._@.Stability.PhysicalClosure.2601404801._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  (Nat → Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x)) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.2601404801._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (u :
+      Nat → Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (N : Nat) =>
+    forall (n : Nat),
+    GE.ge n N → (forall (m : Nat),
+    GE.ge m N → Exists (fun (d : Real) => And (F (HSub.hSub (u n) (u m)) d) (LT.lt (abs d) ε))))
+
+def Contact.closable :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.606354266._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  forall (u :
+      Nat → Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+    (a : Nat → Real),
+  (forall (n : Nat), F (u n) (a n)) → Filter.Tendsto u Filter.atTop (nhds (OfNat.ofNat 0)) → Contact.differences F
+      u →
+  Filter.Tendsto a Filter.atTop (nhds (OfNat.ofNat 0))
+
+def Contact.completed :
+  forall {D : Type 0} [inst._@.Stability.PhysicalClosure.4283266997._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Real → Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.4283266997._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop)
+    (x :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+    (e : Real) =>
+  Exists
+    (fun (u :
+        Nat → Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)) =>
+    Exists
+      (fun (a : Nat → Real) =>
+      And (forall (n : Nat), F (u n) (a n))
+        (And (Filter.Tendsto u Filter.atTop (nhds x))
+          (And (Contact.differences F u) (Filter.Tendsto a Filter.atTop (nhds e))))))
+
+def Contact.formComplete :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PhysicalClosure.3851755504._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  forall (u :
+      Nat → Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+    (a : Nat → Real),
+  (forall (n : Nat), F (u n) (a n)) → CauchySeq u → Contact.differences F u → Exists
+    (fun (x :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)) =>
+    Exists
+      (fun (e : Real) =>
+      And (F x e)
+        (And (Filter.Tendsto u Filter.atTop (nhds x))
+          (And (Filter.Tendsto a Filter.atTop (nhds e))
+            (Exists
+              (fun (d : Nat → Real) =>
+              And (forall (n : Nat), F (HSub.hSub (u n) x) (d n))
+                (Filter.Tendsto d Filter.atTop (nhds (OfNat.ofNat 0)))))))))
+
+def Contact.unitaryFourier :
+  forall {D : Type 0} [inst._@.Stability.PositionSpec.3125881454._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  Nat → (D → D → Real) → LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PositionSpec.3125881454._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D] (n : Nat)
+    (dot : D → D → Real)
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))) =>
+  forall (f :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)),
+  MeasureTheory.Integrable (MeasureTheory.AEEqFun.cast (Subtype.val f)) MeasureTheory.MeasureSpace.volume →
+  Filter.Eventually
+    (fun (p : D) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p)
+      (HMul.hMul (Complex.ofReal (Real.sqrt (HPow.hPow (Inv.inv (HMul.hMul (OfNat.ofNat 2) Real.pi)) n)))
+        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+          (fun (x : D) =>
+          HMul.hMul (Complex.exp (HMul.hMul (Complex.ofReal (Neg.neg (dot x p))) Complex.I))
+            (MeasureTheory.AEEqFun.cast (Subtype.val f) x))))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Contact.position4 (U :
+    LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.X) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.X) x)))
+  (C :
+    LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.Y) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.Y) x))) (w : Contact.Regularity) (m μ γ : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.X) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  And (Contact.fermion4 ψ)
+    (Exists
+      (fun (φ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.X) x)) =>
+      Exists
+        (fun (ξ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L Contact.Y) x)) =>
+        And (Contact.fermion4 φ)
+          (And
+            (MeasureTheory.Integrable
+              (fun (p : Contact.X) =>
+              HMul.hMul (Contact.weight w p)
+                (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U φ)) p))
+                  (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume)
+            (And
+              (MeasureTheory.Integrable
+                (fun (p : Contact.Y) =>
+                HMul.hMul
+                  (Real.sqrt
+                    (HAdd.hAdd
+                      (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst p)) (OfNat.ofNat 2)))
+                        (HPow.hPow (Norm.norm (Prod.fst (Prod.snd p))) (OfNat.ofNat 2)))
+                      (HPow.hPow (Norm.norm (Prod.snd (Prod.snd p))) (OfNat.ofNat 2))))
+                  (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe C ξ)) p))
+                    (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume)
+              (And (Contact.split4 m μ (DFunLike.coe U ψ) (DFunLike.coe U φ) (DFunLike.coe C ξ))
+                (Eq
+                  (HAdd.hAdd
+                    (HAdd.hAdd
+                      (Complex.ofReal
+                        (HSub.hSub
+                          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                            (fun (p : Contact.X) => Contact.kinetic4 m μ (DFunLike.coe U φ) p))
+                          (HMul.hMul μ (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2)))))
+                      (HMul.hMul (OfNat.ofNat 4) (Contact.charge4 m μ (DFunLike.coe C ξ))))
+                    (Complex.ofReal
+                      (HMul.hMul (HMul.hMul (OfNat.ofNat 4) γ) (HPow.hPow (Norm.norm ξ) (OfNat.ofNat 2)))))
+                  (Complex.ofReal a._@._internal._hyg.0))))))))
+
+def Contact.position3 (U :
+    LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.Z) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.Z) x)))
+  (C :
+    LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.V) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L Contact.V) x))) (m s η : Real)
+  (ψ :
+    Subtype
+      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L Contact.Z) x)) (a._@._internal._hyg.0 : Real) :
+  Prop :=
+  And (Contact.fermion3 ψ)
+    (Exists
+      (fun (φ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L Contact.Z) x)) =>
+      Exists
+        (fun (ξ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L Contact.V) x)) =>
+        And (Contact.fermion3 φ)
+          (And
+            (MeasureTheory.Integrable
+              (fun (p : Contact.V) =>
+              HMul.hMul (Real.sqrt (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2))))
+                (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe C ξ)) p))
+                  (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume)
+            (And
+              (MeasureTheory.Integrable
+                (fun (p : Contact.Z) =>
+                HMul.hMul
+                  (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst p)) (OfNat.ofNat 2)))
+                    (HPow.hPow (Norm.norm (Prod.snd p)) (OfNat.ofNat 2)))
+                  (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U φ)) p))
+                    (OfNat.ofNat 2))) MeasureTheory.MeasureSpace.volume)
+              (And
+                (Filter.EventuallyEq (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+                  (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U φ)))
+                  (Contact.regular3 m s (DFunLike.coe U ψ) (DFunLike.coe C ξ)))
+                (Eq
+                  (HAdd.hAdd
+                    (Complex.ofReal
+                      (HSub.hSub
+                        (HAdd.hAdd
+                          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                            (fun (p : Contact.Z) =>
+                            HMul.hMul (Contact.free3 m p)
+                              (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U φ)) p))
+                                (OfNat.ofNat 2)))) (HMul.hMul s (HPow.hPow (Norm.norm φ) (OfNat.ofNat 2))))
+                        (HMul.hMul s (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2)))))
+                    (HMul.hMul (OfNat.ofNat 2)
+                      (HAdd.hAdd
+                        (Complex.ofReal
+                          (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                            (fun (p : Contact.V) => Contact.diagonal3 m s η (DFunLike.coe C ξ) p)))
+                        (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+                          (fun (z : Contact.Z) => Contact.exchange3 m s (DFunLike.coe C ξ) z)))))
+                  (Complex.ofReal a._@._internal._hyg.0))))))))
+
+def Contact.equivalent :
+  forall {D : Type 0} [inst._@.Stability.PositionSpec.876382567._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Prop) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.PositionSpec.876382567._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)))
+    (A :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Prop)
+    (F G :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  And
+    (forall (ψ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)),
+    Iff (A ψ) (A (DFunLike.coe U ψ)))
+    (And
+      (forall (ψ :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L D) x)) (e : Real),
+      Iff (F ψ e) (G (DFunLike.coe U ψ) e))
+      (And
+        (forall (ψ :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) (e : Real),
+        Iff (Contact.completed F ψ e) (Contact.completed G (DFunLike.coe U ψ) e))
+        (And (forall (b : Real), Iff (Contact.lower F b) (Contact.lower G b))
+          (And (Iff (Contact.stable F) (Contact.stable G)) (Iff (Contact.collapse F) (Contact.collapse G))))))
+
+def Contact.coordinates :
+  forall {D : Type 0} [inst._@.Stability.TensorSpec.1887325902._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) →
+  (D → Real) → (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.TensorSpec.1887325902._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))) (w : D → Real)
+    (A :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Prop) =>
+  And
+    (forall (f :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)),
+    Iff
+      (MeasureTheory.Integrable
+        (fun (p : D) =>
+        HMul.hMul (w p)
+          (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p)) (OfNat.ofNat 2)))
+        MeasureTheory.MeasureSpace.volume)
+      (ExistsUnique
+        (fun (x :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        Contact.bessel U w f x)))
+    (And
+      (forall (x :
+          Subtype
+            (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+            Membership.mem (Contact.L D) x)),
+      ExistsUnique
+        (fun (f :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)) =>
+        Contact.bessel U w f x))
+      (And
+        (forall (f x :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)),
+        Contact.bessel U w f x → And (Iff (A f) (A x))
+          (Eq (HPow.hPow (Norm.norm x) (OfNat.ofNat 2))
+            (MeasureTheory.integral MeasureTheory.MeasureSpace.volume
+              (fun (p : D) =>
+              HMul.hMul (w p)
+                (HPow.hPow (Norm.norm (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p))
+                  (OfNat.ofNat 2))))))
+        (And
+          (forall (f g x y :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x)),
+          Contact.bessel U w f x → Contact.bessel U w g y → (forall (c : Complex),
+          Contact.bessel U w (HAdd.hAdd (HSMul.hSMul c f) g) (HAdd.hAdd (HSMul.hSMul c x) y)))
+          (Exists
+            (fun (S :
+                Submodule Complex
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L D) x))) =>
+            And (IsClosed (SetLike.coe S))
+              (forall (x :
+                  Subtype
+                    (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L D) x)),
+              Iff (Membership.mem S x) (A x)))))))
+
+def Contact.bessel :
+  forall {D : Type 0} [inst._@.Stability.TensorSpec.2813591297._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) →
+  (D → Real) → Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.TensorSpec.2813591297._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))) (w : D → Real)
+    (f x :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) =>
+  Filter.Eventually
+    (fun (p : D) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val x) p)
+      (HMul.hMul (Complex.ofReal (Real.sqrt (w p))) (MeasureTheory.AEEqFun.cast (Subtype.val (DFunLike.coe U f)) p)))
+    (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Contact.simpleTensor :
+  forall {D : Type 0} [inst._@.Stability.TensorSpec.3282061391._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L D) x) →
+  Subtype
+      (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+      Membership.mem (Contact.L (Prod D D)) x) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.TensorSpec.3282061391._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (f g :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+    (h :
+      Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L (Prod D D)) x)) =>
+  Filter.Eventually
+    (fun (z : Prod D D) =>
+    Eq (MeasureTheory.AEEqFun.cast (Subtype.val h) z)
+      (HMul.hMul (MeasureTheory.AEEqFun.cast (Subtype.val f) (Prod.fst z))
+        (MeasureTheory.AEEqFun.cast (Subtype.val g) (Prod.snd z)))) (MeasureTheory.ae MeasureTheory.MeasureSpace.volume)
+
+def Contact.tensorSpace :
+  forall {D : Type 0} [inst._@.Stability.TensorSpec.1655636318._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) => Membership.mem (Contact.L D) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x)) →
+  LinearIsometryEquiv (RingHom.id Complex)
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L (Prod D D)) x))
+      (Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L (Prod D D)) x)) →
+  (D → Real) → (Prod D D → Real) → (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Prop) →
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L (Prod D D)) x) →
+    Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.Stability.TensorSpec.1655636318._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (U :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)))
+    (T :
+      LinearIsometryEquiv (RingHom.id Complex)
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L (Prod D D)) x))
+        (Subtype
+          (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L (Prod D D)) x))) (w : D → Real) (W : Prod D D → Real)
+    (A :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Prop)
+    (B :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L (Prod D D)) x) →
+      Prop) =>
+  And (Contact.coordinates U w A)
+    (And (Contact.coordinates T W B)
+      (And
+        (forall (f g :
+            Subtype
+              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+              Membership.mem (Contact.L D) x)),
+        ExistsUnique
+          (fun (h :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L (Prod D D)) x)) =>
+          Contact.simpleTensor f g h))
+        (And
+          (forall (f g :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x))
+            (h :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L (Prod D D)) x))
+            (x y :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L D) x))
+            (z :
+              Subtype
+                (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                Membership.mem (Contact.L (Prod D D)) x)),
+          Contact.simpleTensor f g h → Contact.bessel U w f x → Contact.bessel U w g y → Contact.simpleTensor x y
+              z →
+          Contact.bessel T W h z)
+          (And
+            (forall (f g f' g' :
+                Subtype
+                  (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L D) x))
+              (h h' :
+                Subtype
+                  (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                  Membership.mem (Contact.L (Prod D D)) x)),
+            Contact.simpleTensor f g h → Contact.simpleTensor f' g' h' → Eq (Inner.inner Complex h h')
+              (HMul.hMul (Inner.inner Complex f f') (Inner.inner Complex g g')))
+            (Eq
+              (closure
+                (SetLike.coe
+                  (Submodule.span Complex
+                    (setOf
+                      (fun (z :
+                          Subtype
+                            (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                            Membership.mem (Contact.L (Prod D D)) x)) =>
+                      Exists
+                        (fun (f :
+                            Subtype
+                              (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                              Membership.mem (Contact.L D) x)) =>
+                        Exists
+                          (fun (g :
+                              Subtype
+                                (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                Membership.mem (Contact.L D) x)) =>
+                          Exists
+                            (fun (h :
+                                Subtype
+                                  (fun (x :
+                                      MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                                  Membership.mem (Contact.L (Prod D D)) x)) =>
+                            Exists
+                              (fun (x :
+                                  Subtype
+                                    (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                    Membership.mem (Contact.L D) x)) =>
+                              Exists
+                                (fun (y :
+                                    Subtype
+                                      (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+                                      Membership.mem (Contact.L D) x)) =>
+                                And (A f)
+                                  (And (A g)
+                                    (And (Contact.bessel U w f x)
+                                      (And (Contact.bessel U w g y)
+                                        (And (Contact.simpleTensor f g h) (Contact.bessel T W h z)))))))))))))))
+              (setOf
+                (fun (z :
+                    Subtype
+                      (fun (x : MeasureTheory.AEEqFun (Prod D D) Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Contact.L (Prod D D)) x)) =>
+                B z)))))))
+
+def Contact.oneWeight (p : Contact.V) : Real := HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm p) (OfNat.ofNat 2))
+
+def Contact.twoWeight (z : Contact.Z) : Real :=
+  HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (Norm.norm (Prod.fst z)) (OfNat.ofNat 2)))
+    (HPow.hPow (Norm.norm (Prod.snd z)) (OfNat.ofNat 2))
+
+def Contact.bothWeight (z : Contact.Z) : Real :=
+  HMul.hMul (Contact.oneWeight (Prod.fst z)) (Contact.oneWeight (Prod.snd z))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

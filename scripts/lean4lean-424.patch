@@ -1,0 +1,90 @@
+diff --git a/Lean4Lean/Environment/Basic.lean b/Lean4Lean/Environment/Basic.lean
+index 9d12e85..5a1c3d0 100644
+--- a/Lean4Lean/Environment/Basic.lean
++++ b/Lean4Lean/Environment/Basic.lean
+@@ -58,7 +58,7 @@ def checkName (env : Environment) (n : Name)
+     if primitives.contains n then
+       throw <| .other s!"unexpected use of primitive name {n}"
+ 
+-open private subsumesInfo Kernel.Environment.mk moduleNames moduleNameMap parts toEffectiveImport
++open private subsumesInfo Kernel.Environment.mk moduleNames moduleNameMap parts toEffectiveImport mainModule?
+   from Lean.Environment
+ 
+ def empty (mainModule : Name) (trustLevel : UInt32 := 0) : Environment :=
+@@ -82,7 +82,7 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+     (trustLevel : UInt32 := 0) : Except Exception Environment := do
+   let modules := (moduleNames s).filterMap ((moduleNameMap s)[·]?)
+   let moduleData ← modules.mapM fun mod => do
+-    let some data := mod.mainModule? |
++    let some data := mainModule? mod |
+       throw <| .other s!"missing data file for module {mod.module}"
+     return data
+   let numPrivateConsts := moduleData.foldl (init := 0) fun numPrivateConsts data => Id.run do
+diff --git a/Main.lean b/Main.lean
+index e23b981..5c3a4ac 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -284,9 +284,14 @@ unsafe def replayFromImports (module : Name) (verbose := false) (compare := fals
+ 
+ unsafe def replayFromFresh (module : Name)
+     (verbose := false) (compare := false) (decl : Option Name := none) : IO Nat := do
+-  Lean.withImportModules #[] {} (trustLevel := 0) fun env => do
++  Lean.withImportModules #[{module}] {} (trustLevel := 0) fun env => do
+     let ctx := { newConstants := env.constants.map₁, verbose, compare }
+-    Prod.fst <$> replay ctx (.empty module) decl
++    let (n, checked) ← replay ctx (.empty module) decl
++    if let some target := decl then
++      unless (checked.find? target).isSome do
++        throw <| IO.userError s!"target missing after replay {target}"
++      IO.println s!"checked target {target}"
++    return n
+ 
+ /-- Read the name of the main module from the `lake-manifest`. -/
+ -- This has been copied from `ImportGraph.getCurrentModule` in the
+@@ -348,7 +353,8 @@ unsafe def main (args : List String) : IO UInt32 := do
+         {targetModules}"
+     for m in targetModules do
+       if verbose then IO.println s!"replaying {m} with --fresh"
+-      n := n + (← replayFromFresh m verbose compare)
++      let selected ← IO.getEnv "LEAN4LEAN_TARGET"
++      n := n + (← replayFromFresh m verbose compare (selected.map String.toName))
+   else
+     let mut tasks := #[]
+     for m in targetModules do
+diff --git a/lake-manifest.json b/lake-manifest.json
+index ad39250..c88da5d 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -5,10 +5,10 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "d117e2c28cba42e974bc22568ac999492a34e812",
++   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.23.0",
++   "inputRev": "v4.24.0",
+    "inherited": false,
+    "configFile": "lakefile.toml"}],
+  "name": "lean4lean",
+diff --git a/lakefile.toml b/lakefile.toml
+index 8bbd508..5ed75a1 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -4,7 +4,7 @@ defaultTargets = ["Lean4Lean", "lean4lean", "Lean4Lean.Theory", "Lean4Lean.Verif
+ [[require]]
+ name = "batteries"
+ git = "https://github.com/leanprover-community/batteries"
+-rev = "v4.23.0"
++rev = "v4.24.0"
+ 
+ [[lean_lib]]
+ name = "Lean4Lean"
+diff --git a/lean-toolchain b/lean-toolchain
+index 7f254a9..c00a535 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.23.0
++leanprover/lean4:v4.24.0

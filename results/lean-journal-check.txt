@@ -1,0 +1,24 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+cb679e7eca83fbd133e116f1ee12323fb67425592afa3c335d699c7fb5761198 sources.sha256
+10c436d3ce080d1609299c0b07e17d32b0509967381893fa7e25af8cf891ac48 JournalProblem.lean
+00018b2c99203fb8b40751fb4999f5e501f44dd7d5a0a8b91973928c1e394a1d JournalAudit.lean
+Compiled JournalProblem.lean in problem
+e22d88a97c2895ca7262fd17f13d1c27d94d61c2b16d35fd6fc566d1152518da  journal-spec.ndjson  (161146713 bytes)
+journal-spec.ndjson has 2776030 expressions and 31141 declarations.
+Declaration counts {'axiom': 3, 'ctors': 806, 'def': 6637, 'opaque': 31, 'quot': 4, 'recs': 725, 'thm': 22212, 'types': 723}
+Axioms propext Classical.choice Quot.sound
+Compiled JournalAudit.lean in solution
+JournalAudit.verified : Journal.Finite ∧ Sharp
+'JournalAudit.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+450ca35a7b0520726ae2eba36711b749d6633565d2f63bc3aa24f98e444be460  journal-proof.ndjson  (481559983 bytes)
+Exact prefix of journal-proof.ndjson matches journal-spec.ndjson (161146713 bytes).
+Exact theorem type JournalAudit.verified : (Journal.Finite ∧ Journal.Sharp)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 36 requested project constants from 3 modules.
+journal-proof.ndjson has 8614083 expressions and 60001 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1066, 'def': 10628, 'opaque': 49, 'quot': 4, 'recs': 974, 'thm': 46305, 'types': 972}
+Axioms propext Classical.choice Quot.sound
+Single proof root reaches both graph identities and Stability.audited_source_model.
+eaa8984715df6cc1bddaa2f05a839c6d6bfacdafa4cf399d785057682fdd4f05  journal-proof.json  (1226 bytes)
+Running Nanoda on journal-proof.ndjson
+Checked 60001 declarations with no errors

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article when using this proof."
+type: software
+title: "Lean 4 proof of the sharp mass threshold for two pairs of fermions with point interactions"
+authors:
+  - family-names: "Liang"
+    given-names: "Zih-Heng"
+    affiliation: "Peking University"
+license: Apache-2.0
+repository-code: "https://github.com/lzh210/fermionic-stability"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "The sharp mass threshold for two pairs of fermions with point interactions"
+  authors:
+    - family-names: "Liang"
+      given-names: "Zih-Heng"
+      affiliation: "Peking University"
+  year: 2026
+  license: CC-BY-4.0

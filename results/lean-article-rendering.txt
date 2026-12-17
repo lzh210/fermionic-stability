@@ -1,0 +1,129 @@
+def ArticleAudit.bounded :
+  forall {D : Type 0} [inst._@.Stability.PhysicalModel.677484551._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D],
+  (Subtype
+        (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+        Membership.mem (Contact.L D) x) →
+    Real → Prop) →
+  Prop :=
+  fun {D : Type 0} [inst._@.ArticleAudit.2980847219._hygCtx._hyg.3 : MeasureTheory.MeasureSpace D]
+    (F :
+      Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x) →
+      Real → Prop) =>
+  Exists
+    (fun (B : Real) =>
+    forall (ψ :
+        Subtype
+          (fun (x : MeasureTheory.AEEqFun D Complex MeasureTheory.MeasureSpace.volume) =>
+          Membership.mem (Contact.L D) x)) (e : Real),
+    Eq (Norm.norm ψ) (OfNat.ofNat 1) → F ψ e → LE.le B e)
+
+theorem ArticleAudit.article :
+  Exists
+    (fun (α : Real) =>
+    And (LT.lt (HDiv.hDiv (OfNat.ofNat 136069656978993) (OfNat.ofNat 10000000000000)) α)
+      (And (LT.lt α (HDiv.hDiv (OfNat.ofNat 136069656978995) (OfNat.ofNat 10000000000000)))
+        (And
+          (forall (x : Real),
+          Iff (And (LT.lt (OfNat.ofNat 0) x) (Eq (Contact.trimerScore (HDiv.hDiv (OfNat.ofNat 1) x)) (OfNat.ofNat 1)))
+            (Eq x α))
+          (Exists
+            (fun (U₁ :
+                LinearIsometryEquiv (RingHom.id Complex)
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))
+                  (Subtype
+                    (fun (x : MeasureTheory.AEEqFun Contact.V Complex MeasureTheory.MeasureSpace.volume) =>
+                    Membership.mem (Contact.L Contact.V) x))) =>
+            Exists
+              (fun (U₂ :
+                  LinearIsometryEquiv (RingHom.id Complex)
+                    (Subtype
+                      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Contact.L Contact.Z) x))
+                    (Subtype
+                      (fun (x : MeasureTheory.AEEqFun Contact.Z Complex MeasureTheory.MeasureSpace.volume) =>
+                      Membership.mem (Contact.L Contact.Z) x))) =>
+              Exists
+                (fun (U₃ :
+                    LinearIsometryEquiv (RingHom.id Complex)
+                      (Subtype
+                        (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                        Membership.mem (Contact.L Contact.Y) x))
+                      (Subtype
+                        (fun (x : MeasureTheory.AEEqFun Contact.Y Complex MeasureTheory.MeasureSpace.volume) =>
+                        Membership.mem (Contact.L Contact.Y) x))) =>
+                Exists
+                  (fun (U₄ :
+                      LinearIsometryEquiv (RingHom.id Complex)
+                        (Subtype
+                          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                          Membership.mem (Contact.L Contact.X) x))
+                        (Subtype
+                          (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                          Membership.mem (Contact.L Contact.X) x))) =>
+                  And (Contact.unitaryFourier (OfNat.ofNat 3) (fun (x p : Contact.V) => Inner.inner Real x p) U₁)
+                    (And (Contact.unitaryFourier (OfNat.ofNat 6) Contact.dot6 U₂)
+                      (And (Contact.unitaryFourier (OfNat.ofNat 9) Contact.dot9 U₃)
+                        (And (Contact.unitaryFourier (OfNat.ofNat 12) Contact.dot12 U₄)
+                          (forall (m μ s t γ η η' : Real),
+                          LT.lt (OfNat.ofNat 0) m → LT.lt (OfNat.ofNat 0) μ → LT.lt (OfNat.ofNat 0) s → LT.lt
+                              (OfNat.ofNat 0) t →
+                          (forall (w : Contact.Regularity),
+                          let F :
+                            Subtype
+                                (fun (x : MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                                Membership.mem (Contact.L Contact.X) x) →
+                            Real → Prop :=
+                            Contact.position4 U₄ U₃ w m μ γ;
+                          And
+                            (Exists
+                              (fun (ψ :
+                                  Subtype
+                                    (fun (x :
+                                        MeasureTheory.AEEqFun Contact.X Complex MeasureTheory.MeasureSpace.volume) =>
+                                    Membership.mem (Contact.L Contact.X) x)) =>
+                              Exists (fun (e : Real) => And (Eq (Norm.norm ψ) (OfNat.ofNat 1)) (F ψ e))))
+                            (And (Iff (ArticleAudit.bounded F) (LE.le (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) α))
+                              (And
+                                (Iff (ArticleAudit.bounded F)
+                                  (And (ArticleAudit.bounded (Contact.position3 U₂ U₁ m s η))
+                                    (ArticleAudit.bounded
+                                      (Contact.position3 U₂ U₁ (HDiv.hDiv (OfNat.ofNat 1) m) t η'))))
+                                (And
+                                  (LE.le (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) α → (forall (ψ :
+                                      Subtype
+                                        (fun (x :
+                                            MeasureTheory.AEEqFun Contact.X Complex
+                                              MeasureTheory.MeasureSpace.volume) =>
+                                        Membership.mem (Contact.L Contact.X) x)) (e : Real),
+                                  F ψ e → LE.le
+                                    (HMul.hMul
+                                      (HDiv.hDiv
+                                        (HMul.hMul (Neg.neg (OfNat.ofNat 625))
+                                          (HPow.hPow (Max.max (OfNat.ofNat 0) (Neg.neg γ)) (OfNat.ofNat 2)))
+                                        (HMul.hMul (HPow.hPow Real.pi (OfNat.ofNat 4))
+                                          (HPow.hPow (HDiv.hDiv m (HAdd.hAdd m (OfNat.ofNat 1))) (OfNat.ofNat 3))))
+                                      (HPow.hPow (Norm.norm ψ) (OfNat.ofNat 2))) e))
+                                  (LT.lt α (Max.max m (HDiv.hDiv (OfNat.ofNat 1) m)) → (forall (B : Real),
+                                  Exists
+                                    (fun (ψ :
+                                        Subtype
+                                          (fun (x :
+                                              MeasureTheory.AEEqFun Contact.X Complex
+                                                MeasureTheory.MeasureSpace.volume) =>
+                                          Membership.mem (Contact.L Contact.X) x)) =>
+                                    Exists
+                                      (fun (e : Real) =>
+                                      And (Eq (Norm.norm ψ) (OfNat.ofNat 1))
+                                        (And (F ψ e) (LT.lt e B)))))))))))))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

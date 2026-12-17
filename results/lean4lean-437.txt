@@ -1,0 +1,28 @@
+before passed in 0.0 s
+200a386ae9fc38ef72bb4cda1adf76b016e13d7037780c8d65fb3e27f7af9240 sources.sha256
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Using local Git origin for lean4lean
+init-lean4lean passed in 0.0 s
+fetch-lean4lean passed in 0.2 s
+checkout-lean4lean passed in 0.0 s
+d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436 lean4lean
+apply passed in 0.0 s
+c2d285574f62530b701e95750318e9caef8460b03fd884995fa3b28bfea0a5c6 lean4lean-437.patch
+Using local Git origin for batteries
+init-batteries passed in 0.0 s
+fetch-batteries passed in 0.1 s
+checkout-batteries passed in 0.0 s
+18769424d1fbdc9c879be31a1c59d2f3aa5622b1 batteries
+build passed in 19.0 s
+91c66cd8166fdb69fd7145238ba21fefb2ef9c51ab6eec0cab5ed7b6dfb948e3 checker executable for this run
+replay passed in 2683.4 s
+ad370c181f5e1f311d76a57a5840d9e346149a19b08a9d683c33dbb8f8df6ef3 replay.log
+replaying Stability.TensorAudit with --fresh
+Axioms propext Classical.choice Quot.sound
+150 heavy and 445 light cell theorem names checked.
+All five problem predicates present.
+adding thmDecl Stability.audited_source_model
+checked target Stability.audited_source_model
+checked 62234 declarations
+after passed in 0.2 s
+Supplemental Lean4Lean verification succeeded in 2703.8 s.

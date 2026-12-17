@@ -1,0 +1,18 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3 proof.ndjson
+cb679e7eca83fbd133e116f1ee12323fb67425592afa3c335d699c7fb5761198 sources.sha256
+Exact prefix of proof.ndjson matches spec.ndjson (171809908 bytes).
+93f9383bbfc8f30c9b2c666bae79ac8136565e292a619dbf9b75966653300315 ArticleAudit.lean
+Compiled and exported article in 40.0 s
+4852d87379bc1a1ef5db8c4f7c76127c33307e1da1b1e5228bbf79e2e159ca95  article.ndjson  (490906859 bytes)
+'ArticleAudit.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact prefix of article.ndjson matches proof.ndjson (490673183 bytes).
+Exact theorem type Stability.audited_source_model : ((((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧ Contact.TensorEquivalence)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 7186 requested project constants from 300 modules.
+article.ndjson has 8775009 expressions and 61875 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1108, 'def': 11143, 'opaque': 52, 'quot': 4, 'recs': 1000, 'thm': 47567, 'types': 998}
+Axioms propext Classical.choice Quot.sound
+9dff0d56c7d142189458594b522679cab2dbde8d96865cc1b19fad629315a0c7  article.json  (420 bytes)
+Running Nanoda on article.ndjson
+Checked 61875 declarations with no errors

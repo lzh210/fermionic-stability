@@ -1,0 +1,13 @@
+{
+  "ms_5_8_equal_mass": 0.43226247837953313,
+  "ms_optimizer_kappa": 0.18296316435365367,
+  "ms_5_8_root": 1.7329527454709222,
+  "ms_reciprocal": 0.5770497796973999,
+  "ms_3_6_ceiling": 7.1889920573558115,
+  "trimer_from_formula": 13.606965697899396,
+  "trimer_from_log_kernel": 13.606965697899387,
+  "max_abs_error_heavy_rows": 7.771561172376096e-16,
+  "max_abs_error_light_rows": 8.632612514907455e-16,
+  "max_abs_error_sech_multiplier": 2.714842239903703e-15,
+  "max_abs_error_gram": 1.7763568394002505e-15
+}

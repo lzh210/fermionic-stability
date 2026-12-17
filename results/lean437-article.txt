@@ -1,0 +1,25 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+4b19c9fc36272c50b42ec028545a09d941c20c1e6da0c756a9271dc5dbf68f8b all.ndjson
+200a386ae9fc38ef72bb4cda1adf76b016e13d7037780c8d65fb3e27f7af9240 sources.sha256
+Exact prefix of all.ndjson matches spec.ndjson (195043507 bytes).
+93f9383bbfc8f30c9b2c666bae79ac8136565e292a619dbf9b75966653300315 ArticleAudit.lean
+Compiled and exported claim in 13.4 s
+fd55ec1f075ee8d5d92598224353bd0cf030b625053e3146d0e98825bb31a6f1  claim.ndjson  (195057439 bytes)
+Exact prefix of claim.ndjson matches spec.ndjson (195043507 bytes).
+Compiled and exported article in 35.9 s
+a1e1bf18ee992169487b2ec427e4a07bdb8043290984e60dc223d168e39bca01  article.ndjson  (522115226 bytes)
+'ArticleAudit.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact prefix of article.ndjson matches all.ndjson (521876740 bytes).
+Exact theorem type Stability.audited_source_model : ((((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧ Contact.TensorEquivalence)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 7335 requested project constants from 300 modules.
+article.ndjson has 9330762 expressions and 66508 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1217, 'def': 12272, 'opaque': 5, 'quot': 4, 'recs': 1109, 'thm': 50791, 'types': 1107}
+Axioms propext Classical.choice Quot.sound
+con-ron passed in 157.0 s.
+con-ron: accepted 34520 declarations, 1 axioms justified by the solution article.ndjson (64182 declarations accepted) (--verified)
+con-ron: axiom ArticleAudit.article justified by the solution
+con-leche passed in 306.1 s.
+con-leche: accepted 34520 declarations, 1 axioms justified by the solution article.ndjson (64182 declarations accepted) (--verified)
+con-leche: axiom ArticleAudit.article justified by the solution
+Article comparison passed.

@@ -1,0 +1,93 @@
+\section{Verification of the theorem}\label{sec:verification}
+
+\subsection{A statement independent of the proof}
+
+The accompanying Lean distribution separates the mathematical question from the solution. Start with five short files under \code{formal/Stability/}. They import only library modules and earlier files in this list. The final declaration in \code{Stability/TensorAudit.lean} has the following type, with no additional hypotheses.
+\begin{quote}\small\ttfamily
+Stability.audited\_source\_model :\\
+\hspace*{1.5em}(((Contact.WellDefined $\land$ Contact.Threshold) $\land$\\
+\hspace*{2.5em}Contact.ClosureAtThreshold) $\land$\\
+\hspace*{2.5em}Contact.FourierEquivalence) $\land$ Contact.TensorEquivalence
+\end{quote}
+
+\begin{enumerate}[label=\textnormal{\arabic*.}]
+\item \code{PhysicalModel.lean} defines the energy graphs in the parameters of \cite{MS,CDFMT}. For instance \code{form4} relates a complex $L^2$ wave to a real number if there exist an admissible regular part and charge satisfying \eqref{MSsplit} almost everywhere and giving this energy in \eqref{msfull}. The equality is in $\C$, with no projection to the real part. Stability is boundedness below of the set of energies on the unit sphere. The predicate \code{Threshold} contains the exact root equation, uniqueness, \eqref{bracket}, both directions of the mass criterion, the trimer comparison, \eqref{sourcebound}, and normalized collapse.
+\item \code{PhysicalAudit.lean} specifies the validity assertions. These include integrability of the defining terms, reality, single-valuedness of the graphs, the quadratic identities, existence of unit waves, and density in exactly the antisymmetric sectors. Integrability matters because the formal library uses a total integral operation with a default value for nonintegrable functions. These assertions also check the shift and regular domain conventions of Section~\ref{sec:model}.
+\item \code{PhysicalClosure.lean} defines the closure by \eqref{closureseq}. It specifies completeness, idempotence, preservation of bounds, and the unique self-adjoint graph obtained by testing against all completed form vectors. This avoids assuming an a priori space of charges for the closure.
+\item \code{PositionSpec.lean} characterizes unitary Fourier transformations by the integral on $L^1\cap L^2$. It asserts existence and uniqueness in dimensions $3,6,9,12$, and equivalence of the position and momentum graphs, including the completions, bounds and normalizations.
+\item \code{TensorSpec.lean} characterizes the two tensor conventions in \eqref{regularweights} by the factorized scalar products and totality of the simple tensors in the appropriate Sobolev coordinates.
+\end{enumerate}
+
+The kernel checks the implications from these definitions. Identifying the intended model with a source in the literature requires mathematical review. The most consequential comparisons are the four signs in \eqref{numerator}, the negative disjoint exchange in \eqref{mscharge}, the $3/2$ power in its diagonal, and the factor of $b$ on the charge in \eqref{scaling}. In the trimer, the sign of the off-diagonal term and the distinction between the initial form charge in \cite[Eq.~(2.12)]{CDFMT} and the larger potential space are essential.
+
+\subsection{Structure of the formal proof}
+
+Table~\ref{proofguide} gives entry points in the namespace \code{Stability}. Some intermediate results have explicit hypotheses on a critical ratio or an integral. The final theorem discharges these internally. The exposition uses bounded operators in $\HH_D$ where the formal proof frequently uses integral forms on representatives, with invariance under almost-everywhere equality. For example the formal \code{response} is $Bf$ and \code{variance6} is $W$ in \eqref{Wdef}. The sufficient constant in \code{InternalOverlap} is $(24/25)^2$.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\\midrule
+Complex particle graphs & \code{contact\_four\_iff}, \code{contact\_three\_iff}\\
+Laboratory normalization and concavity & \code{ms\_form\_scale}, \code{laboratory\_jensen}\\
+Critical equation and bracket & \code{critical\_ratio\_unique}, \code{critical\_ratio\_bracket}\\
+Weighted row and optimal constant & \code{dir\_row\_exact}, \code{single\_estimate\_iff}\\
+Two evaluations in Lemma~\ref{twoeval} & \code{out\_evaluation}\\
+Spatial integration in Section~\ref{sec:integration} & \code{spatial\_moment}\\
+Certified upper bounds & \code{heavy\_rectangle}, \code{light\_rectangle}\\
+Equations \eqref{target} and \eqref{sep} & \code{overlap\_of\_actions}, \code{separation\_of\_overlap}\\
+Restoration of the shift & \code{shift\_from\_gaps}, \code{sharp\_charge}\\
+Four-body criterion & \code{rectangle\_threshold}, \code{verified\_threshold}\\
+Pure collapse in the source units & \code{ms\_pure\_unbounded}\\
+Both trimer comparisons & \code{original\_forms\_iff}, \code{original\_forms\_heavy}\\
+Closability & \code{particle\_closable}, \code{trio\_closable}\\
+Completion and variational graph & \code{source\_form\_complete}, \code{source\_operator\_graph}\\
+Position and tensor identifications & \code{contact\_fourier}, \code{contact\_tensors}\\
+\bottomrule
+\end{tabular}
+\caption{Entry points for checking the proof.}\label{proofguide}
+\end{table}
+
+\subsection{Reproduction and scope of the checks}
+
+The primary proof uses Lean~4.24.0 and its matching Mathlib release. Use the directory containing \code{formal/} and \code{scripts/}. This is the root of the repository or \code{anc/} in the article source archive. On Linux x86-64 run
+\begin{verbatim}
+sha256sum --check SHA256SUMS
+python3 scripts/model_verify.py --work "$PWD/verification" --jobs 4
+\end{verbatim}
+The detailed prerequisites and the option to supply upstream archives locally are given in \code{VERIFY-MODEL.md}. The script builds the statement before copying the solution. It then requires the entire standalone statement export to be a byte-for-byte prefix of the solution export and checks the syntax tree of the goal. It rebuilds the project dependencies from source with the pinned Lean distribution and uses a fresh kernel replay in addition to elaboration. The proof imports 299 project modules. A separate test, \code{formal/ArticleAudit.lean}, derives the criterion in the notation of the abstract. It constructs the four unitary transforms, uses the position-space wave domains, and tests a single real lower bound on the unit sphere. In particular it gives the exact condition $\max(m,1/m)\le\alpha_*$.
+
+An inspection of compiled types and values reaches 5,493 project constants in 289 modules from the final theorem, including the 150 and 445 integration cells. The only axiom dependencies are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The audit rejects dependencies on unsafe compiler implementations. The independent Rust checker Nanoda accepts the exported development, including all 7,184 safe project constants and their dependencies, for a total of 61,871 declarations. As controls it checks an intact certificate and rejects both a version with an ill-typed proof and a version promoted to an extra axiom. Fresh replay with Lean's own kernel and checking with another implementation address different failure modes.
+
+As a cross-check, a second source build uses Lean~4.37.0. Compatibility patches adapt proof scripts. The five statement files have identical hashes in the two builds. The external checkers Con-Leche and its Rust port Con-Ron compare the solution with a separate problem containing the target as a proof obligation. Both accept the solution. In a control, changing just the upper test in \code{Contact.Threshold} from $m\le\alpha_*$ to $m<\alpha_*$ causes both comparators to reject the match. The control edits only a copy of the problem. The solution itself uses the three axioms above.
+
+To repeat the scalar and quadrature calculations with standard-library Python, run
+\begin{verbatim}
+python3 -S cert/cartesian.py
+python3 -S cert/rectangle.py
+\end{verbatim}
+The kernel recomputes the inequalities for every supplied witness. The Python results are independent of the proof checking.
+
+\clearpage
+\subsection{A second transcription of the source equations}
+
+The file \code{formal/JournalProblem.lean} imports only Mathlib. It takes \cite[Eq.~(2.2)]{MS} literally, forming the regular space by two successive completions of spans of simple tensors. It uses the alternating double sum in \cite[Eq.~(2.3)]{MS}, with the spectator obtained by complementing a two-valued label. The relative trimer has its own split in position and Fourier variables as in \cite[Eqs.~(2.7)--(2.15)]{CDFMT}.
+
+The comparison file \code{formal/JournalAudit.lean} proves equality of the particle energy graphs at the same parameter values. In particular it derives the product weight $W_4$ from the tensor spans. Its theorem \code{JournalAudit.verified} concludes \code{Journal.Finite} and \code{Journal.Sharp}, which use only the separate transcription. The first asserts integrability and reality of the exchange terms for every admissible decomposition, along with integrability of the regular and diagonal terms. The second gives the threshold, the comparison with both trimers, the lower bound and collapse. To check this comparison after the first source build, run
+\begin{verbatim}
+python3 scripts/journal_verify.py --verification "$PWD/verification" \
+    --work "$PWD/journal-check"
+\end{verbatim}
+
+\paragraph{Materials and preparation.}
+The supporting files include the Lean statements, proofs, verification scripts and rational arithmetic checks.
+\ifx\RepositoryURL\empty\else
+\par\noindent Source repository\quad\expandafter\url\expandafter{\RepositoryURL}\par\noindent
+\fi
+OpenAI Codex was used extensively in deriving the mathematical argument, drafting the manuscript, writing the Lean proofs and computational checks, and auditing the results. The machine checks establish the formal propositions. Responsibility for their interpretation and the contents of the paper rests with the author.
+
+\smallskip
+\noindent\textcopyright\ 2026 \PaperAuthor. The paper is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The accompanying code is available under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version 2.0}.
+

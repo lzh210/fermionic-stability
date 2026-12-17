@@ -1,0 +1,152 @@
+diff --git a/Lean4Lean/Environment/Basic.lean b/Lean4Lean/Environment/Basic.lean
+index 4a203e0..2a8f9bc 100644
+--- a/Lean4Lean/Environment/Basic.lean
++++ b/Lean4Lean/Environment/Basic.lean
+@@ -62,12 +62,12 @@ def checkName (env : Environment) (n : Name)
+ open private subsumesInfo Kernel.Environment.mk EnvironmentHeader.mk moduleNames
+   moduleNameMap parts toEffectiveImport getData? from Lean.Environment
+ 
+-def empty (mainModule : Name) (stage₁ := false) (trustLevel : UInt32 := 0) : Environment :=
++def empty (mainModule : Name) (trustLevel : UInt32 := 0) : Environment :=
+   Kernel.Environment.mk
+-    (constants := { stage₁ })
++    (constants := {})
+     (quotInit := false)
+     (diagnostics := {})
+-    (const2ModIdx := {})
++    (importedExtraConsts := .empty)
+     (extensions := #[])
+     (irBaseExts := #[])
+     (extGens := #[])
+@@ -100,8 +100,8 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+     return data
+   let numConsts := moduleData.foldl (init := 0) fun numConsts data => Id.run do
+     numConsts + data.constants.size
+-  let mut const2ModIdx := .emptyWithCapacity (capacity := numConsts)
+-  let mut constantMap := .emptyWithCapacity (capacity := numConsts)
++  let mut const2ModIdx : Std.HashMap Name ModuleIdx := .emptyWithCapacity (capacity := numConsts)
++  let mut constantMap : Std.HashMap Name ConstantInfo := .emptyWithCapacity (capacity := numConsts)
+   for h : modIdx in *...moduleData.size do
+     let data := moduleData[modIdx]
+     for cname in data.constNames, cinfo in data.constants do
+@@ -110,9 +110,9 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+         constantMap := constantMap'
+         if let some cinfoPrev := cinfoPrev? then
+           -- Recall that the map has not been modified when `cinfoPrev? = some _`.
+-          if subsumesInfo constantMap cinfo cinfoPrev then
++          if subsumesInfo (fun n => constantMap[n]?) cinfo cinfoPrev then
+             constantMap := constantMap.insert cname cinfo
+-          else if !subsumesInfo constantMap cinfoPrev cinfo then
++          else if !subsumesInfo (fun n => constantMap[n]?) cinfoPrev cinfo then
+             throwAlreadyImported s const2ModIdx modIdx cname
+       const2ModIdx := const2ModIdx.insertIfNew cname modIdx
+     for cname in data.extraConstNames do
+@@ -123,10 +123,10 @@ def finalizeImport (s : ImportState) (imports : Array Import) (mainModule : Name
+     moduleName2Idx := moduleName2Idx.insert mod.module idx
+ 
+   return Kernel.Environment.mk
+-    (constants := SMap.fromHashMap constantMap false)
++    (constants := constantMap.fold (fun m n c => m.insert n c) ({} : ConstMap))
+     (quotInit := !imports.isEmpty) -- We assume `Init.Prelude` initializes quotient module
+     (diagnostics := {})
+-    (const2ModIdx := const2ModIdx)
++    (importedExtraConsts := .empty)
+     (extensions := #[])
+     (irBaseExts := #[])
+     (extGens := #[])
+diff --git a/Lean4Lean/Primitive.lean b/Lean4Lean/Primitive.lean
+index 9efd4cb..1882faf 100644
+--- a/Lean4Lean/Primitive.lean
++++ b/Lean4Lean/Primitive.lean
+@@ -404,7 +404,6 @@ which is all that separates `Nat.beq` from `Nat.ble`. -/
+ 
+ @[inline] def checkNatBLE (v : DefinitionVal) : M Unit := checkNatBoolCases v tru
+ 
+-open private Nat.bitwise._unary._proof_1 in Nat.bitwise._unary in
+ @[inline] def checkNatBitwise (v : DefinitionVal) : M Unit := do
+   let env ← getEnv
+   unless env.contains ``Nat && env.contains ``Bool && ok v do fail v
+@@ -424,7 +423,7 @@ open private Nat.bitwise._unary._proof_1 in Nat.bitwise._unary in
+     let b₁ := c.decide #[mod n two, one]
+     let b₂ := c.decide #[mod m two, one]
+     let r := mkApp2 ih (mkApp2 P.pack n' m')
+-      (mkApp3 q(Nat.bitwise._unary._proof_1) n m (.bvar 0))
++      (mkApp2 q(@Nat.bitwise_rec_lemma) n (.bvar 0))
+     bc.ite q(Nat) #[mkApp2 f b₁ b₂] (add (add r r) one) (add r r)
+ 
+ @[inline] def checkNatLAnd (v : DefinitionVal) : M Unit := do
+diff --git a/Lean4Lean/Replay.lean b/Lean4Lean/Replay.lean
+index b54da43..344ba96 100644
+--- a/Lean4Lean/Replay.lean
++++ b/Lean4Lean/Replay.lean
+@@ -316,10 +316,14 @@ unsafe def replayFromFresh (module : Name)
+     (verbose := false) (compare := false) (decl : Option Name := none)
+     (fuel : Lean4Lean.FuelConfig := {}) : IO Nat := do
+   Lean.withImportModules #[module] {} (trustLevel := 0) fun env => do
+-    let ctx := { newConstants := env.constants.map₁, verbose, compare, checkQuot := false, fuel }
+-    -- `stage₁ := false` is very important here: while a declaration is being added
+-    -- the environment is also held by the replay state, so the map is shared and `stage₁ := true`
+-    -- would lead to quadratic performance.
+-    Prod.fst <$> replay ctx (.empty module (stage₁ := false)) decl
++    let newConstants := env.constants.fold (fun m n c => m.insert n c)
++      ({} : Std.HashMap Name ConstantInfo)
++    let ctx := { newConstants, verbose, compare, checkQuot := true, fuel }
++    let (n, checked) ← replay ctx (.empty module) decl
++    if let some target := decl then
++      unless (checked.find? target).isSome do
++        throw <| IO.userError s!"target missing after replay {target}"
++      IO.println s!"checked target {target}"
++    return n
+ 
+ end Lean4Lean.Replay
+diff --git a/Main.lean b/Main.lean
+index 417e97b..6aa72b8 100644
+--- a/Main.lean
++++ b/Main.lean
+@@ -130,7 +130,8 @@ unsafe def main (args : List String) : IO UInt32 := do
+         {targetModules}"
+     for m in targetModules do
+       if verbose then IO.println s!"replaying {m} with --fresh"
+-      n := n + (← replayFromFresh m verbose compare (fuel := fuel))
++      let selected ← IO.getEnv "LEAN4LEAN_TARGET"
++      n := n + (← replayFromFresh m verbose compare (selected.map String.toName) (fuel := fuel))
+   else
+     let mut tasks := #[]
+     for m in targetModules do
+diff --git a/lake-manifest.json b/lake-manifest.json
+index 6cf5258..915cb1b 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -5,10 +5,10 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
++   "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.36.0",
++   "inputRev": "v4.37.0",
+    "inherited": false,
+    "configFile": "lakefile.toml"}],
+  "name": "lean4lean",
+diff --git a/lakefile.toml b/lakefile.toml
+index 98731f4..27a8248 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -4,7 +4,7 @@ defaultTargets = ["Lean4Lean", "lean4lean", "Lean4Lean.Theory", "Lean4Lean.Verif
+ [[require]]
+ name = "batteries"
+ git = "https://github.com/leanprover-community/batteries"
+-rev = "v4.36.0"
++rev = "v4.37.0"
+ 
+ [[lean_lib]]
+ name = "Lean4Lean"
+diff --git a/lean-toolchain b/lean-toolchain
+index 00f8483..27eb7cb 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.36.0
++leanprover/lean4:v4.37.0

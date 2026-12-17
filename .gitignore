@@ -1,0 +1,29 @@
+# Local programs and scratch builds
+.venv/
+.lake/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.checks/
+/verification/
+/article-check/
+/journal-check/
+/article437/
+/journal437/
+/check437/
+/controls437/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/cartesian.pdf
+
+# TeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/paper/*.pdf

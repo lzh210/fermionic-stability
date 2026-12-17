@@ -1,0 +1,14 @@
+Lean 4.24.0. Dependencies of the position and tensor model.
+Excluded 18 compiler ._unsafe_rec declarations.
+All project declarations    299 project modules, 7184 local constants (5824 theorems), cells 150+445
+  axioms [propext, Classical.choice, Quot.sound]
+Stability.audited_source_model    289 project modules, 5493 local constants (4549 theorems), cells 150+445
+  axioms [propext, Classical.choice, Quot.sound]
+  contains [Stability.audited_position, Stability.audited_physical_result, Stability.audited_threshold, Contact.WellDefined, Contact.Threshold, Contact.ClosureAtThreshold, Contact.FourierEquivalence, Contact.TensorEquivalence, Contact.stable, Contact.lower, Contact.collapse, Contact.form4, Contact.form3, Contact.energy4, Contact.energy3, Contact.position4, Contact.position3, Contact.completed, Contact.associated, Contact.realizes, Contact.simpleTensor, Contact.tensorSpace, Stability.contact_well_defined, Stability.contact_threshold, Stability.contact_closure, Stability.contact_tensors, Stability.contact_fourier, Stability.source_score, Stability.ms_form_scale, Stability.cdf_form_equality, Stability.critical_ratio_unique, Stability.critical_ratio_bracket, Stability.heavy_rectangle, Stability.light_rectangle, Stability.outside_critical_interval, Stability.contact_completed_shift, Stability.units_form_selfadjoint, Stability.form_map_injective, Stability.source_operator_graph, Stability.source_form_complete, Stability.source_closable]
+Stability.contact_fourier    13 project modules, 157 local constants (90 theorems), cells 0+0
+  axioms [propext, Quot.sound, Classical.choice]
+  contains [Stability.position_four_iff, Stability.position_three_iff, Stability.position_regular_anti, Stability.position_equivalent, Stability.position_completed, Stability.chart_fourier, Stability.chart_swap, Stability.split_axes_volume, Stability.angular_fourier_exists, Stability.unitary_l2_fourier, Stability.schwartz_plancherel, Stability.schwartz_into_dense]
+Stability.contact_tensors    26 project modules, 191 local constants (132 theorems), cells 0+0
+  axioms [propext, Quot.sound, Classical.choice]
+  contains [Stability.tensor_model, Stability.tensor_fourier, Stability.tensor_anti_total, Stability.tensor_span_all, Stability.tensor_span_sector, Stability.tensor_total, Stability.tensor_pair_inner, Stability.bessel_coordinates, Stability.bessel_onto]
+Model dependency audit passed.

@@ -1,0 +1,18 @@
+a881beacc9c2eec0dd8ba80f71882e14fc98ca2a6915061a9b027bb40e61ff7a  kernel.ndjson  (13039 bytes)
+b25d9e1394d7a2d8003a76dcef4aac1bf37cb4b922017d465ae3ba6d97d14245  spec.ndjson  (171809908 bytes)
+Exact prefix of spec.ndjson matches kernel.ndjson (13039 bytes).
+Writing roots.jsonl
+Writing proof.ndjson
+3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3  proof.ndjson  (490673183 bytes)
+Exact prefix of proof.ndjson matches spec.ndjson (171809908 bytes).
+Exact theorem type Stability.audited_source_model : ((((Contact.WellDefined ∧ Contact.Threshold) ∧ Contact.ClosureAtThreshold) ∧ Contact.FourierEquivalence) ∧ Contact.TensorEquivalence)
+Found all 150 heavy and 445 light kernel certificates.
+Covered 7184 requested project constants from 299 modules.
+proof.ndjson has 8770870 expressions and 61871 declarations.
+Declaration counts {'axiom': 3, 'ctors': 1108, 'def': 11142, 'opaque': 52, 'quot': 4, 'recs': 1000, 'thm': 47564, 'types': 998}
+Axioms propext Classical.choice Quot.sound
+3387a2c073aef2d4e623681fe39f7e90acf87e36dc9967217a62374b761666a2  proof.json  (1726 bytes)
+Running Nanoda on proof.ndjson
+Checked 61871 declarations with no errors
+313105ca22aacbf944a4bfa85d8286ff1cd107f6ce420d1ec2189d9370fc6439  proof.pp  (79329 bytes)
+Model export audit passed.

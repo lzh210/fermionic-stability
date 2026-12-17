@@ -1,0 +1,886 @@
+--- a/Stability/Angular.lean
++++ b/Stability/Angular.lean
+@@ -90,8 +90,8 @@
+   have ht : 0 < tangent c := by
+     have : 0 < 1-c^2 := by nlinarith
+     unfold tangent; positivity
+-  rw [norm_eq_row h h', ← ratio_tangent h h', ← he,
+-    row_strict.le_iff_le ht hr, ratio_strict.le_iff_le ht hr]
++  rw [norm_eq_row h h', ← ratio_tangent h h', ← he]
++  exact (row_strict.le_iff_le ht hr).trans (ratio_strict.le_iff_le ht hr).symm
+ 
+ end
+ end Stability
+--- a/Stability/ArcControl.lean
++++ b/Stability/ArcControl.lean
+@@ -27,7 +27,7 @@
+ lemma arc_cos_deriv (x : ℝ) : HasDerivAt arcCosine (-x*arcCosine x^3) x := by
+   have h := (((hasDerivAt_pow 2 x).const_add 1).sqrt (by positivity)).inv (by positivity)
+   unfold arcCosine
+-  convert h using 1
++  convert! h using 1
+   norm_num
+   field_simp
+ 
+@@ -37,14 +37,14 @@
+     ((arc_poly_deriv (arcCosine x)).comp x (arc_cos_deriv x))
+   rw [← arc_poly_residual]
+   unfold arcPrimitive
+-  convert h using 1
++  convert! h using 1
+   simp only [Function.comp_apply,Pi.mul_apply]
+   linear_combination (arcCosine x*arcPoly (arcCosine x) -
+     arcCosine x^2 * arcGrad (arcCosine x)) * arc_cos_identity x
+ 
+ lemma arc_error_deriv (x : ℝ) :
+     HasDerivAt arcError (arcEps*arcT (2*arcCosine x-1)*arcCosine x^2) x := by
+-  convert (arc_primitive_deriv x).sub (hasDerivAt_arctan x) using 1
++  convert! (arc_primitive_deriv x).sub (hasDerivAt_arctan x) using 1
+   rw [← arc_cos_square]
+   ring
+ 
+@@ -53,7 +53,7 @@
+     let g := fun z => arcEps*arctan z + a*arcError z
+     have hd (z : ℝ) : HasDerivAt g
+         (arcEps*(1+a*arcT (2*arcCosine z-1))*arcCosine z^2) z := by
+-      convert ((hasDerivAt_arctan z).const_mul arcEps).add
++      convert! ((hasDerivAt_arctan z).const_mul arcEps).add
+         ((arc_error_deriv z).const_mul a) using 1
+       rw [← arc_cos_square]
+       ring
+--- a/Stability/ArcPolynomial.lean
++++ b/Stability/ArcPolynomial.lean
+@@ -35,10 +35,10 @@
+   induction l with
+   | nil => exact hasDerivAt_const y 0
+   | cons a l ih =>
+-    simpa only [one_mul,arcDiff] using (((hasDerivAt_id' y).mul ih).const_add a)
++    simpa only [one_mul,arcDiff] using! (((hasDerivAt_id' y).mul ih).const_add a)
+ 
+ lemma arc_poly_deriv (u : ℝ) : HasDerivAt arcPoly (-arcGrad u) u := by
+-  simpa only [mul_neg,mul_one] using (arc_eval_deriv arcCoefficients (1/2-u)).comp u
++  simpa only [mul_neg,mul_one] using! (arc_eval_deriv arcCoefficients (1/2-u)).comp u
+     ((hasDerivAt_id' u).const_sub (1/2))
+ 
+ lemma arc_t_bound {u : ℝ} (hu : 0 ≤ u) (hu' : u ≤ 1) : |arcT (2*u-1)| ≤ 1 := by
+--- a/Stability/ArcWeight.lean
++++ b/Stability/ArcWeight.lean
+@@ -58,7 +58,7 @@
+   have hx := arc_arg hu hu'
+   have hp : 0 < 1-u^2 := by nlinarith
+   unfold arcSlope arcW
+-  convert h using 1
++  convert! h using 1
+   norm_num
+   rw [one_div] at hx
+   field_simp
+@@ -82,7 +82,7 @@
+     have hl : Tendsto id (nhdsWithin 1 (Ioc (0:ℝ) 1)) (nhds 1) :=
+       tendsto_id.mono_left nhdsWithin_le_nhds
+     have hu : Tendsto (fun y : ℝ => 1/y) (nhdsWithin 1 (Ioc 0 1)) (nhds 1) := by
+-      simpa only [div_one] using (tendsto_const_nhds (x:=(1:ℝ))).div hl one_ne_zero
++      simpa only [div_one] using! (tendsto_const_nhds (x:=(1:ℝ))).div hl one_ne_zero
+     have hm : ∀ᶠ y : ℝ in nhdsWithin 1 (Ioc 0 1), y ∈ Ioc (0:ℝ) 1 := self_mem_nhdsWithin
+     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hu
+       (hm.mono fun _ hy => (arc_w_range hy.1 hy.2).1)
+--- a/Stability/BestSingle.lean
++++ b/Stability/BestSingle.lean
+@@ -63,14 +63,14 @@
+   have hh : ‖packetComponent R i p‖^2 ≤ ∑ j, ‖packetComponent R j p‖^2 :=
+     Finset.single_le_sum (f:=fun j => ‖packetComponent R j p‖^2)
+       (fun _ _ => sq_nonneg _) (Finset.mem_univ _)
+-  rw [Real.norm_eq_abs,abs_of_nonneg (by positivity : 0 ≤ ‖p‖*‖packetComponent R i p‖^2)]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (by positivity : 0 ≤ ‖p‖*‖packetComponent R i p‖^2)]
+   exact (mul_le_mul_of_nonneg_left hh (norm_nonneg p)).trans_eq
+     (by rw [packet_component_sq,shell_square])
+ 
+ lemma component_cost (hR : 1 < R) (c : ℝ) :
+     (∑ i, bareCost c (packetComponent R i)) = √(1-c^2)*(4*π*log R) := by
+   unfold bareCost singleCost
+-  rw [← integral_finset_sum _ (fun i _ => (bare_cost_radial c).finite (component_domain hR i))]
++  rw [← integral_finsetSum _ (fun i _ => (bare_cost_radial c).finite (component_domain hR i))]
+   simp_rw [← Finset.mul_sum,packet_component_sq]
+   exact (trimer_diag_integral c hR).2
+ 
+@@ -79,7 +79,7 @@
+       1/(2*π^2)*(∫ p, trimerGain c R p) := by
+   have hi := fun i => form_mixed (physical_absolute hc hc' le_rfl (component_domain hR i))
+   simp only [physicalValue,fun i => (hi i).2,Finset.sum_neg_distrib]
+-  rw [← integral_finset_sum _ (fun i _ => (hi i).1),← integral_neg,
++  rw [← integral_finsetSum _ (fun i _ => (hi i).1),← integral_neg,
+     ← integral_const_mul,← Measure.volume_eq_prod]
+   apply integral_congr_ae
+   filter_upwards with p
+--- a/Stability/BoxIntegral.lean
++++ b/Stability/BoxIntegral.lean
+@@ -45,7 +45,7 @@
+       ENNReal.ofReal ((b-a)/2) * ∫⁻ x in unitLine, f (toCell a b x) := by
+   have hd : ∀ x ∈ unitLine, HasDerivWithinAt (toCell a b) ((b-a)/2) unitLine x := by
+     intro x _
+-    simpa only [mul_one] using (((hasDerivAt_id' x).const_mul ((b-a)/2)).const_add
++    simpa only [mul_one] using! (((hasDerivAt_id' x).const_mul ((b-a)/2)).const_add
+       ((a+b)/2)).hasDerivWithinAt (s:=unitLine)
+   have hi : InjOn (toCell a b) unitLine := by
+     intro x _ y _ he
+--- a/Stability/CDFEquality.lean
++++ b/Stability/CDFEquality.lean
+@@ -33,7 +33,7 @@
+       ((trio_energy_measurable _ _).mul (h.norm.pow_const _)).aestronglyMeasurable
+     filter_upwards with p
+     have := trio_energy_pos P p
+-    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity),← mul_assoc]
++    rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (mul_nonneg (trio_energy_pos P p).le (sq_nonneg ‖φ p‖)),← mul_assoc]
+     exact mul_le_mul_of_nonneg_right (trio_weights P p).2 (sq_nonneg _)
+   intro hi
+   have hp := lt_min P.shift (sub_pos.mpr P.small)
+--- a/Stability/ChannelPrice.lean
++++ b/Stability/ChannelPrice.lean
+@@ -26,7 +26,7 @@
+     ((channel_price_meas c).mul (hu.meas.norm.pow_const _)).aestronglyMeasurable
+   filter_upwards with p
+   obtain ⟨hn,hh⟩ := single_price_range hc hc' (light_offset_nonneg hc p.1) (p.2+lightShift c p.1)
+-  rw [Real.norm_eq_abs,channelPrice,abs_of_nonneg (mul_nonneg hn (sq_nonneg _))]
++  rw [Real.norm_eq_abs,Pi.mul_apply,channelPrice,abs_of_nonneg (mul_nonneg hn (sq_nonneg _))]
+   unfold spectatorEnergy bareD
+   linarith only [mul_le_mul_of_nonneg_right hh (sq_nonneg ‖u p‖)]
+ 
+--- a/Stability/Critical.lean
++++ b/Stability/Critical.lean
+@@ -94,7 +94,6 @@
+     nlinarith [Real.sq_sqrt (sq_nonneg r)]
+   have ha : 0 < 1-r/√(1+r^2) := sub_pos.mpr ((div_lt_one (by positivity)).mpr hr)
+   field_simp
+-  rw [div_eq_iff (sub_pos.mpr hr).ne']
+   nlinarith [Real.sq_sqrt (show 0 ≤ 1+r^2 by positivity)]
+ 
+ def low : ℝ := 2.56170718852082
+--- a/Stability/Directional.lean
++++ b/Stability/Directional.lean
+@@ -82,7 +82,6 @@
+     rw [directed,directed,directed,hv,inner_sub_left,real_inner_smul_left,real_inner_comm d n]
+     ring
+   have hh := congrArg (fun f : Momentum → ℝ => ∫ y, f y) he
+-  dsimp only at hh
+   rw [integral_add h₁ h₂,hi,integral_const_mul] at hh
+   change _ = ⟪n,d⟫ * ∫ y, directed c m w d x y
+   linarith
+--- a/Stability/DirectionalMoment.lean
++++ b/Stability/DirectionalMoment.lean
+@@ -27,7 +27,7 @@
+   have he : uIcc (0:ℝ) 1 = Icc (0:ℝ) 1 := uIcc_of_le zero_le_one
+   have hh : ContinuousOn (massSlope m n d) (uIcc 0 1) := by
+     unfold massSlope
+-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
++    refine ContinuousOn.div (show ContinuousOn (fun t : ℝ => m^2-n^2+d^2-2*d^2*t) (uIcc 0 1) by fun_prop) (show ContinuousOn (fun t : ℝ => 2*mixMass m n d t) (uIcc 0 1) by fun_prop) ?_
+     intro t ht
+     exact (mul_pos (by norm_num : (0:ℝ) < 2) (mix_mass_pos hm hn (he ▸ ht) d)).ne'
+   refine ⟨hh.intervalIntegrable.1,?_⟩
+--- a/Stability/FermionDomain.lean
++++ b/Stability/FermionDomain.lean
+@@ -60,7 +60,7 @@
+   apply (hi.const_mul (n:ℝ)).mono' ((hw.mul (ht.norm.pow_const 2)).aestronglyMeasurable)
+   filter_upwards with p
+   have hp : 0 ≤ waveWeight p := by unfold waveWeight; positivity
+-  rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (by positivity)]
+   by_cases h : waveWeight p < n
+   · simpa only [waveCut,Set.indicator,mem_setOf_eq,if_pos h] using
+       mul_le_mul_of_nonneg_right h.le (sq_nonneg ‖φ p‖)
+--- a/Stability/FermionHilbert.lean
++++ b/Stability/FermionHilbert.lean
+@@ -13,7 +13,7 @@
+   (Lp.compMeasurePreservingₗᵢ ℂ σ hσ).toContinuousLinearMap + ContinuousLinearMap.id ℂ _
+ 
+ def fermionSub : Submodule ℂ (SquareSpace Lab) :=
+-  LinearMap.ker (swapSum preserving_heavy) ⊓ LinearMap.ker (swapSum preserving_light)
++  LinearMap.ker (swapSum preserving_heavy).toLinearMap ⊓ LinearMap.ker (swapSum preserving_light).toLinearMap
+ 
+ abbrev FermionSpace := ↥fermionSub
+ 
+@@ -26,7 +26,7 @@
+ 
+ lemma mem_swap_kernel {σ : Lab → Lab} (hσ : MeasurePreserving σ volume volume)
+     (f : SquareSpace Lab) :
+-    f ∈ LinearMap.ker (swapSum hσ) ↔ ∀ᵐ x, f (σ x) = -f x := by
++    f ∈ LinearMap.ker (swapSum hσ).toLinearMap ↔ ∀ᵐ x, f (σ x) = -f x := by
+   change Lp.compMeasurePreserving σ hσ f + f = 0 ↔ _
+   rw [add_eq_zero_iff_eq_neg]
+   have he := Lp.coeFn_compMeasurePreserving f hσ
+--- a/Stability/Feynman.lean
++++ b/Stability/Feynman.lean
+@@ -6,6 +6,7 @@
+ open Real Set MeasureTheory Filter
+ namespace Stability
+ noncomputable section
++set_option maxHeartbeats 1000000
+ 
+ lemma atan_sqrt {x : ℝ} (hx : 0 ≤ x) : arctan x ≤ √x := by
+   have he := Real.sq_sqrt hx
+@@ -18,7 +19,7 @@
+     have hh := hasDerivAt_id' t
+     have hh' := hh.sub ((hasDerivAt_arctan (t^2)).comp t (hh.pow 2))
+     unfold f
+-    convert hh' using 1
++    convert hh' using 1 <;> try rfl
+     norm_num
+     field_simp
+   have hm : MonotoneOn f (Ici 1) := by
+@@ -70,7 +71,7 @@
+   have hp := mul_nonneg hr (arctan_nonneg.mpr hr)
+   unfold feynIntegrand feynMajorant
+   exact ⟨by positivity, (div_le_self (by positivity) hd).trans
+-    (add_le_add_left (feyn_sqrt_product ht₀ hr hle) 1)⟩
++    (add_le_add le_rfl (feyn_sqrt_product ht₀ hr hle))⟩
+ 
+ lemma feyn_majorant_int (x : ℝ) :
+     IntervalIntegrable (feynMajorant x) volume 0 1 ∧
+@@ -79,7 +80,7 @@
+     intervalIntegral.intervalIntegrable_rpow' (by norm_num)
+   have hi := h.const_mul ((√(√x))^3)
+   unfold feynMajorant
+-  refine ⟨IntervalIntegrable.add intervalIntegral.intervalIntegrable_const hi, ?_⟩
++  refine ⟨IntervalIntegrable.add intervalIntegrable_const hi, ?_⟩
+   rw [intervalIntegral.integral_add intervalIntegrable_const hi,
+     intervalIntegral.integral_const_mul,integral_rpow (Or.inl (by norm_num)),
+     intervalIntegral.integral_const,Real.zero_rpow (by norm_num)]
+--- a/Stability/FeynmanIdentity.lean
++++ b/Stability/FeynmanIdentity.lean
+@@ -33,7 +33,8 @@
+     field_simp
+     ring
+   have hi : ContinuousOn (fun t => 2*t/(t*A+(1-t)*B)^3) (uIcc 0 1) :=
+-    ContinuousOn.div (by fun_prop) (by fun_prop) (fun t ht => pow_ne_zero 3 (hpos t ht).ne')
++    ContinuousOn.div (show ContinuousOn (fun t : ℝ => 2*t) (uIcc 0 1) by fun_prop)
++      (show ContinuousOn (fun t : ℝ => (t*A+(1-t)*B)^3) (uIcc 0 1) by fun_prop) (fun t ht => pow_ne_zero 3 (hpos t ht).ne')
+   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt der hi.intervalIntegrable]
+   simp [f,mul_comm]
+ 
+@@ -87,7 +88,8 @@
+     dsimp
+     field_simp
+   have h₂ := tendsto_nhds_of_tendsto_nhdsWithin Real.tendsto_arctan_atTop
+-  simpa [linePrimitive] using (he.add (h₂.const_mul c)).div_const 2
++  unfold linePrimitive
++  simpa using (he.add (h₂.const_mul c)).div_const 2
+ 
+ lemma line_half (c : ℝ) :
+     IntegrableOn (lineTerm c) (Ioi (-c)) ∧
+--- a/Stability/FeynmanMass.lean
++++ b/Stability/FeynmanMass.lean
+@@ -69,7 +69,7 @@
+     (show mixMass m n d t+n ≠ 0 by positivity))
+   have hd := ((atan_quot_derivative d (t/(mixMass m n d t+n))).comp t hh).const_mul 2
+   unfold massPrimitive
+-  convert hd using 1
++  convert! hd using 1
+   simp only [one_mul,massSlope]
+   have hs := mix_mass_sq hm hn ht d
+   unfold massPoly at hs
+--- a/Stability/FiberDomain.lean
++++ b/Stability/FiberDomain.lean
+@@ -44,7 +44,7 @@
+   refine ⟨hu,?_⟩
+   apply hi.mono' ((homD_measurable b).mul (hu.norm.pow_const 2)).aestronglyMeasurable
+   filter_upwards with q
+-  rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (homD_nonneg b q) (sq_nonneg _))]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (mul_nonneg (homD_nonneg b q) (sq_nonneg _))]
+   apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+   rw [internalD,Real.le_sqrt (homD_nonneg b q) (by positivity)]
+   exact le_add_of_nonneg_right hs
+@@ -78,7 +78,7 @@
+     Integrable (fun q => w q*‖u q‖^2) := by
+   apply hu.finite.mono' (hw.mul (hu.meas.norm.pow_const 2)).aestronglyMeasurable
+   filter_upwards [h] with q hq
+-  rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (sq_nonneg ‖u q‖)]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_mul,abs_of_nonneg (sq_nonneg ‖u q‖)]
+   exact mul_le_mul_of_nonneg_right hq (sq_nonneg _)
+ 
+ lemma norm_fiber {X Y : Type*} [MeasureSpace X] [MeasureSpace Y]
+--- a/Stability/FormEmbedding.lean
++++ b/Stability/FormEmbedding.lean
+@@ -57,10 +57,9 @@
+ 
+ def formMap : FormSpace q →L[ℂ] H :=
+   (formInclusion q).extend (formLift q).toContinuousLinearMap
+-    (form_lift_dense q) (formLift q).isometry.isUniformInducing
+ 
+ lemma form_map_lift (x : EnergySpace q) : formMap q (formLift q x) = coreInclusion q x :=
+-  (formInclusion q).extend_eq (formLift q).toContinuousLinearMap
++  (formInclusion q).extend_eq (e := (formLift q).toContinuousLinearMap)
+     (form_lift_dense q) (formLift q).isometry.isUniformInducing x
+ 
+ omit [CompleteSpace H] in
+--- a/Stability/FormResolvent.lean
++++ b/Stability/FormResolvent.lean
+@@ -13,17 +13,17 @@
+   (q : FormCore H)
+ 
+ lemma form_adjoint_dense : DenseRange (formMap q).adjoint := by
+-  change Dense ((LinearMap.range (formMap q).adjoint : Submodule ℂ (FormSpace q)) : Set (FormSpace q))
+-  have he : LinearMap.ker (formMap q) = ⊥ :=
+-    LinearMap.ker_eq_bot.mpr (form_map_injective q)
++  change Dense (((formMap q).adjoint.range : Submodule ℂ (FormSpace q)) : Set (FormSpace q))
++  have he : (formMap q).ker = ⊥ :=
++    (LinearMap.ker_eq_bot (f := (formMap q).toLinearMap)).mpr (form_map_injective q)
+   rw [Submodule.dense_iff_topologicalClosure_eq_top,← ContinuousLinearMap.orthogonal_ker,
+     he,Submodule.bot_orthogonal_eq_top]
+ 
+ lemma form_adjoint_injective : Function.Injective (formMap q).adjoint := by
+-  have hd : Dense ((LinearMap.range (formMap q) : Submodule ℂ H) : Set H) :=
++  have hd : Dense (((formMap q).range : Submodule ℂ H) : Set H) :=
+     form_map_dense q
+-  apply LinearMap.ker_eq_bot.mp
+-  change LinearMap.ker (formMap q).adjoint = ⊥
++  apply (LinearMap.ker_eq_bot (f := (formMap q).adjoint.toLinearMap)).mp
++  change (formMap q).adjoint.ker = ⊥
+   rw [← ContinuousLinearMap.orthogonal_range,← Submodule.orthogonal_closure,
+     Submodule.dense_iff_topologicalClosure_eq_top.mp hd,Submodule.top_orthogonal_eq_bot]
+ 
+--- a/Stability/Heat.lean
++++ b/Stability/Heat.lean
+@@ -56,10 +56,12 @@
+ 
+ lemma heat_packet_integrable (A : ℝ) (h : Momentum) {t : ℝ} (ht : 0 < t) :
+     Integrable (heatPacket A h t) := by
++  unfold heatPacket
+   simpa only [heatPacket,sub_zero] using (heat_origin_integrable A ht).comp_sub_right h
+ 
+ lemma heat_packet_integral (A t : ℝ) (h : Momentum) :
+     (∫ p, heatPacket A h t p) = ∫ p, heatPacket A 0 t p := by
++  unfold heatPacket
+   simpa only [heatPacket,sub_zero] using integral_sub_right_eq_self
+     (heatPacket A 0 t) h (μ:=volume)
+ 
+--- a/Stability/HeavyShift.lean
++++ b/Stability/HeavyShift.lean
+@@ -55,7 +55,7 @@
+     exact Measurable.min (by unfold bareD; fun_prop) (heavy_price_measurable _ _ _)
+   apply (hv.2.const_mul (2*√(1-a^2))).mono' (h.mul (hv.1.norm.pow_const _)).aestronglyMeasurable
+   filter_upwards [capped_nonneg ha hb hm hs] with x hx
+-  rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg hx (sq_nonneg _)),← mul_assoc,mul_assoc 2]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (mul_nonneg hx (sq_nonneg _)),← mul_assoc,mul_assoc 2]
+   exact mul_le_mul_of_nonneg_right (min_le_left _ _) (sq_nonneg _)
+ 
+ lemma heavy_capped_row (ha : 0 < a) (hb : a < 1) (he : angularNorm a = 1)
+--- a/Stability/InternalShift.lean
++++ b/Stability/InternalShift.lean
+@@ -16,7 +16,7 @@
+   have ht : 0 < tangent (1-lightMass r) := by
+     have : 0 < 1-(1-lightMass r)^2 := by nlinarith
+     unfold tangent; positivity
+-  apply ratio_strict.injOn ht hr
++  suffices h : ratio (tangent (1-lightMass r)) = ratio r from ratio_strict.injOn ht hr h
+   rw [ratio_tangent ha hc,sub_sub_cancel]
+   have : 0 < 1+ratio r := by linarith [(root_bound hr he).1]
+   unfold lightMass
+--- a/Stability/IsotropicMoment.lean
++++ b/Stability/IsotropicMoment.lean
+@@ -43,7 +43,7 @@
+       (projectedMoment f (v i))]
+     simp only [projectedMoment,← he,R.norm_map,R.inner_map_map]
+   simp_rw [← projected_moment_sum f]
+-  rw [integral_finset_sum _ (fun i _ => projected_moment_integrable hf hi (hu i))]
++  rw [integral_finsetSum _ (fun i _ => projected_moment_integrable hf hi (hu i))]
+   simp_rw [hd]
+   simp
+ 
+--- a/Stability/Kelvin.lean
++++ b/Stability/Kelvin.lean
+@@ -24,7 +24,7 @@
+ 
+ lemma kelvin_derivative {x : Momentum} (h : x ≠ 0) :
+     HasFDerivAt kelvin (kelvinDerivative x) x := by
+-  simpa only [kelvin,kelvinDerivative,mirror,dist_zero_right,sub_zero] using
++  simpa only [kelvin,kelvinDerivative,mirror,dist_zero_right,sub_zero] using!
+     hasFDerivAt_inversion (R:=1) h
+ 
+ lemma kelvin_det (x : Momentum) : |(kelvinDerivative x).det| = (‖x‖^6)⁻¹ := by
+--- a/Stability/KernelReduction.lean
++++ b/Stability/KernelReduction.lean
+@@ -49,7 +49,7 @@
+     actionDensity c d e f p ≤ ∫ S, weightedKernel c d e r f (S,p) := by
+   obtain ⟨hj,hv⟩ := center_weight_one hr hk
+   have hm : Measurable (fun S => √(actionPrice c d e p) • linkAverage c f p S) :=
+-    measurable_const.smul (link_average_meas _ hf.meas p)
++    by simpa only [Pi.smul_def] using! (measurable_const (a:=√(actionPrice c d e p))).smul (link_average_meas c hf.meas p)
+   have h := (integral_quadratic hm.aestronglyMeasurable hj hi (link_square hc hc' hr hf hk hp)).2
+   rw [integral_smul,norm_smul,mul_pow,Real.norm_of_nonneg (sqrt_nonneg _),
+     sq_sqrt hp,hv,one_mul] at h
+--- a/Stability/LightRow.lean
++++ b/Stability/LightRow.lean
+@@ -45,7 +45,7 @@
+   have hp : 0 < B := by unfold B; positivity
+   have hr : 0 < R := by unfold R; positivity
+   have he : R^2=B := Real.sq_sqrt hp.le
+-  have hv := light_scale_bound hr (y:=y) (h:=h) (by rw [he]; exact add_le_add_left hh _)
++  have hv := light_scale_bound hr (y:=y) (h:=h) (by rw [he]; exact add_le_add le_rfl hh)
+   rw [he] at hv
+   let C := b/(π^2*(1-b^2))
+   have hc : 0 < C := by unfold C; positivity
+--- a/Stability/MassCompletion.lean
++++ b/Stability/MassCompletion.lean
+@@ -28,7 +28,7 @@
+   exact to_class_sq _
+ 
+ lemma class_integrable (f : SquareSpace X) : Integrable (fun x => ‖f x‖^2) :=
+-  (memLp_two_iff_integrable_sq_norm (Lp.memLp f).1).mp (Lp.memLp f)
++  (memLp_two_iff_integrable_sq_norm (Lp.memLp f).aestronglyMeasurable).mp (Lp.memLp f)
+ 
+ lemma mass_mem {f : X → ℂ} (hm : Measurable f) (hf : Integrable (fun x => ‖f x‖^2)) :
+     MemLp f 2 volume :=
+--- a/Stability/MirrorSchur.lean
++++ b/Stability/MirrorSchur.lean
+@@ -24,31 +24,38 @@
+         |⟪n,y⟫|) := by ring
+     _ = _ := by rw [he]; simp only [reflectedKernel]; ring
+ 
++lemma mirror_row_scalar {r u d : ℝ} (hr : 0 < r) (hu : 0 < u) (hd : d ≠ 0) (a : ℝ) :
++    d/|d|/2*(r⁻¹*d*a+r⁻¹*d*a)=r^2/u*a*(u*|d|/r^3) := by
++  have ht := abs_pos.mpr hd
++  field_simp
++  rw [sq_abs]
++  ring
++
++lemma mirror_pair_int (f : Momentum → ℝ) (R : Momentum ≃ₗᵢ[ℝ] Momentum) (A : ℝ)
++    (h₁ : Integrable f) :
++    Integrable (fun y => A*(f y+f (R y))) ∧
++    (∫ y, A*(f y+f (R y))) = A*((∫ y, f y)+(∫ y, f y)) := by
++  have h₂ : Integrable (fun y => f (R y)) :=
++    (R.measurePreserving.integrable_comp_emb R.toHomeomorph.measurableEmbedding).mpr h₁
++  have hv : (∫ y, f (R y)) = ∫ y, f y :=
++    R.measurePreserving.integral_comp R.toHomeomorph.measurableEmbedding f
++  refine ⟨(h₁.fun_add h₂).const_mul A,?_⟩
++  rw [integral_const_mul,integral_add h₁ h₂,hv]
++
+ theorem mirror_row (hc : 0 < c) (hc' : c < 1) (hm : 0 ≤ m) (hw : RowWeight w)
+     (hn : ‖n‖ = 1) {x : Momentum} (hx : x ≠ 0) (hnx : ⟪n,x⟫ ≠ 0) :
+     Integrable (fun y => |reflectedKernel (singleKernel c m) (mirror n) (x,y)| *
+       mirrorWeight w n y) ∧
+     (∫ y, |reflectedKernel (singleKernel c m) (mirror n) (x,y)| * mirrorWeight w n y) =
+       dirRow c m w x * mirrorWeight w n x := by
+-  let f := directed c m w n x
+-  have h₁ : Integrable f := directed_integrable hc hc' hm hw hn hx
+-  have h₂ : Integrable (fun y => f (mirror n y)) :=
+-    ((mirror n).measurePreserving.integrable_comp_emb
+-      (mirror n).toHomeomorph.measurableEmbedding).mpr h₁
+-  have hv : (∫ y, f (mirror n y)) = ∫ y, f y :=
+-    (mirror n).measurePreserving.integral_comp (mirror n).toHomeomorph.measurableEmbedding f
+-  simp_rw [mirror_row_identity hc hc' hm hn hx hnx]
+-  refine ⟨(h₁.add h₂).const_mul _,?_⟩
+-  rw [integral_const_mul,integral_add (f:=f) (g:=fun y => f (mirror n y)) h₁ h₂,hv]
+-  unfold f
++  have hi := mirror_pair_int (directed c m w n x) (mirror n)
++    (⟪n,x⟫/|⟪n,x⟫|/2) (directed_integrable hc hc' hm hw hn hx)
++  have ee := funext (mirror_row_identity (w:=w) hc hc' hm hn hx hnx)
++  rw [ee]
++  refine ⟨hi.1,hi.2.trans ?_⟩
+   rw [directed_along hc hc' hm hw hn hx,dirRow,mirrorWeight]
+   rw [show ⟪n,direction x⟫ = ‖x‖⁻¹*⟪n,x⟫ by rw [direction,real_inner_smul_right]]
+-  have hp := norm_pos_iff.mpr hx
+-  have hq := hw.pos ‖x‖
+-  have ht := abs_pos.mpr hnx
+-  field_simp
+-  rw [sq_abs]
+-  ring
++  exact mirror_row_scalar (norm_pos_iff.mpr hx) (hw.pos ‖x‖) hnx _
+ 
+ lemma mirror_weight_nonneg (hw : RowWeight w) (n y : Momentum) :
+     0 ≤ mirrorWeight w n y := by
+--- a/Stability/ModelGraphFour.lean
++++ b/Stability/ModelGraphFour.lean
+@@ -34,7 +34,7 @@
+   have hk : u =ᵐ[volume] v := by
+     filter_upwards [hu] with q hq
+     exact smul_right_injective ℂ (show (msB Q : ℂ) ≠ 0 by
+-      exact_mod_cast (ms_B_pos Q).ne') (by simpa only [amplitude,Complex.real_smul] using hq)
++      exact_mod_cast (ms_B_pos Q).ne') (by simpa only [amplitude,Complex.real_smul] using! hq)
+   refine ⟨?_,hk⟩
+   filter_upwards [he,ms_potential_congr Q hk] with x hx hy
+   simpa only [msWave,Pi.add_apply,hy,add_left_inj] using hx
+--- a/Stability/ModelOperator.lean
++++ b/Stability/ModelOperator.lean
+@@ -20,8 +20,8 @@
+     (hc : ‖v‖^2=b*c+s*‖x‖^2) (he : ‖w‖^2=b*e+s*‖r‖^2) :
+     ‖v+w‖^2=b*(c+e+2*(⟪y,r⟫).re)+s*‖x+r‖^2 ↔
+       (⟪v,w⟫).re=(⟪(b:ℂ) • y+(s:ℂ) • x,r⟫).re := by
+-  rw [norm_add_sq (𝕜:=ℂ),norm_add_sq (𝕜:=ℂ),inner_add_left,inner_smul_left,
+-    inner_smul_left,Complex.conj_ofReal,Complex.conj_ofReal,Complex.add_re,Complex.re_ofReal_mul,
++  erw [norm_add_sq (𝕜:=ℂ),norm_add_sq (𝕜:=ℂ),inner_add_left,inner_smul_left (𝕜:=ℂ) y r (b:ℂ),
++    inner_smul_left (𝕜:=ℂ) x r (s:ℂ),Complex.conj_ofReal,Complex.conj_ofReal,Complex.add_re,Complex.re_ofReal_mul,
+     Complex.re_ofReal_mul,hc,he]
+   simp only [show ∀ z : ℂ, RCLike.re z = z.re from fun _ => rfl]
+   constructor <;> intro h <;> linarith only [h]
+@@ -106,7 +106,7 @@
+   apply (source_form_limit h _ _).mpr
+   apply (form_limit_iff q _ _).mpr
+   refine ⟨v,hv,?_⟩
+-  rw [units_apply,inner_smul_left,Complex.conj_ofReal,Complex.re_ofReal_mul,he,
++  erw [units_apply,inner_smul_left,Complex.conj_ofReal,Complex.re_ofReal_mul,he,
+     ← mul_assoc,mul_inv_cancel₀ h.pos.ne',one_mul,sub_add_cancel]
+ 
+ theorem source_realization : ∃! H : S →ₗ.[ℂ] S, realizes F S H := by
+--- a/Stability/ModelProper.lean
++++ b/Stability/ModelProper.lean
+@@ -39,7 +39,8 @@
+     ⟨(C x-s*‖x‖^2)/b,(he x _).mpr ⟨hx,by field_simp; ring⟩⟩
+   refine ⟨?_,?_,?_,?_,?_⟩
+   · ext ψ
+-    rw [mem_setOf_eq,← hS]
++    change ψ ∈ closure {ψ | ∃ e, F ψ e} ↔ A ψ
++    rw [← hS]
+     constructor
+     · exact fun h => closure_minimal (s:={ψ | ∃ e, F ψ e})
+         (fun x ⟨e,hf⟩ => ha _ e hf) hclosed h
+--- a/Stability/Momentum.lean
++++ b/Stability/Momentum.lean
+@@ -12,14 +12,14 @@
+ abbrev Momentum := EuclideanSpace ℝ (Fin 3)
+ def axis : Momentum := EuclideanSpace.single 0 1
+ def cartesian : Momentum ≃ᵐ Space3 :=
+-  (EuclideanSpace.measurableEquiv (Fin 3)).trans
++  (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.trans
+     ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin 3 => ℝ) 0).trans
+       ((MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.piFinTwo (fun _ => ℝ))))
+ 
+ lemma cartesian_apply (x : Momentum) : cartesian x = (x 0,x 1,x 2) := rfl
+ 
+ lemma cartesian_volume : MeasurePreserving cartesian := by
+-  have h₁ := EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)
++  have h₁ := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)
+   have h₂ := volume_preserving_piFinSuccAbove (fun _ : Fin 3 => ℝ) 0
+   have h₃ := (MeasurePreserving.id (μ := (volume : Measure ℝ))).prod
+     (volume_preserving_piFinTwo (fun _ => ℝ))
+--- a/Stability/OddParameter.lean
++++ b/Stability/OddParameter.lean
+@@ -57,7 +57,7 @@
+   rw [tendsto_nhds_unique hl (shifted_moment_limit a p q hm hn)]
+   have hh : Measurable (fun z : ℝ × Momentum => ⟪a,mixPoint p q z.1⟫) := by
+     unfold mixPoint; fun_prop
+-  have hi := (mass_kernel_integrable hm hn ‖p-q‖).bdd_mul'
++  have hi := (mass_kernel_integrable hm hn ‖p-q‖).bdd_mul
+     hh.aestronglyMeasurable (c:=|⟪a,p⟫| + |⟪a,q⟫|) (by
+       filter_upwards [Measure.quasiMeasurePreserving_fst.ae mass_parameter_range] with z hz
+       rw [Real.norm_eq_abs]
+--- a/Stability/OverlapZero.lean
++++ b/Stability/OverlapZero.lean
+@@ -74,15 +74,15 @@
+       (massMeasure.prod volume) ∧
+     (∫ x, w x * propProd p q m n x) =
+       ∫ z, w (z.2+mixPoint p q z.1) * massKernel m n ‖p-q‖ z ∂massMeasure.prod volume := by
+-  refine ⟨(prop_overlap_zero p q hm hn).1.bdd_mul hw.aestronglyMeasurable hB,?_⟩
++  obtain ⟨C,hC⟩ := hB
+   have hj := prop_mix_joint p q hm hn
+-  obtain ⟨C,hC⟩ := hB
++  refine ⟨(prop_overlap_zero p q hm hn).1.bdd_mul hw.aestronglyMeasurable (ae_of_all _ hC),?_⟩
+   have hi : Integrable (Function.uncurry (fun x t => w x*propMix p q m n x t))
+       (volume.prod massMeasure) :=
+-    hj.bdd_mul (hw.comp measurable_fst).aestronglyMeasurable ⟨C,fun z => hC z.1⟩
++    hj.bdd_mul (hw.comp measurable_fst).aestronglyMeasurable (ae_of_all _ fun z => hC z.1)
+   have hs : Measurable (fun z : ℝ × Momentum => w (z.2+mixPoint p q z.1)) := by
+     unfold mixPoint; fun_prop
+-  have hk := (mass_kernel_integrable hm hn ‖p-q‖).bdd_mul hs.aestronglyMeasurable ⟨C,fun _ => hC _⟩
++  have hk := (mass_kernel_integrable hm hn ‖p-q‖).bdd_mul hs.aestronglyMeasurable (ae_of_all _ fun _ => hC _)
+   refine ⟨hk,?_⟩
+   have he (x : Momentum) : w x * propProd p q m n x = ∫ t, w x*propMix p q m n x t ∂massMeasure := by
+     rw [integral_const_mul,(prop_product_integral p q hm hn x).2]
+--- a/Stability/PacketLimit.lean
++++ b/Stability/PacketLimit.lean
+@@ -104,7 +104,8 @@
+   have h : ∀ z, packetE a z x ≠ 0 := fun z => ne_of_gt
+     ((mul_pos (sub_pos.mpr hb) (by positivity)).trans_le (packet_kinetic_lower ha z x))
+   unfold packetGain
+-  exact Continuous.div continuous_const (by unfold packetE; fun_prop) h
++  exact Continuous.div continuous_const
++    (show Continuous (fun z => packetE a z x) by unfold packetE; fun_prop) h
+ 
+ lemma packet_cost_continuous (ha : 0 < a) (hb : a < 1) (hR : 1 < R) :
+     ContinuousAt (packetCost a R) 0 :=
+--- a/Stability/PacketSum.lean
++++ b/Stability/PacketSum.lean
+@@ -18,7 +18,7 @@
+     Integrable ((packetBall ε).indicator (fun y => ∫ p, d y p)) ∧
+       (∑ i, ∫ x, F i x) = ∫ y, (packetBall ε).indicator (fun v => ∫ p, d v p) y := by
+   let G := fun x => ∑ i, F i x
+-  have hg : Integrable G := integrable_finset_sum _ fun i _ => hi i
++  have hg : Integrable G := integrable_finsetSum _ fun i _ => hi i
+   have hh : Integrable (fun z => G (T z)) (volume.prod volume) :=
+     ht.integrable_comp_of_integrable hg
+   have hv : (packetBall ε).indicator (fun y => ∫ p, d y p) =
+@@ -31,7 +31,7 @@
+     simp only [G,hoff y h,integral_zero]
+   rw [hv]
+   refine ⟨hh.integral_prod_left,?_⟩
+-  rw [← integral_finset_sum _ (fun i _ => hi i),← integral_prod _ hh,
++  rw [← integral_finsetSum _ (fun i _ => hi i),← integral_prod _ hh,
+     ← Measure.volume_eq_prod]
+   exact (ht.integral_comp he G).symm
+ 
+--- a/Stability/PolyAlgebra.lean
++++ b/Stability/PolyAlgebra.lean
+@@ -84,7 +84,7 @@
+   | cons c cs ih =>
+     have h := ((hasDerivAt_id' x).mul ih).const_add (c : ℝ)
+     rw [polyD, intEval_plus, intEval]
+-    simpa only [Int.cast_zero, one_mul, zero_add, intEval, id_eq] using h
++    simpa only [Int.cast_zero, one_mul, zero_add, intEval, id_eq, Pi.mul_apply] using h
+ 
+ lemma intEval_continuous (p : IntPoly) : Continuous (intEval p) :=
+   continuous_iff_continuousAt.mpr fun x => (intEval_derivative p x).continuousAt
+--- a/Stability/Polynomial.lean
++++ b/Stability/Polynomial.lean
+@@ -84,7 +84,7 @@
+   | cons p ps ih =>
+     simp only [List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at hc
+     rw [numEval]
+-    exact add_nonneg (Int.cast_nonneg.mpr hc.1) (mul_nonneg ht (ih hc.2))
++    exact add_nonneg (Int.cast_nonneg hc.1) (mul_nonneg ht (ih hc.2))
+ 
+ /-- The integer test implies nonnegativity on a half-open real interval. -/
+ theorem poly_on_segment (cs : List ℤ) (a b d : ℤ)
+--- a/Stability/ProductRegular.lean
++++ b/Stability/ProductRegular.lean
+@@ -62,7 +62,7 @@
+   have hm : Measurable waveWeight := by unfold waveWeight; fun_prop
+   apply h.regular.mono' (hm.mul (h.measurable.norm.pow_const 2)).aestronglyMeasurable
+   filter_upwards with p
+-  rw [Real.norm_of_nonneg (by unfold waveWeight; positivity)]
++  rw [Pi.mul_apply,Real.norm_of_nonneg (by unfold waveWeight; positivity)]
+   exact mul_le_mul_of_nonneg_right (hw.lower p) (sq_nonneg _)
+ 
+ lemma ms_cut_weighted (hw : RegularWeight W) (φ : Wave) (ξ : LabCharge)
+@@ -75,7 +75,7 @@
+   filter_upwards with p
+   by_cases hp : waveWeight p < R
+   · have h₀ : 0 ≤ W p := (show 0 ≤ waveWeight p by unfold waveWeight; positivity).trans (hw.lower p)
+-    rw [Real.norm_of_nonneg (by positivity)]
++    rw [Pi.mul_apply,Real.norm_of_nonneg (by positivity)]
+     exact mul_le_mul_of_nonneg_right (he _ hp) (sq_nonneg _)
+   simp [hr _ (le_of_not_gt hp)]
+ 
+--- a/Stability/PureCollapse.lean
++++ b/Stability/PureCollapse.lean
+@@ -49,9 +49,9 @@
+   rw [singular_form,he,mul_one]
+   calc
+     _ < -P.μ+8*π^2*(-(2*|target|/√P.μ)*massNorm v) :=
+-      add_lt_add_left (mul_lt_mul_of_pos_left hk (by positivity)) _
++      add_lt_add_right (mul_lt_mul_of_pos_left hk (by positivity)) _
+     _ = -P.μ+(-|target|)*(16*π^2/√P.μ*massNorm v) := by ring
+-    _ ≤ -P.μ+(-|target|)*1 := add_le_add_left
++    _ ≤ -P.μ+(-|target|)*1 := add_le_add_right
+       (mul_le_mul_of_nonpos_left hh (neg_nonpos.mpr (abs_nonneg _))) _
+     _ ≤ target := by linarith [neg_abs_le target]
+ 
+--- a/Stability/RegularCore.lean
++++ b/Stability/RegularCore.lean
+@@ -107,7 +107,7 @@
+   obtain ⟨φ,ξ,hc,hw⟩ := hy n
+   change _ ≤ particleCost (msLab Q) (msCoupling Q γ) (y n)
+   rw [ms_particle_eval γ (h₁ _ _ hc) hw,add_mul,wave_norm,norm_congr_ae hw,mul_assoc]
+-  exact add_le_add_right (mul_le_mul_of_nonneg_left (hb _ _ hc) (ms_B_pos Q).le) _
++  exact add_le_add_left (mul_le_mul_of_nonneg_left (hb _ _ hc) (ms_B_pos Q).le) _
+ 
+ 
+ end
+--- a/Stability/Resolvent.lean
++++ b/Stability/Resolvent.lean
+@@ -83,8 +83,8 @@
+     have h := ((atn.div_const a).sub (ht.div ((ht.pow 2).add_const (a^2))
+       (by dsimp; positivity))).div_const 2
+     unfold g resolventRadial
+-    convert h using 1
+-    norm_num
++    convert h using 1 <;> try rfl
++    norm_num [Pi.pow_apply]
+     field_simp
+     ring
+   have hv : Tendsto (fun t : ℝ => t/(t^2+a^2)) atTop (𝓝 0) := by
+--- a/Stability/SignedRow.lean
++++ b/Stability/SignedRow.lean
+@@ -75,7 +75,7 @@
+     ((signed_price_measurable _ ha hd).mul (hu.norm.pow_const _)).aestronglyMeasurable
+   filter_upwards [hp] with x hx
+   obtain ⟨hl,hr⟩ := signed_price_range hs hx.1 hx.2
+-  rw [Real.norm_eq_abs,abs_of_nonneg
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg
+     (mul_nonneg hl (sq_nonneg _)),← mul_assoc]
+   exact mul_le_mul_of_nonneg_right hr (sq_nonneg _)
+ 
+--- a/Stability/SingleAbsolute.lean
++++ b/Stability/SingleAbsolute.lean
+@@ -72,11 +72,11 @@
+   refine ⟨hm,?_⟩
+   apply ((hu.2.add hv.2).const_mul (2:ℝ)).mono' (measurable_norm.mul (hm.norm.pow_const _)).aestronglyMeasurable
+   filter_upwards with x
++  simp only [Pi.mul_apply,Pi.add_apply]
+   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity : 0 ≤ ‖x‖*‖u x+v x‖^2)]
+   have hh : ‖u x+v x‖^2 ≤ 2*(‖u x‖^2+‖v x‖^2) := by
+     nlinarith [pow_le_pow_left₀ (norm_nonneg _) (norm_add_le (u x) (v x)) 2,
+       sq_nonneg (‖u x‖-‖v x‖)]
+-  simp only [Pi.add_apply]
+   linarith [mul_le_mul_of_nonneg_left hh (norm_nonneg x)]
+ 
+ lemma single_domain_mul {u : Momentum → ℂ} (hu : SingleDomain u) (a : ℝ) :
+--- a/Stability/SingleBound.lean
++++ b/Stability/SingleBound.lean
+@@ -14,8 +14,7 @@
+   let f := fun s => arctan (s*x) - x*arctan s
+   have hv (s : ℝ) : HasDerivAt f (1/(1+(s*x)^2)*x-x*(1/(1+s^2))) s := by
+     convert (((hasDerivAt_arctan (s*x)).comp s ((hasDerivAt_id' s).mul_const x)).sub
+-      ((hasDerivAt_arctan s).const_mul x)) using 1
+-    norm_num
++      ((hasDerivAt_arctan s).const_mul x)) using 1 <;> first | rfl | norm_num
+   have hh : Monotone f := by
+     apply monotone_of_deriv_nonneg (fun s => (hv s).differentiableAt)
+     intro s
+--- a/Stability/SingleRows.lean
++++ b/Stability/SingleRows.lean
+@@ -57,7 +57,7 @@
+   have h := ((intEval_derivative n x).div (intEval_derivative d x) hd.ne').sub
+     ((hv.sub ht).div_const C)
+   unfold atanDifference
+-  convert h using 1
++  convert h using 1 <;> try rfl
+   norm_num [disc,discDen,numerDiff]
+   field_simp
+   ring
+--- a/Stability/SingleSplit.lean
++++ b/Stability/SingleSplit.lean
+@@ -22,7 +22,8 @@
+     SingleDomain (oddPart R u) := by
+   have h := single_domain_mul (single_domain_add hu
+     (single_domain_mul (single_domain_rotate hu R) (-1))) (1/2)
+-  simpa only [oddPart,Function.comp_apply,neg_smul,one_smul,sub_eq_add_neg] using h
++  unfold oddPart
++  simpa only [Function.comp_apply,neg_smul,one_smul,sub_eq_add_neg] using h
+ 
+ lemma even_fixed {R : Isometry3} (hR : Function.Involutive R) (u : Vector3) (x : Momentum) :
+     evenPart R u (R x) = evenPart R u x := by
+--- a/Stability/Spectator.lean
++++ b/Stability/Spectator.lean
+@@ -62,7 +62,7 @@
+   have hj : Integrable (fun x => ‖x‖*‖spectatorLine a u k x‖^2) := by
+     apply (hi.const_mul _).mono' (measurable_norm.mul (hm.norm.pow_const _)).aestronglyMeasurable
+     filter_upwards with x
+-    rw [Real.norm_eq_abs,abs_of_nonneg (by positivity : 0 ≤ ‖x‖*‖spectatorLine a u k x‖^2)]
++    rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (by positivity : 0 ≤ ‖x‖*‖spectatorLine a u k x‖^2)]
+     exact he x
+   rw [← spectator_D_integral ha,← integral_const_mul]
+   exact ⟨⟨hm,hj⟩,integral_mono hj (hi.const_mul _) he⟩
+--- a/Stability/ThirdRow.lean
++++ b/Stability/ThirdRow.lean
+@@ -114,7 +114,7 @@
+   obtain ⟨hc,hr',_⟩ := row_scale_bounds hr he
+   have hC : 0 < rowScale r := by linarith
+   have h₁ := third_monotone (show r*x ∈ Ioi (0:ℝ) from mul_pos hr hp)
+-    (show (2562/1000)*x ∈ Ioi (0:ℝ) from mul_pos (by norm_num) hp)
++    (show (2562/1000)*x ∈ Ioi (0:ℝ) from mul_pos (show (0:ℝ)<2562/1000 by norm_num) hp)
+     (mul_le_mul_of_nonneg_right hr' hp.le)
+   have h₂ := third_cap ⟨hp,hx.2⟩
+   rw [hThree,div_le_iff₀ hC,mul_comm _ (rowScale r)]
+--- a/Stability/TrimerAnnulus.lean
++++ b/Stability/TrimerAnnulus.lean
+@@ -30,7 +30,11 @@
+   let f := (Icc L U).indicator (fun x : ℝ => (x^3)⁻¹)
+   have he : shellWeight L U = fun p => f ‖p‖ := by
+     funext p
+-    simp [shellWeight,annulus,f,Set.indicator]
++    by_cases hp : ‖p‖ ∈ Icc L U
++    · rw [shell_weight_on (show p ∈ annulus L U from hp)]
++      exact (Set.indicator_of_mem hp (fun x : ℝ => (x^3)⁻¹)).symm
++    rw [shell_weight_off (show p ∉ annulus L U from hp)]
++    exact (Set.indicator_of_notMem hp (fun x : ℝ => (x^3)⁻¹)).symm
+   have hh : (fun x => x^2*f x) = (Icc L U).indicator (fun x : ℝ => x⁻¹) := by
+     funext x
+     by_cases h : x ∈ Icc L U
+--- a/Stability/TrimerParameter.lean
++++ b/Stability/TrimerParameter.lean
+@@ -38,7 +38,8 @@
+     have he := Real.sq_sqrt hp.le
+     linear_combination -t^2*he
+   have hv : ContinuousOn (trimerParam A B) (uIcc 0 1) :=
+-    ContinuousOn.div (by fun_prop) (by fun_prop) (fun t ht =>
++    ContinuousOn.div (show ContinuousOn (fun t : ℝ => 3*t^2) (uIcc 0 1) by fun_prop)
++      (show ContinuousOn (fun t : ℝ => (√(t^2*A+(1-t^2)*B))^5) (uIcc 0 1) by fun_prop) (fun t ht =>
+       pow_ne_zero 5 (Real.sqrt_pos.mpr (quadratic_mix_positive hA hB ht)).ne')
+   have hg := intervalIntegral.integral_eq_sub_of_hasDerivAt hd hv.intervalIntegrable
+   rw [intervalIntegral.integral_of_le zero_le_one,integral_Ioc_eq_integral_Ioo] at hg
+--- a/Stability/TrimerRow.lean
++++ b/Stability/TrimerRow.lean
+@@ -106,7 +106,8 @@
+     field_simp
+     ring
+   have hi : ContinuousOn (fun t => 4*π*a*t^2/trimerFactor a t) (uIcc 0 1) :=
+-    ContinuousOn.div (by fun_prop) (by unfold trimerFactor; fun_prop)
++    ContinuousOn.div (show ContinuousOn (fun t : ℝ => 4*π*a*t^2) (uIcc 0 1) by fun_prop)
++      (show ContinuousOn (trimerFactor a) (uIcc 0 1) by unfold trimerFactor; fun_prop)
+       (fun t _ => (trimer_factor_pos ha hb t).ne')
+   rw [← integral_Ioc_eq_integral_Ioo,← intervalIntegral.integral_of_le zero_le_one,
+     intervalIntegral.integral_eq_sub_of_hasDerivAt der hi.intervalIntegrable]
+--- a/Stability/TrioDomain.lean
++++ b/Stability/TrioDomain.lean
+@@ -63,7 +63,7 @@
+   apply (hi.const_mul (n:ℝ)).mono' ((hw.mul (ht.norm.pow_const 2)).aestronglyMeasurable)
+   filter_upwards with p
+   have hp : 0 ≤ trioWaveWeight p := by unfold trioWaveWeight; positivity
+-  rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
++  rw [Real.norm_eq_abs,Pi.mul_apply,abs_of_nonneg (by positivity)]
+   by_cases h : trioWaveWeight p < n
+   · simpa only [trioWaveCut,Set.indicator,mem_setOf_eq,if_pos h] using
+       mul_le_mul_of_nonneg_right h.le (sq_nonneg ‖φ p‖)
+--- a/Stability/TrioIncrement.lean
++++ b/Stability/TrioIncrement.lean
+@@ -85,7 +85,7 @@
+     trioT a n u ≤ bareCost a u + physicalValue a 0 u + 2*√n*massNorm u := by
+   have hh := (trio_increment_bound ha hb le_rfl hn hn.le hu).2
+   rw [sqrt_zero,sub_zero,sub_le_iff_le_add,add_comm] at hh
+-  simpa only [trioT,bareCost,funext (trio_D_zero ha hb),bareD] using hh
++  simpa only [trioT,bareCost,funext (trio_D_zero ha hb),bareD] using! hh
+ 
+ end
+ end Stability
+--- a/Stability/TrioSpace.lean
++++ b/Stability/TrioSpace.lean
+@@ -15,7 +15,7 @@
+   (Lp.compMeasurePreservingₗᵢ ℂ Prod.swap trio_preserving).toContinuousLinearMap +
+     ContinuousLinearMap.id ℂ _
+ 
+-def trioSub : Submodule ℂ (SquareSpace Pair3) := LinearMap.ker trioSwapSum
++def trioSub : Submodule ℂ (SquareSpace Pair3) := LinearMap.ker trioSwapSum.toLinearMap
+ abbrev TrioSpace := ↥trioSub
+ 
+ theorem trio_sub_closed : IsClosed (trioSub : Set (SquareSpace Pair3)) :=
+--- a/Stability/TwoResolvents.lean
++++ b/Stability/TwoResolvents.lean
+@@ -41,7 +41,7 @@
+     field_simp
+     ring
+   have hi : ContinuousOn (fun t => 1/(t*A+(1-t)*B)^2) (uIcc 0 1) :=
+-    continuousOn_const.div (by fun_prop) (fun t ht => pow_ne_zero 2 (hpos t ht).ne')
++    continuousOn_const.div (show ContinuousOn (fun t : ℝ => (t*A+(1-t)*B)^2) (uIcc 0 1) by fun_prop) (fun t ht => pow_ne_zero 2 (hpos t ht).ne')
+   refine ⟨hi.intervalIntegrable.1,?_⟩
+   rw [← intervalIntegral.integral_of_le zero_le_one,
+     intervalIntegral.integral_eq_sub_of_hasDerivAt der hi.intervalIntegrable]
+--- a/Stability/Units.lean
++++ b/Stability/Units.lean
+@@ -23,9 +23,9 @@
+   rw [graph_pair,graph_pair]
+   constructor
+   · rintro ⟨h,rfl⟩
+-    exact ⟨h,by rw [units_apply,Complex.ofReal_inv,smul_inv_smul₀ hp]⟩
++    exact ⟨h,by erw [units_apply,Complex.ofReal_inv,smul_inv_smul₀ hp]; rfl⟩
+   rintro ⟨h,he⟩
+-  exact ⟨h,by rw [units_apply,he,Complex.ofReal_inv,inv_smul_smul₀ hp]⟩
++  exact ⟨h,by erw [units_apply,he,Complex.ofReal_inv,inv_smul_smul₀ hp]⟩
+ 
+ lemma units_lower_iff (A : H →ₗ.[ℂ] H) {b : ℝ} (hb : 0 < b) (t : ℝ) :
+     OperatorLower (changeUnits A b) t ↔ OperatorLower A (b*t) := by
+@@ -46,7 +46,7 @@
+   have hf : B.IsFormalAdjoint B := by
+     intro x y
+     change ⟪changeUnits A b x,(y:H)⟫ = ⟪(x:H),changeUnits A b y⟫
+-    rw [units_apply,units_apply,inner_smul_left,inner_smul_right,Complex.conj_ofReal]
++    erw [units_apply,units_apply,inner_smul_left,inner_smul_right,Complex.conj_ofReal]
+     exact congrArg (fun z => ((b⁻¹:ℝ):ℂ)*z) (form_operator_symmetric q s x y)
+   have hs : B ≤ B.adjoint := LinearPMap.IsFormalAdjoint.le_adjoint hd hf
+   change IsSelfAdjoint B

@@ -1,0 +1,4 @@
+Verified the degree-13 Chebyshev residual for the arc polynomial.
+heavy  boxes=150  bulk <= 0.590054985001  slope <= 548.102514  strip <= 549/549755813888  sum <= 0.590054986000 < 297/500
+light  boxes=445  bulk <= 0.031764333650  slope <= 0.000001  strip <= 1/549755813888  sum <= 0.031764333651 < 33/1000
+Combined bound 11977/13000 < (24/25)^2 with margin 19/65000.

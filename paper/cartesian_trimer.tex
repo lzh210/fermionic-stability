@@ -1,0 +1,122 @@
+\section{The trimer and the unstable side}\label{sec:finish}
+
+\subsection{The two three-body forms}
+Allow $0<a<1$ again. For a pair of identical fermions with mass ratio $\alpha=a/(1-a)$ to a distinguishable particle write
+\[
+ E_\mu^{(3)}(p,t)=p^2+t^2+2a\,p\cdot t+\mu,\qquad
+ D_\mu^{(3)}(p)=\sqrt{(1-a^2)p^2+\mu}.
+\]
+For a charge $u\in H^{1/2}$ and a regular part $\varphi\in H^1$ antisymmetric in $p,t$, use
+\begin{align*}
+ \psi(p,t)&=\varphi(p,t)+\frac{u(t)-u(p)}{E_\mu^{(3)}(p,t)},\\
+ t_{a,\mu}[u]&=\int D_\mu^{(3)}|u|^2+\frac1{2\pi^2}\int
+        \frac{\overline{u(p)}u(t)}{E_\mu^{(3)}(p,t)}\dd p\dd t,\\
+ F_\eta^{(3)}[\psi]&=\int E_\mu^{(3)}|\varphi|^2-\mu\norm\psi^2+
+                     4\pi^2(t_{a,\mu}[u]+\eta\norm u^2).
+\end{align*}
+These are the center-of-mass reduced conventions of \cite[Eqs.~(2.7)--(2.15)]{CDFMT}, with $N=2$, their relative mass $m=1/\alpha$ and $\eta=\gamma_3/(2\pi^2)$, where $\gamma_3$ denotes their form coupling. The parameter of \code{Contact.form3} is $\gamma_3$. In particular the diagonal coefficient $m(m+2)/(m+1)^2$ is $1-a^2$. For the other trimer replace $a$ by $1-a$. In the coordinates $y_i=x_0-x_i$ of \cite[Eq.~(2.2)]{CDFMT} the relative kinetic symbol follows after removing the center of mass and factoring out $(1+m)/(2m)$. The two identical particles have mass $1$ in that convention. Thus the form above is in precisely their relative energy units.
+
+The absolute exchange bound is
+\[
+ \frac{1}{2\pi^2}\iint\frac{|u(p)u(t)|}{E_\mu^{(3)}(p,t)}\dd p\dd t
+ \le\frac1{1-a}\int |p|\,|u(p)|^2\dd p,\qquad \mu\ge0.
+\]
+Use the weighted arithmetic--geometric mean argument of \eqref{abs} with $E_\mu^{(3)}\ge(1-a)(p^2+t^2)$. The integral is real by swapping $p,t$. At $\mu>0$ the singular map $G_\mu^{(3)}u=(u(t)-u(p))/E_\mu^{(3)}$ has
+\[
+ \norm{G_\mu^{(3)}u}_2^2\le \frac{4\pi^2}{\sqrt\mu}\norm u_2^2
+\]
+by translating $t$ by $ap$ and using \eqref{twores}. Even for a bare $L^2$ charge, $G_\mu^{(3)}u$ can belong to the regular space only when $u=0$. Indeed $u(t)$ is in $L^2(\dd t/E_\mu^{(3)})$ for fixed $p$, whereas the constant $u(p)$ can be there only if it vanishes. These observations justify the definition on the stated wave space.
+
+For $0\le\mu<\lambda$,
+\begin{align}
+ 4\pi^2(t_{a,\lambda}[u]-t_{a,\mu}[u])
+  &=(\lambda-\mu)\int\frac{|u(t)-u(p)|^2}
+     {E_\mu^{(3)}(p,t)E_\lambda^{(3)}(p,t)}\dd p\dd t\notag\\
+  &\le8\pi^2(\sqrt\lambda-\sqrt\mu)\norm u^2 .\label{trimincr}
+\end{align}
+For the identity expand the square and apply \eqref{twores} after translating by $ap$. For the inequality use $|x-y|^2\le2(|x|^2+|y|^2)$ before integrating. The comparison of the two square roots uses $D_\lambda^{(3)}-D_\mu^{(3)}\le\sqrt\lambda-\sqrt\mu$. With $J=1/E_\mu^{(3)}-1/E_\lambda^{(3)}$, the same expansion as in Corollary~\ref{shiftind} now proves independence of the positive shift in the particle form.
+\lean{TrioForm, TrioUnique, TrioIncrement, TrioShift, CDFForm, CDFEquality, ModelGraphThree}
+
+\subsection{The lower bound including equality}
+
+For $a\le a_*$ the adverse exchange at $\mu>0$ is bounded above by the homogeneous odd one. In \eqref{laws} the first density increases pointwise in $a$, since $r$ increases and the denominator decreases. Thus the signed row proof applies with $Z=1$, $D=\sqrt{1-a^2}|p|$ and $y=(9/4)\sqrt\mu/D$. More explicitly, the multiplier for the exchange is bounded by the integral of $\phi(y/t)/\phi(y)$ against the critical density, since the integrand is positive. This gives
+\begin{equation}\label{trishift}
+ t_{a,\mu}[u]\ge\int D\left(\sqrt{1+(4y/9)^2}-1+q_0(y)\right)|u|^2
+ \ge\frac{\sqrt\mu}{8}\norm u^2 .
+\end{equation}
+For the second inequality the parenthesis is at least $y/18$. Here are exact certificates for $1+(4y/9)^2-(1+y/18-q_0(y))^2\ge0$. On $[0,1]$, multiply by $3600(1+y)^4(2+y)^2$ to obtain
+\[
+ y\big((11y-3)^2(53+175y+220y^2+114y^3)
+       +83+2y+19y^2+38y^3+44y^4+1146y^5+5200y^6+700y^7\big).
+\]
+On $[1,\infty)$, multiply by $22500(2+y)^2$ to obtain, with $v=y-1$,
+\[
+ 4375v^4+32150v^3+70609v^2+47550v+16875 .
+\]
+Both right sides are nonnegative. As $q_0\le1/50$, the square comparisons give the desired inequalities. Choosing $\sqrt\mu=-8\eta$ for $\eta<0$ and letting $\mu\downarrow0$ for $\eta\ge0$ yields, even at criticality,
+\begin{equation}\label{tribound}
+ F_\eta^{(3)}[\psi]\ge-64\max(0,-\eta)^2\norm\psi_2^2 .
+\end{equation}
+\lean{TrioRow, TrioWeight, TrioShift}
+
+\subsection{An annular negative direction}
+Suppose $\Lambda(a)>1$. Let $\kappa=\sqrt{1-a^2}$ and $A_0=2\pi^2\kappa$. Let $J(l,u)$ be the integral in \eqref{vectorrow} with $d=a$ restricted to $l\le|z|\le u$. It is independent of $n$ by rotations. Pairing $z$ and $-z$ shows that it increases under inclusion of annuli, with limit $A_0\Lambda(a)$. Choose $M>1$ such that $C=J(1/M,M)>A_0$. For $R>M^2$ put
+\[
+ W_R(p)=\frac{\mathbf 1_{\{1\le|p|\le R\}}}{|p|^3},\qquad u_i(p)=p_i W_R(p)\quad(1\le i\le3).
+\]
+With $t=|p|z$ one gets
+\begin{align*}
+ \iint\frac{-p\cdot t\, W_R(p)W_R(t)}{p^2+t^2+2a p\cdot t}\dd p\dd t
+ &=\int W_R(p)J(1/|p|,R/|p|)\dd p\\
+ &\ge4\pi C\log(R/M^2)>4\pi A_0\log R
+\end{align*}
+for large $R$. The last expression is $2\pi^2\sum_i\int\kappa|p|\,|u_i(p)|^2\dd p$. Thus at least one $t_{a,0}[u_i]$ is negative. The same annular argument, with $C$ arbitrarily close to $A_0\Lambda(a)$ from below, proves optimality of the homogeneous one-channel constant for every $a$.
+
+The argument also explains the two sharp individual bounds quoted in Section~\ref{sec:strategy}. In the heavy coordinates one may concentrate the fixed spectator near zero at any fixed $R$, using the odd annular functions of $x$. By dominated convergence on their supports the quotient tends to that for $\tau=0$, hence $\norm H=1$ at $a_*$. For the pair kernel use $v_R(q)=|q|^{-2}\mathbf1_{\{1\le|q|\le R\}}$ and an even packet in $S$ near zero. At $\omega=0$,
+\[
+ (P_0 v_R)(q)=\frac{2}{\pi|q|}
+ \big(\arctan(R/|q|)-\arctan(1/|q|)\big).
+\]
+On $M<|q|<R/M$ the factor multiplying $1/|q|$ is at least $(2/\pi)(\arctan M-\arctan(1/M))$. This annulus carries a fraction $\log(R/M^2)/\log R$ of the diagonal integral $\int |q||v_R|^2$. Letting first the packet width tend to zero, then $R\to\infty$ and finally $M\to\infty$ gives $\norm B=1$. These saturation statements serve to explain why separate bounds lose information.
+
+Returning to $a>a_*$, by \eqref{trimincr} one gets a negative value at sufficiently small positive $\mu$. For the full trimer, take the pure singular wave and normalize it. It is nonzero, as $u(t)=u(p)$ almost everywhere forces an $L^2$ function to be zero. Under the norm-preserving dilation $\psi_\sigma(p,t)=\sigma^{-3}\psi(p/\sigma,t/\sigma)$, the charge scales as $\sigma^{-1}u(\cdot/\sigma)$ and the shift as $\sigma^2\mu$. Hence the zero-coupling energy scales as $\sigma^2$ and the coupling term as $\sigma$. Indeed $\norm{\sigma^{-1}u(\cdot/\sigma)}_2^2=\sigma\norm u_2^2$ and the zero-coupling energy of the normalized singular wave is strictly negative. Taking $\sigma\to\infty$ and returning to the prescribed shift proves unboundedness at any real coupling.
+\lean{BestSingle, TrioDilation, TrioCollapse, TrioComparison}
+
+\subsection{Adding the fourth particle}
+In the laboratory variables of Section~\ref{sec:model} put $L=P+p$, $y=(L,k)$ and
+\[
+ \xi_i(P,p,k)=\mathbf1_{\{\max(|L|,|k|)<\varepsilon\}}u_i(p).
+\]
+The packet has finite positive volume, and all three charges have bounded support. The heavy swap preserves $y$ because $L=p_1+p_2+k_1$. The other two exchanges each admit \eqref{abs} with the light spectator, so their combined normalized contribution is bounded by $2\int |k||\xi_i|^2/a$. Therefore $\sum_i\T_{a,\mu}[\xi_i]$ is bounded above by the integral over the packet of
+\begin{align*}
+ &\int \left(\sqrt{ab|L-p|^2+bp^2+ak^2+\mu}+\frac2a|k|\right)|p|^2 W_R(p)^2\dd p\\
+ &\qquad+\frac1{2\pi^2}\iint
+ \frac{p\cdot t\,W_R(p)W_R(t)}{b(p^2+t^2)+a(|L-p-t|^2+k^2)+\mu}\dd p\dd t .
+\end{align*}
+At $L=k=0,\mu=0$ the first square root is $\sqrt{b(1+a)}|p|=\kappa|p|$ and the denominator in the second line is $p^2+t^2+2a\,p\cdot t$. The sum is precisely $\sum_i t_{a,0}[u_i]<0$. For fixed $R$ it is continuous there from $\mu\ge0$ by dominated convergence, since $|p|$ and $|t|$ in the exchange lie in $[1,R]$. Taking both $\varepsilon$ and $\mu$ sufficiently small and positive gives $\T_{a,\mu}[\xi]<0$ for one of the charges.
+
+The corresponding $\psi=G_\mu\xi$ is nonzero by uniqueness. Rescale $\psi$ and $\xi$ together so that $\norm\psi_2=1$. Let $\psi_\sigma(\mathbf p)=\sigma^{-6}\psi(\mathbf p/\sigma)$ for $\mathbf p\in\R^{12}$. Its charge is $\sigma^{-4}\xi(\cdot/\sigma)$ at shift $\sigma^2\mu$. Therefore
+\[
+ \F_\nu[\psi_\sigma]
+  =\sigma^2\F_0[\psi]+8\pi^2\nu\sigma\norm\xi^2\longrightarrow-\infty .
+\]
+Shift independence returns these trial states to any prescribed positive auxiliary shift. Swapping species proves the reciprocal statement. The condition for the first trimer is $a\le a_*$, or $m\ge1/\alpha_*$. For the second it is $1-a\le a_*$, or $m\le\alpha_*$. Thus the comparison in Theorem~\ref{main} holds without any relation between the three couplings. So far the argument returning to the prescribed shift has used $W_1$.
+\lean{Boundary, Sharp, CDFComparison}
+
+
+\subsection{Collapse at a fixed shift with no regular part}
+
+We give the stronger assertion, which in particular applies directly to both product weights. Fix any $\mu>0$ and assume $m$ outside the closed interval. Then for every $d\in\R$ there is $\xi\in\gD$ such that
+\begin{equation}\label{puretest}
+ \T_{a,\mu}[\xi]<-d\norm\xi_2^2 .
+\end{equation}
+Otherwise \eqref{full} with coupling $d$ would have lower bound $-\mu$ on the unit sphere of the $W_1$ domain, contradicting collapse at that coupling.
+
+For a target $t\in\R$ and prescribed coupling $\nu$, choose $d=|\nu|+2|t|/\sqrt\mu$. By Lemma~\ref{well}, $G_\mu\xi$ is nonzero for the witness to \eqref{puretest}. Multiply $\xi$ by a scalar so that $\norm{G_\mu\xi}_2=1$. Equation \eqref{Gbound} gives $16\pi^2\norm\xi_2^2/\sqrt\mu\ge1$. Hence
+\[
+ \F_\nu[G_\mu\xi]<-\mu-
+     \frac{16\pi^2|t|}{\sqrt\mu}\norm\xi_2^2\le-\mu-|t|<t.
+\]
+With $t$ equal to $b$ times the target in the original units, \eqref{scaling} gives the claimed trial at the original shift. This proves collapse even on the common set of pure singular waves.
+\lean{ChargePrice, PureCollapse, ModelThreshold}
+

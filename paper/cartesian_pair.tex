@@ -1,0 +1,139 @@
+\section{Interaction of single and double exchange}\label{sec:pair}
+
+\subsection{Two consequences of an exact Schur weight}
+Use the pair coordinates of \eqref{Cfib}, suppressing the tilde on the function in these coordinates. Write
+\[
+ u_S(q)=\tfrac12(f(S,q)+f(-S,q)).
+\] For fixed $S\ne0$ abbreviate $P=P_\omega$ and $D_x=(x^2+2\omega^2)^{1/2}$. Thus
+\[
+ B[f]=\int P[u_S]\dd S,\qquad
+ h_S(x)=(Bf)(S,x)=D_x^{-1}(P u_S)(x),
+\]
+where $P$ uses ordinary Lebesgue measure. For almost every $S$, $D_x\ge\sqrt2\,\omega>0$ gives $u_S\in L^2(\dd x)$. By \eqref{twores}, each column of $P$ lies in ordinary $L^2$. This specifies a measurable representative of $h_S$ for \emph{every} $x$ on such slices. It is even in $S$ and radial in $x$. These properties will be used together when evaluating $h$ at two points. With $w_\omega(x)=1/(x^2+\omega^2)$, the exact Schur row is
+\[
+ \frac{P w_\omega(x)}{w_\omega(x)}
+   =\frac{x^2+\omega^2}{D_x+\omega}=D_x-\omega .
+\]
+It follows by \eqref{schur} that $0\le B\le\id$. Here $P[u]=\iint\overline{u(x)}P(x,y)u(y)\dd x\,\dd y$ and the equation $D h=Pu$ holds on a fixed slice. In particular
+\[
+ \int D|h|^2=\int\overline h Pu\le P[h]^{1/2}P[u]^{1/2}
+                \le\left(\int D|h|^2\right)^{1/2}P[u]^{1/2}.
+\]
+For this calculation one can first identify $h$ with the bounded operator output by testing against bounded functions of compact support. Alternatively use truncations of $h$ on the left and in the first slot on the right, then let the truncations increase. Define
+\begin{equation}\label{Wdef}
+ W_S=P[u_S]-\int D_x|h_S(x)|^2\dd x,\qquad
+ W=\int W_S\dd S=B[f]-\norm h_D^2,\qquad h=Bf .
+\end{equation}
+We need two different estimates with the \emph{same} $W_S$. Suppress $S$ temporarily. First,
+\begin{align}
+ W_S&=P[u-h]+\int D_x |h(x)|^2\dd x-P[h]\notag\\
+    &\ge P[u-h]+\omega\int|h|^2.\label{varone}
+\end{align}
+Second,
+\begin{equation}\label{vartwo}
+ W_S\ge\int\frac{\omega D_x}{D_x-\omega}|h(x)|^2\dd x .
+\end{equation}
+For \eqref{varone} expand the square using $Pu=Dh$ and apply the row bound to $P[h]$. For \eqref{vartwo} insert $v=D h/(D-\omega)$ into $0\le P[u-v]$. The ratio $D/(D-\omega)$ is bounded since $D\ge\sqrt2\,\omega$. Thus
+\[
+ P[u]\ge 2\re\int\overline v Dh-P[v]\ge
+          \int\frac{D^2}{D-\omega}|h|^2 .
+\]
+Subtract the diagonal cost of $h$. In particular, for the nonnegative defects
+\[
+ d_B(f)=\norm f_D^2-B[f],\quad d_A(f)=\norm f_D^2-\Ac[f]
+\]
+we have $d_B(h)\le W$ by the first line of \eqref{varone}. Nonnegativity of $d_A$ follows from Lemma~\ref{light} and $1-h_a(X)\ge1-X\ge Y^2/2$.
+\lean{PairEven, PairVariance, PairResponse, ChannelGaps}
+
+\begin{lemma}[Two evaluations]\label{twoeval}
+For real coefficients $v_i$ and momenta $x_i$, $i=1,2$, one has
+\[
+ \left|\sum_i v_i h_S(x_i)\right|^2
+ \le W_S\sum_{i,j}v_i v_j F_\omega(x_i,x_j),
+ \qquad
+ F_\omega(x,y)=\frac1{D_xD_y}
+ \left(P_\omega(x,y)+\frac{1}{2\pi^2\omega(D_x+D_y)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Set $l_i=v_i/D_{x_i}$. Split $Pu=P(u-h)+Ph$. For the first term use Cauchy--Schwarz in the Laplace representation
+\[
+ P(x,y)=\frac{1}{2\pi^2}\int_0^\infty
+   \e^{-t(x^2+\omega^2)}\e^{-t(y^2+\omega^2)}\dd t .
+\]
+The squared bound is $P[u-h]\sum l_i l_j P(x_i,x_j)$. The integral and its pairing with point evaluations are justified by the Schur estimate with absolute values and by the square integrability of each column of $P$. For the second term use Cauchy--Schwarz in momentum, with
+\[
+ \int P(x,t)P(y,t)\dd t=\frac{1}{2\pi^2(D_x+D_y)}
+\]
+by \eqref{twores}. Factor out $\omega\int|h|^2$ from this second bound. Add the two square roots and use Cauchy--Schwarz in two dimensions followed by \eqref{varone}. Both matrices in the proof are positive semidefinite, even for coefficients of opposite signs.
+\end{proof}
+\lean{PointGram, TwoColumns, PointEvaluation}
+
+\subsection{A weighted estimate for the composition}
+The proof of the following estimate occupies the next two sections. Use either single chart from \eqref{singlecoords}. Write
+\[
+ J_ch(k,t)=\int O_{c,\tau}\left(t+\tfrac{c}{1+c}k,t'+\tfrac{c}{1+c}k\right)
+             h(k,t')\dd t'.
+\]
+This is the unnormalized action. In particular $H[h]=\int\overline h J_a h$ in the heavy chart. We change the order of the arguments of $h$ together with the chart. In both charts $S=k+t$ and $\omega=\sqrt{c(1-c)}|k+t|$. Set
+\begin{equation}\label{price}
+ M_{c,d,e}=\frac{1/\omega-1/D}{4d}
+   +e\left(\frac{34}{25}\frac{D}{U^2|k|^2}-\frac{27}{100D}\right).
+\end{equation}
+All pointwise inequalities involving denominators in this section need only hold off null sets. Both terms are nonnegative for $d>0$ and $e\ge0$ because $D\ge\sqrt{2}\,\omega$ and $D\ge U|k|$.
+
+\begin{proposition}[Weighted composition estimate]\label{action}
+For each row of Table~\ref{plans} and every $f\in\HH_D$, with $h=Bf$, we have
+\begin{equation}\label{actionineq}
+ \int M_{c,d,e}|J_c h|^2\dd k\dd t \le C W .
+\end{equation}
+\end{proposition}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Exchange & $c$ & $d$ & $e$ & $C$ & $\rho$ & $s_0$ & $s_1$ & $t_0$ & $t_1$\\
+\midrule
+Heavy & $a$ & .235 & 1 & .594 & .70 & 1.4 & 1.13 & .32 & .85\\
+Light & $b$ & .031 & 0 & .033 & 2 & 5 & 1 & 2 & .55\\
+\bottomrule
+\end{tabular}
+\caption{All finite decimals are exact rationals. The last five columns are parameters of the estimates in Section~\ref{sec:integration}.}\label{plans}
+\end{table}
+
+\subsection{From the composition to separation}
+
+We deduce \eqref{introestimate} from Proposition~\ref{action}. Use \eqref{vartwo} through the multiplier $R=\omega D/(D-\omega)$, so that $\int R|h|^2\le W$ and $R^{-1}=1/\omega-1/D$. For either single operator,
+\[
+ \re(\overline h J_c h)\le d R|h|^2+\frac1{4dR}|J_c h|^2.
+\]
+For the heavy exchange also use $2\re(\overline z J_a h)\le G|z|^2+G^{-1}|J_a h|^2$. The definition of $G$ and \eqref{singleprice} imply
+\[
+ H[z]+\int G|z|^2\le\norm z_D^2-\tfrac3{40}\int DY^2|z|^2.
+\]
+For $\int |J_a h|^2/(4dR)$ and $\int G^{-1}|J_a h|^2$ together the coefficient is bounded by \eqref{price} with $e=1$ by Lemma~\ref{inverse}. The light exchange at this stage only needs $e=0$. Thus the two rows of the proposition give
+\begin{align*}
+ H[h+z]&\le(.235+.594)W+\norm z_D^2-\tfrac3{40}\int DY^2|z|^2,\\
+ L[h]&\le(.031+.033)W .
+\end{align*}
+Cauchy--Schwarz for $L$ and $2\sqrt{uv}\le(23/52)u+(52/23)v$ for $u,v\ge0$, followed by Lemma~\ref{light}, give
+\[
+ L[h+z]\le\tfrac{75}{52}L[h]+\tfrac{75}{23}L[z]
+       \le\tfrac{75}{52}L[h]+\tfrac3{40}\int DY^2|z|^2 .
+\]
+Consequently
+\begin{equation}\label{target}
+ \Ac[h+z]-\norm z_D^2\le\frac{11977}{13000}W\le\theta_0^2 W,
+ \qquad\theta_0=\frac{24}{25}.
+\end{equation}
+Indeed the first constant equals $.829+\tfrac{75}{52}\cdot .064$. It is smaller than $\theta_0^2$ by $19/65000$.
+\lean{ActionPrice, OverlapIntegral, ActionThreshold}
+
+Set $g=f-h$ and insert $z=\theta_0 g$. Divide \eqref{target} by $\theta_0$ to bound $2\re\ip{g}{\Ac h}_D$ from above by $\theta_0 d_A(g)+\theta_0 W-\theta_0^{-1}\Ac[h]$. Expanding and using $d_B(f)=\norm g_D^2+W$ yields
+\begin{equation}\label{sep}
+ \norm f_D^2-\Ac[f]-B[f]\ \ge\ (1-\theta_0)\big(d_A(g)+W\big)
+ \ \ge\ \frac1{25}\big(d_A(g)+d_B(h)\big).
+\end{equation}
+Indeed $\norm f_D^2-\Ac[f]-B[f]=\norm g_D^2+W-\Ac[g]-2\re\ip g{\Ac h}_D-\Ac[h]$. The unused term $(\theta_0^{-1}-1)\Ac[h]$ is nonnegative. Both $g$ and $h$ belong to $\HH_D$. They need no separate unweighted norm in the ensuing shift estimate.
+\lean{InternalOverlap, Separation}
+

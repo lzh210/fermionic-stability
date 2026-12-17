@@ -1,0 +1,28 @@
+def ArticleAudit.bounded : {D : Type} → [inst : MeasureTheory.MeasureSpace D] → (↥(L D) → ℝ → Prop) → Prop :=
+fun {D} [MeasureTheory.MeasureSpace D] F => ∃ B, ∀ (ψ : ↥(L D)) (e : ℝ), ‖ψ‖ = 1 → F ψ e → B ≤ e
+ArticleAudit.article :
+  ∃ α,
+    136069656978993 / 10000000000000 < α ∧
+      α < 136069656978995 / 10000000000000 ∧
+        (∀ (x : ℝ), 0 < x ∧ trimerScore (1 / x) = 1 ↔ x = α) ∧
+          ∃ U₁ U₂ U₃ U₄,
+            unitaryFourier 3 (fun x p => inner ℝ x p) U₁ ∧
+              unitaryFourier 6 dot6 U₂ ∧
+                unitaryFourier 9 dot9 U₃ ∧
+                  unitaryFourier 12 dot12 U₄ ∧
+                    ∀ (m μ s t γ η η' : ℝ),
+                      0 < m →
+                        0 < μ →
+                          0 < s →
+                            0 < t →
+                              ∀ (w : Regularity),
+                                have F := position4 U₄ U₃ w m μ γ;
+                                (∃ ψ e, ‖ψ‖ = 1 ∧ F ψ e) ∧
+                                  (bounded F ↔ max m (1 / m) ≤ α) ∧
+                                    (bounded F ↔
+                                        bounded (position3 U₂ U₁ m s η) ∧ bounded (position3 U₂ U₁ (1 / m) t η')) ∧
+                                      (max m (1 / m) ≤ α →
+                                          ∀ (ψ : ↥(L X)) (e : ℝ),
+                                            F ψ e → -625 * max 0 (-γ) ^ 2 / (π ^ 4 * (m / (m + 1)) ^ 3) * ‖ψ‖ ^ 2 ≤ e) ∧
+                                        (α < max m (1 / m) → ∀ (B : ℝ), ∃ ψ e, ‖ψ‖ = 1 ∧ F ψ e ∧ e < B)
+'ArticleAudit.article' depends on axioms: [propext, Classical.choice, Quot.sound]
