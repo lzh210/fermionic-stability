@@ -128,11 +128,16 @@ def review_files(files):
 
 def repository():
     files = p.proof()
-    _, paper = p.manuscript()
+    tex, paper = p.manuscript()
     files.update(paper)
     for name in DOCS:
         files[name] = p.data((TEMPLATE / name).relative_to(ROOT))
     files.update({f: p.data(f) for f in EXTRAS})
+    fields = p.metadata(tex)
+    require(p.byline(fields, markdown=True) in files["README.md"].decode().splitlines(),
+            "README authors differ from the paper")
+    require(files["NOTICE"].decode().splitlines()[1].endswith(" " + fields["PaperAuthors"]),
+            "NOTICE authors differ from the paper")
     verify_sources(files)
     review_files(files)
     files["SHA256SUMS"] = p.sums(files)

@@ -1,8 +1,8 @@
 # The sharp mass threshold for two pairs of fermions with point interactions
 
-**Zih-Heng Liang** · Peking University
+**Zih-Heng Liang** (Peking University) and **Yiheng Fan** (Peking University)
 
-[Release v1.0.0](https://github.com/lzh210/fermionic-stability/releases/tag/v1.0.0) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
+[Release v1.0.1](https://github.com/lzh210/fermionic-stability/releases/tag/v1.0.1) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
 
 For the three-dimensional $2+2$ contact form of [Moser and Seiringer](https://research-explorer.ista.ac.at/download/154/5729#page=3), stability holds **if and only if the larger mass divided by the smaller one is at most the critical trimer ratio**. Equality is included. For masses $1/2$ and $m/2$ the criterion is
 

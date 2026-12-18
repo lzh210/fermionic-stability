@@ -6,8 +6,11 @@ authors:
   - family-names: "Liang"
     given-names: "Zih-Heng"
     affiliation: "Peking University"
+  - family-names: "Fan"
+    given-names: "Yiheng"
+    affiliation: "Peking University"
 license: Apache-2.0
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/lzh210/fermionic-stability"
 preferred-citation:
   type: unpublished
@@ -16,6 +19,9 @@ preferred-citation:
   authors:
     - family-names: "Liang"
       given-names: "Zih-Heng"
+      affiliation: "Peking University"
+    - family-names: "Fan"
+      given-names: "Yiheng"
       affiliation: "Peking University"
   year: 2026
   license: CC-BY-4.0

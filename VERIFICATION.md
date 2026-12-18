@@ -12,6 +12,8 @@ The [physical model audit](MODEL_AUDIT.md) describes the remaining human judgmen
 
 ## Hosted verification for v1.0.0
 
+Version 1.0.1 updates the byline and publication metadata. All Lean files, mathematical results and verification reports are unchanged from v1.0.0.
+
 [Verify run 49998863745](https://github.com/lzh210/fermionic-stability/actions/runs/49998863745) ran on [commit 31a8a7f](https://github.com/lzh210/fermionic-stability/commit/31a8a7f2fab32f47db46e588b24b3c1654c0362c) with `rebuild=true`. The [arithmetic job](https://github.com/lzh210/fermionic-stability/actions/runs/49998863745/job/154120020665) passed, including the 15 regression tests. The [kernel job](https://github.com/lzh210/fermionic-stability/actions/runs/49998863745/job/154120020292) ran `make verify`, `make article` and `make journal` with four workers. The [preserved reports](results/lean-actions.txt) include the exact input digests and checker counts. The release includes the results of this run and keeps its Lean sources and verification commands unchanged.
 
 The main target used `lean4checker --fresh`. The hosted article and journal targets used Nanoda on the downstream exports. The local checks below also replayed both downstream targets from empty environments. The hosted and local main exports are 490,673,183 bytes each with SHA-256 `3c3cc63c17ddfa5df4852872b940cc5bf92c3b2447eb1d00c40db5a33c9218d3`. The article and journal export hashes also agree between the hosted and local checks.

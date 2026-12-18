@@ -58,6 +58,8 @@ RECORDS = (
 )
 INTRO = """# Supporting sources for the mass-threshold article
 
+{byline}
+
 Keep the extracted file structure. Run these commands in the directory
 containing this README, next to the folders formal, scripts and cert.
 
@@ -219,22 +221,27 @@ def metadata(source):
     fields["Abstract"] = abstract.replace("~", " ")
     require(0 < len(fields["Abstract"]) <= 1920 and fields["Abstract"].isascii(),
             "invalid abstract")
-    require(all(fields[n] for n in ("PaperTitle", "PaperAuthor", "PaperAffiliation", "PaperDate")),
+    require(all(fields[n] for n in ("PaperTitle", "PaperAuthors", "PaperAffiliation", "PaperDate")),
             "incomplete author details")
+    fields["Authors"] = fields["PaperAuthors"].split(" and ")
+    require(all(name == name.strip() and len(name.split()) >= 2 for name in fields["Authors"]),
+            "each author needs given and family names")
     return fields
 
 
 def cite(fields):
-    given, family = fields["PaperAuthor"].rsplit(" ", 1)
     date = datetime.strptime(fields["PaperDate"], "%d %B %Y").date()
-    author = (f'  - family-names: {json.dumps(family)}\n'
-              f'    given-names: {json.dumps(given)}\n'
-              f'    affiliation: {json.dumps(fields["PaperAffiliation"])}\n')
+    authors = ""
+    for name in fields["Authors"]:
+        given, family = name.rsplit(" ", 1)
+        authors += (f'  - family-names: {json.dumps(family)}\n'
+                    f'    given-names: {json.dumps(given)}\n'
+                    f'    affiliation: {json.dumps(fields["PaperAffiliation"])}\n')
     text = ('cff-version: 1.2.0\n'
             'message: "Please cite the accompanying article when using this proof."\n'
             'type: software\n'
             f'title: {json.dumps("Lean 4 proof of " + fields["PaperTitle"].lower())}\n'
-            f'authors:\n{author}license: Apache-2.0\n')
+            f'authors:\n{authors}license: Apache-2.0\n')
     text += f'version: {json.dumps(fields["SoftwareVersion"])}\n'
     if fields["RepositoryURL"]:
         text += f'repository-code: {json.dumps(fields["RepositoryURL"])}\n'
@@ -242,15 +249,22 @@ def cite(fields):
              '  type: unpublished\n'
              '  status: preprint\n'
              f'  title: {json.dumps(fields["PaperTitle"])}\n'
-             '  authors:\n' + "".join("  " + line + "\n" for line in author.splitlines()) +
+             '  authors:\n' + "".join("  " + line + "\n" for line in authors.splitlines()) +
              f'  year: {date.year}\n'
              '  license: CC-BY-4.0\n')
     return text.encode()
 
 
-def arxiv_files(text):
+def byline(fields, *, markdown=False):
+    mark = "**" if markdown else ""
+    joiner = " and " if markdown else ", "
+    return joiner.join(f'{mark}{name}{mark} ({fields["PaperAffiliation"]})'
+                       for name in fields["Authors"])
+
+
+def arxiv_files(text, fields):
     anc = proof()
-    anc["README.md"] = INTRO.encode("ascii")
+    anc["README.md"] = INTRO.format(byline=byline(fields, markdown=True)).encode("ascii")
     anc["SHA256SUMS"] = sums(anc)
     require(not any(n.lower().endswith((".tex", ".pdf", ".zip", ".olean")) for n in anc),
             "unexpected ancillary file type")
@@ -285,7 +299,7 @@ def compile_paper(source, fields):
         require(not errors, "\n".join(errors[:16]))
         pdfinfo = subprocess.check_output(["pdfinfo", "main.pdf"], text=True, cwd=root, env=env)
         details = dict(re.findall(r"(?m)^([\w ]+):[ \t]+(.+)$", pdfinfo))
-        require(details.get("Author") == fields["PaperAuthor"] and
+        require(details.get("Author") == fields["PaperAuthors"] and
                 details.get("Title") == fields["PaperTitle"], "PDF metadata mismatch")
         require(details.get("JavaScript") == "no" and details.get("Encrypted") == "no",
                 "unexpected PDF features")
@@ -305,7 +319,7 @@ def submission(fields, pages):
         comments += " Code at " + fields["RepositoryURL"] + "/releases/tag/v" + fields["SoftwareVersion"]
     rows = [
         ("Title", fields["PaperTitle"]),
-        ("Authors", fields["PaperAuthor"] + " (" + fields["PaperAffiliation"] + ")"),
+        ("Authors", byline(fields)),
         ("Abstract", fields["Abstract"]),
         ("Comments", comments),
         ("Suggested primary category", "math-ph"),
@@ -336,7 +350,7 @@ def emit_zip(path, files, check):
 def publish(out, *, check=False, pdf=True):
     tex, _ = manuscript()
     fields = metadata(tex)
-    files = arxiv_files(tex)
+    files = arxiv_files(tex, fields)
     if pdf:
         compiled, pages = compile_paper(files["main.tex"], fields)
         write(out / "pdf/cartesian.pdf", compiled, check)
