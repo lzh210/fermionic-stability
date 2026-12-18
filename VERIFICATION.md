@@ -10,6 +10,12 @@ A second standalone statement, [JournalProblem.lean](formal/JournalProblem.lean)
 
 The [physical model audit](MODEL_AUDIT.md) describes the remaining human judgment in identifying the source equations. The [short verification guide](VERIFY-MODEL.md) gives the direct commands without Make.
 
+## Manuscript revision in v1.1.1
+
+The [revised article](output/pdf/cartesian.pdf) and the [arXiv archive](https://github.com/lzh210/fermionic-stability/releases/download/v1.1.1/stability-arxiv.zip) were built with TeX Live 2025. The split sources and the extracted `main.tex` produced identical PDFs. Only `main.tex` changed from the v1.0.1 arXiv archive. All 381 entries under `anc/` are byte-identical.
+
+For the revision we recompiled the article and journal checks against the existing Lean 4.24.0 build and inspected 42 theorem types and their axiom dependencies, including all 27 entries in [Table 3](output/pdf/cartesian.pdf#page=29). The full source builds and kernel replays below apply to the unchanged proof sources. We did not repeat those builds for the manuscript revision.
+
 ## PC-1130 companion in v1.1.0
 
 The [proof correspondence and reproduction guide](pc1130/README.md) and the local [4.24](pc1130/journal.txt) and [4.35](pc1130/standalone.txt) records cover a separate comparison with an authorized problem input. The hosted run below covers the underlying model proof. Public CI does not have the gated file and does not check the private assembly.

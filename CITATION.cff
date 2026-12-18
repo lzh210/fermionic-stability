@@ -10,8 +10,10 @@ authors:
     given-names: "Yiheng"
     affiliation: "Peking University"
 license: Apache-2.0
-version: "1.1.0"
+version: "1.1.1"
+date-released: 2026-12-18
 repository-code: "https://github.com/lzh210/fermionic-stability"
+url: "https://github.com/lzh210/fermionic-stability/releases/tag/v1.1.1"
 preferred-citation:
   type: unpublished
   status: preprint

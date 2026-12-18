@@ -4,7 +4,7 @@
 For the heavy and light rows, respectively, the integral of $\max(0,\mathcal R)$ in \eqref{rectangle} is at most $.594$ and $.033$.
 \end{lemma}
 \begin{proof}
-We describe the certificate, including the arithmetic error rules. The two short binary partition trees in \code{cert/rectangles.json} specify all the subdivisions. Equivalent Lean witnesses with exact integer data appear in \code{Rectangles00} through \code{Rectangles15}. Table~\ref{counts} gives the certified totals. The open boundaries removed between panels have measure zero.
+Two binary trees in \code{cert/rectangles.json} specify the subdivisions. Equivalent Lean witnesses with exact integer data appear in \code{Rectangles00} through \code{Rectangles15}. Table~\ref{counts} gives the certified totals. The panel edges have measure zero.
 
 \begin{table}[ht]
 \centering
@@ -16,46 +16,46 @@ Heavy & 150 & $590054985001/10^{12}$ & $1098/2^{40}$ & $.594$\\
 Light & 445 & $31764333650/10^{12}$ & $2/2^{40}$ & $.033$\\
 \bottomrule
 \end{tabular}
-\caption{The angular half-interval was reflected before forming these bounds.}\label{counts}
+\caption{The bounds include both halves of the angular interval by reflection.}\label{counts}
 \end{table}
 
-\paragraph{Uniform replacement of the angles.}
-The only nonalgebraic operation after the mass and $\pi$ have been enclosed is
+\paragraph{Uniform polynomial approximation.}
+After enclosing the mass and $\pi$, the only transcendental factor left to evaluate has the form
 \[
  \frac1t f_0(Y/t^2-1)=\frac{\mathcal W(t/\sqrt Y)}{\sqrt Y},
  \qquad \mathcal W(v)=\frac{f_0(v^{-2}-1)}{v},\qquad 0<t\le\sqrt Y.
 \]
-For $I_0$ take $t=m+n,Y=d_0^2+(m+n)^2$. For $I_{-2}$ take $t=T,Y=A_1A_2(d_0^2+(m+n)^2)$. Thus $t/\sqrt{Y}\in(0,1]$ by the squared distance formulas for the original and inverted poles. For $0<v<1$ one has $\mathcal W(v)=\arccos(v)/\sqrt{1-v^2}$, with $\mathcal W(1)=1$. Its derivative is $(v\mathcal W(v)-1)/(1-v^2)$ and lies in $[-1,0]$ since $v\le1\le\mathcal W(v)\le1/v$ by $\sin\theta\le\theta\le\tan\theta$ at $\theta=\arccos v$. In particular $0\le\mathcal W\le2$.
+For $I_0$ take $t=m+n,Y=d_0^2+(m+n)^2$. For $I_{-2}$ take $t=T,Y=A_1A_2(d_0^2+(m+n)^2)$. Thus $t/\sqrt{Y}\in(0,1]$ by the squared distance formulas for the original and inverted poles. For $0<v<1$ one has $\mathcal W(v)=\arccos(v)/\sqrt{1-v^2}$, with $\mathcal W(1)=1$. Its derivative is $(v\mathcal W(v)-1)/(1-v^2)$ and lies in $[-1,0]$ since $v\le1\le\mathcal W(v)\le1/v$ by $\sin\theta\le\theta\le\tan\theta$ at $\theta=\arccos v$. Continuity at $1$ and the limit $\pi/2$ at $0$ therefore give $1\le\mathcal W\le\pi/2<2$ and a Lipschitz constant of one on $(0,1]$.
 
 Let $P(v)$ be the polynomial of degree at most 12 determined by
 \begin{equation}\label{cheb}
  vP(v)-(1-v^2)P'(v)=1+\delta T_{13}(2v-1),\qquad
  \delta=1/579168825 ,
 \end{equation}
-with $T_j$ the Chebyshev polynomials of the first kind. The coefficients in powers of $1/2-v$ in \code{ArcPolynomial} satisfy \eqref{cheb} by rational expansion. Uniqueness follows immediately from the leading term. For $v=(1+x^2)^{-1/2}$ differentiate $xvP(v)-\arctan x$. Its derivative has absolute value at most $\delta/(1+x^2)$. Since $xv\mathcal W(v)=\arctan x$, integration starting at zero gives $|P(v)-\mathcal W(v)|\le 2\delta$, also at $v=1$ by continuity.
+with $T_j$ the Chebyshev polynomials of the first kind. The coefficients in powers of $1/2-v$ in \code{ArcPolynomial} satisfy \eqref{cheb} by rational expansion. The leading term shows that the homogeneous equation has no nonzero polynomial solution. For $v=(1+x^2)^{-1/2}$ differentiate $xvP(v)-\arctan x$. Its derivative has absolute value at most $\delta/(1+x^2)$. Since $xv\mathcal W(v)=\arctan x$, integration starting at zero gives $|P(v)-\mathcal W(v)|\le 2\delta$, also at $v=1$ by continuity.
 \lean{ArcWeight, ArcPolynomial, ArcControl, Recipe, RecipeTransfer, RecipeContractions}
 
 \paragraph{Bulk.}
-Put $G=2^{64}$, $D_0=2^{100}$ and $s_*=1-2^{-40}$. The initial box is $[0,s_*]\times[0,1]$. Each endpoint is an integer multiple of $1/G$. Read the tree in preorder. A dot denotes a leaf. A letter \code{s} or \code{u} splits the indicated coordinate, listing the lower child first. If its endpoints are $i/G,j/G$, the split point is
+Put $G=2^{64}$, $D_0=2^{100}$ and $s_*=1-2^{-40}$. The initial box is $[0,s_*]\times[0,1]$. Every endpoint is an integer multiple of $1/G$. We traverse the tree in preorder. A dot denotes a leaf. A letter \code{s} or \code{u} splits the indicated coordinate, listing the lower child first. If its endpoints are $i/G,j/G$, the split point is
 \[
  \frac{1}{G}\left\lfloor\frac{i+j}{2}\right\rfloor .
 \]
-One heavy split requires rounding. The proof only uses strict ordering of the endpoints and exact agreement of the shared edges. At a leaf use affine coordinates $x,y\in[-1,1]$ and evaluate \eqref{rectangle} using the formulas at the end of Section~\ref{sec:integration}. The exact order of operations is specified in \code{Recipe}. The input intervals are
+One heavy split requires rounding. The proof only uses strict ordering of the endpoints and exact agreement of the shared edges. On each leaf we use affine coordinates $x,y\in[-1,1]$ and evaluate \eqref{rectangle} using the formulas at the end of Section~\ref{sec:integration}. The exact order of operations is specified in \code{Recipe}. The input intervals are
 \[
  \begin{aligned}
  10^{15}a&\in[931539511991609,931539511991612],\quad b=1-a,\\
  10^{18}\pi&\in[3141592653589793238,3141592653589793239].
  \end{aligned}
 \]
-Each computed number is enclosed by a polynomial $p=\sum_{i+j\le4}p_{ij}x^iy^j$ and error $e$, with integer data such that $|D_0 F-p|\le e$ for the true value $F$. Put $|p|_1=\sum |p_{ij}|$, $S(p,e)=|p|_1+e$ and $L(p,e)=p_{00}-\sum_{i+j>0}|p_{ij}|-e$.
+We enclose each intermediate quantity by a polynomial $p=\sum_{i+j\le4}p_{ij}x^iy^j$ and error $e$, with integer data such that $|D_0 F-p|\le e$ for the true value $F$. Put $|p|_1=\sum |p_{ij}|$, $S(p,e)=|p|_1+e$ and $L(p,e)=p_{00}-\sum_{i+j>0}|p_{ij}|-e$.
 \begin{enumerate}
 \item Represent a rational by the floor of its scaled value with error 1. For an interval $[l,h]$ take $\lfloor D_0l\rfloor$ with error $2+\lfloor D_0(h-l)\rfloor$. Affine coordinate maps are exact. For sums and differences add the errors.
 \item Multiply polynomials, retain total degree at most four, divide by $D_0$ with floor rounding. If $P_i,Q_j$ are coefficient 1-norms of the homogeneous parts of $p,q$, take the error
 \[
  16+\left\lfloor\frac{\sum_{i+j>4}P_iQ_j+S(p,e)e'+e|q|_1}{D_0}\right\rfloor .
 \]
-There are fifteen retained coefficients. This bounds all rounding, discarded terms and propagated input errors.
-\item For a reciprocal with $L(p,e)>0$, take any candidate polynomial $q$ and compute the residual $1-Fq/D_0$ by the preceding rules. If the residual enclosure has size $S_r$, assign $q$ error $1+\lfloor D_0S_r/L(p,e)\rfloor$. For a square root require also $L(q,0)>0$. Use the residual $F-(q/D_0)^2$ with denominator $L(q,0)$ in the error formula, by factoring the difference of squares. For reproducibility, the candidates match coefficients in $pq=D_0^2$ and $q^2=D_0p$, respectively, successively in total degree with floor rounding. For the square root initialize $q_{00}$ at $2^{110}$ and apply $a\mapsto\min\{a,\lfloor(a+\lfloor D_0p_{00}/a\rfloor)/2\rfloor\}$ 36 times. Only the residual and the sign tests are used to certify the result.
+The additive constant covers the fifteen coefficient roundings and the floor in the error bound. The numerator bounds the discarded terms and the propagated input errors.
+\item For a reciprocal with $L(p,e)>0$, take any candidate polynomial $q$ and compute the residual $1-Fq/D_0$ by the preceding rules. If the residual enclosure has size $S_r$, assign $q$ error $1+\lfloor D_0S_r/L(p,e)\rfloor$. For a square root require also $L(q,0)>0$. Use the residual $F-(q/D_0)^2$ with denominator $L(q,0)$ in the error formula, by factoring the difference of squares. The algorithm determines the candidates by matching coefficients in $pq=D_0^2$ and $q^2=D_0p$, respectively, successively in total degree with floor rounding. For the square root initialize $q_{00}$ at $2^{110}$ and apply $a\mapsto\min\{a,\lfloor(a+\lfloor D_0p_{00}/a\rfloor)/2\rfloor\}$ 36 times. Only the residual and the sign tests are used to certify the result.
 \item For $\mathcal W$ evaluate $P$ by Horner's rule and add $1+\lfloor 2\delta D_0\rfloor$ to the error. The exact argument is known to lie in $(0,1]$, even on boxes where interval evaluation alone would fail to show it.
 \end{enumerate}
 All required positivity checks succeed on the supplied leaves. For instance $D_i^2-V^2s^2\ge V^2s^2$ follows from $D_{q_i}^2\ge2\omega^2$ and the scaling, and the remaining $s=0$ case follows from $w=1$. For final data $(p,e)$ replace $e$ by $E=\max(e,\sum_{i+j>0}|p_{ij}|-p_{00})$. Then $(p+E)/D_0$ dominates both zero and the desired density. The exact average of this upper bound is
@@ -66,12 +66,12 @@ Multiply by the area, sum over leaves and double. Each leaf has a checked intege
 \lean{QuarticProduct, JetArithmetic, JetAngle, BoxIntegral, GridProof, GridAdd, GridTotal, GridVerified}
 
 \paragraph{Last strip.}
-For $s_*\le s\le1$ let $N(s,u)$ be the numerator $w\mathcal R(s,u)$ in \eqref{rectangle}, including its prefactor. To bound it using $N(1,u)=0$, evaluate the same expression without the division by $w$. Attach a bound $B_F$ on $|F(s,u)-F(1,u)|/(1-s)$ to every intermediate value. Use range enclosures as above with constant polynomials on the full strip. Start with rate 1 for $s$ and 0 for everything fixed, including $u\in[-1,1]$. For sums and differences add rates. For a product use $\sup|F|B_H+\sup|H|B_F$, with the suprema bounded by the range data. If $F\ge l>0$, use $B_F/l^2$ for its reciprocal and $B_F/\min(1,l)$ for its square root. For $\mathcal W$ use the incoming rate and the range $[0,2]$. Round these rate bounds upward. This yields $B_N\le549$ and $B_N\le1$, respectively. Thus division by $1-s$ costs no further loss and the strip bounds in Table~\ref{counts} follow.
+For $s_*\le s<1$ put $N(s,u)=(1-s)\mathcal R(s,u)$, retaining the full prefactor in \eqref{rectangle}. Define $N(1,u)$ by the expression with the factor $1/w$ removed. To bound it using $N(1,u)=0$, evaluate the same expression without the division by $w$. Attach a bound $B_F$ on $|F(s,u)-F(1,u)|/(1-s)$ to every intermediate value for $s<1$. Use range enclosures as above with constant polynomials on the full strip. Assign rate 1 to $s$ and rate 0 to all fixed quantities, including $u\in[-1,1]$. For sums and differences add rates. For a product use $\sup|F|B_H+\sup|H|B_F$, with the suprema bounded by the range data. If $F\ge l>0$, use $B_F/l^2$ for its reciprocal and $B_F/\min(1,l)$ for its square root. For $\mathcal W$ use the incoming rate and the range $[0,2]$. Round the rate bounds upward in units of $D_0^{-1}$. This yields $B_N\le549$ and $B_N\le1$, respectively. Since $|N(s,u)|\le B_N(1-s)$, integration over a strip of area $2(1-s_*)$ gives the last-strip bounds in Table~\ref{counts}.
 \lean{SlopeTransfer, RectangleProof, RectangleThreshold}
 \end{proof}
 
-By \eqref{rectangle}, Lemma~\ref{integrated} proves \eqref{kernelest} and hence Proposition~\ref{action}. The cutoff $s_*$ is solely a partition boundary for the integration proof. No momentum configurations of positive measure are excluded.
+By \eqref{rectangle}, Lemma~\ref{integrated} proves \eqref{kernelest} and hence Proposition~\ref{action}. The two regions meet at $s_*$ and cover the rectangle up to null sets.
 
-\paragraph{Independent checks.}
-The standard-library command \code{python3 -S cert/rectangle.py} repeats the exact arithmetic. As a separate diagnostic, \code{numerics/cartesian.py} integrates the left side of \eqref{kernelest} in the original variable $k+t$, both before and after the tangent inequalities. It compares the latter with the signed moments in \eqref{rectangle}. On twelve test configurations the absolute differences at quadrature order 192 were below $5\cdot10^{-14}$. Tensor quadrature of the closed formulas at order 256 gave $.589423214604$ and $.030144097429$. These floating point values have no role in the inequalities above.
+\paragraph{Numerical check.}
+The command \code{python3 -S cert/rectangle.py} repeats the exact arithmetic. For fixed $(s,u)$, \code{numerics/cartesian.py} integrates over the three components of $k+t$ in \eqref{kernelest}, both before and after the tangent inequalities, including the weight and the Jacobian for $(s,u)$. The second result can be compared with $\mathcal R(s,u)$ from the signed moments. On twelve test configurations the absolute differences at quadrature order 192 were below $5\cdot10^{-14}$. Tensor quadrature of the closed formulas at order 256 gave $.589423214604$ and $.030144097429$. The proof uses only the rational enclosures.
 

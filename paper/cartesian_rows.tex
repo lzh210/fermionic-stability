@@ -6,16 +6,16 @@ Put $r=c/\sqrt{1-c^2}$. Then
  \Lambda(c)=\frac{2(1+r^2)}{\pi r^2}(r-\arctan r),\qquad
  \frac{c}{1-c}=r^2+r\sqrt{1+r^2}.
 \]
-Both expressions increase strictly from zero to infinity. For the first, its derivative has the sign of $r^3-2(r-\arctan r)$, positive since $r-\arctan r=\int_0^r t^2/(1+t^2)\dd t\le r^3/3$. The same integral proves the limit at zero. For an exact check of the root, put
+Both expressions increase strictly from zero to infinity. The derivative of the first has the sign of $r^3-2(r-\arctan r)$, positive since $r-\arctan r=\int_0^r t^2/(1+t^2)\dd t\le r^3/3$. The same integral gives the limit at zero. To locate the root, put
 \[
  r_-=2.56170718852082,\qquad r_+=2.56170718852083.
 \]
-The first expression is below one at $r_-$ and above one at $r_+$. Substitute $\arctan r=\pi/2-\arctan(1/r)$ with the alternating upper sum of 17 terms at $r_-$ and the lower sum of 18 at $r_+$. Use $3.14159265358979323846<\pi<3.14159265358979323847$. For example Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ gives this enclosure with 16 and 17 terms, respectively, at $1/5$ and 5 and 6 terms at $1/239$, reversing upper and lower bounds in the subtracted term. The bounds in Theorem~\ref{main} follow by squaring in the second formula. Until Section~\ref{sec:finish} write $a=a_*$ and $b=1-a_*$. In particular $0<b\le137/2000$.
+The first expression is below one at $r_-$ and above one at $r_+$. Substitute $\arctan r=\pi/2-\arctan(1/r)$ with the alternating upper sum of 17 terms at $r_-$ and the lower sum of 18 at $r_+$. Use $3.14159265358979323846<\pi<3.14159265358979323847$. For instance, Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ gives this enclosure with 16 and 17 terms, respectively, at $1/5$ and 5 and 6 terms at $1/239$, reversing upper and lower bounds in the subtracted term. For the enclosure \eqref{bracket}, compare $(\alpha-r^2)^2$ with $r^2(1+r^2)$ at the respective endpoints. In both comparisons $\alpha>r^2$. Until Section~\ref{sec:finish} write $a=a_*$ and $b=1-a_*$. In particular $0<b\le137/2000$.
 \lean{Critical, Angular, Boundary}
 
 \subsection{The fiber quadratic form}
 
-Let $K=p_1+p_2+k_1+k_2$. Center the first two momenta by subtracting $aK/2$ from each and the other two by subtracting $bK/2$. We now call these the heavy and light particles, respectively. The sum of the centered momenta is zero. The kinetic cross terms vanish in their sum and the constant term is $abK^2/2$. Thus
+Let $K=p_1+p_2+k_1+k_2$. Center the first two momenta by subtracting $aK/2$ from each and the other two by subtracting $bK/2$. We now call these the heavy and light particles, respectively. The sum of the centered momenta is zero. In the kinetic energy the cross terms cancel and the constant term is $abK^2/2$. Thus
 \[
  \lambda=\mu+abK^2/2,\qquad
  f_K(p,k)=\xi\big(K/2-p-k,p+aK/2,k+bK/2\big),
@@ -32,14 +32,14 @@ The shifted diagonal is $\sqrt{D^2+\lambda}$. Denote the four terms on a fiber b
              +A_{a,\lambda}[f^{\rm op}]+A_{b,\lambda}[f]-C_{a,\lambda}[f],
  \qquad f^{\rm op}(k,p)=f(p,k).
 \end{equation}
-Here the single-exchange form in the order (fixed spectator, exchanged spectator) is
+With the fixed spectator listed first, the single-exchange form is
 \begin{align}
  A_{c,\lambda}[u]&=\frac1{2\pi^2}\iiint
  \frac{\overline{u(k,t)}u(k,t')}{\mathcal E_c(k,t,t')+\lambda}
  \dd k\,\dd t\,\dd t',\label{Afib}\\
  \mathcal E_c(k,t,t')&=(1-c)(t^2+t'^2)+c(k^2+|k+t+t'|^2).\notag
 \end{align}
-For $c=a$ take the centered momenta $p_2=t$, $k_2=k$, $p_1=t'$ and $k_1=-k-t-t'$. For $c=b$ exchange the roles of the two species. For the double exchange keep $p_2=p$ and $k_2=k$. Then $p_1+k_1=-S$ in centered variables. Set $q'=bp_1-ak_1=p_1+aS$. The transformation $(p,k)\leftrightarrow(S,q)$ has inverse $(q+aS,bS-q)$ and absolute Jacobian one. With $\widetilde f(S,q)=f(q+aS,bS-q)$,
+For $c=a$ take the centered momenta $p_2=t$, $k_2=k$, $p_1=t'$ and $k_1=-k-t-t'$. For $c=b$ exchange the roles of the two species. For the double exchange, keep $p_2=p$ and $k_2=k$. Then $p_1+k_1=-S$ in centered variables. Set $q'=bp_1-ak_1=p_1+aS$. The transformation $(p,k)\leftrightarrow(S,q)$ has inverse $(q+aS,bS-q)$ and absolute Jacobian one. With $\widetilde f(S,q)=f(q+aS,bS-q)$,
 \begin{equation}\label{Cfib}
  C_{a,\lambda}[f]=\frac1{2\pi^2}\iiint
  \frac{\overline{\widetilde f(S,q)}\widetilde f(-S,q')}
@@ -54,9 +54,9 @@ In particular the shifted diagonal is integrable against $|f_K|^2$ on almost eve
 
 \subsection{Removing favorable terms}
 
-On each fiber we use the space $\HH_D=L^2(D\dd p\dd k)$. We shall write $A[f]=\ip f{Af}_D$ for the form of an operator $A$ acting there. Kernels specifying forms against ordinary Lebesgue measure are divided by the output $D$ when used as operators.
+On each fiber we use the space $\HH_D=L^2(D\dd p\dd k)$. We write $A[f]=\ip f{Af}_D$ for the form of an operator $A$ acting there. To pass from a form kernel written with respect to Lebesgue measure to the corresponding operator, divide by $D$ at the output point.
 
-For \eqref{Afib} introduce
+For \eqref{Afib}, with $0<c<1$, introduce
 \begin{equation}\label{singlecoords}
  \kappa=\sqrt{1-c^2},\quad U=\sqrt{\frac{2c}{1+c}},\quad
  x=t+\frac{c}{1+c}k,\quad \tau=U^2 k^2 .
@@ -79,9 +79,9 @@ We use the following Schur estimate repeatedly. If $T$ is a symmetric kernel, $w
 \end{equation}
 Insert opposite square roots of $w(y)/w(x)$ and apply Cauchy--Schwarz. For \eqref{K} take $w(x)=|x|^{-2}$. Using $x^2+y^2-2c\,x\cdot y\ge(1-c)(x^2+y^2)$, \eqref{twores} gives $R(x)=|x|/(1-c)$. This is bounded by $D/(\kappa(1-c))$. For \eqref{Ppair}, the same weight in $q$ gives $R(q)\le |q|\le D$. Thus all the kernels are bounded forms in $\HH_D$ after integration over the unchanged variable. This also controls all their absolute mixed integrals.
 
-Before either reflection, \eqref{K} and \eqref{Ppair} are positive semidefinite and decrease in the form order when the shift increases. To see this for \eqref{K}, use a Laplace integral and expand $\exp(2sc\,x\cdot y)$ for each Laplace parameter $s>0$. Each term after including $\exp(-s(x^2+y^2))$ is a Gram kernel of tensor powers $x^{\otimes n}\exp(-sx^2)$ with a nonnegative coefficient. A difference of shifts adds a nonnegative factor in $s$. The majorant with $\exp(2sc|x\cdot y|)$ is controlled after integration by the same Schur bound. One may argue on bounded functions with bounded support and pass by density. For the pair kernel the Laplace integrand already factors.
+Before composition with the reflections, the kernels \eqref{K} and \eqref{Ppair} are positive semidefinite and decrease in the form order when the shift increases. To see this for \eqref{K}, use a Laplace integral and expand $\exp(2sc\,x\cdot y)$ for each Laplace parameter $s>0$. Each term after including $\exp(-s(x^2+y^2))$ is a Gram kernel of tensor powers $x^{\otimes n}\exp(-sx^2)$ with a nonnegative coefficient. A difference of shifts adds a nonnegative factor in $s$. The majorant with $\exp(2sc|x\cdot y|)$ is controlled after integration by the same Schur bound. One may argue on bounded functions with bounded support and pass by density. For the pair kernel the Laplace integrand already factors.
 
-Both unsigned kernels commute with the relevant reflections, respectively $x\mapsto-x$ and $S\mapsto-S$. In \eqref{Afib} the reflection gives a negative contribution on the odd subspace and a nonnegative contribution on the even one. The leading minus in front of \eqref{Cfib} reverses this choice of parity. Retain only the adverse subspaces and use the zero-shift bound there. We obtain bounded positive operators $H,L$ for the two odd contributions at $c=a,b$, and $B$ for the even pair contribution. The ordinary form kernel for each single operator is
+Both unsigned kernels commute with the relevant reflections, respectively $x\mapsto-x$ and $S\mapsto-S$. In \eqref{Afib} the reflection gives a negative contribution on the odd subspace and a nonnegative contribution on the even one. The minus sign multiplying \eqref{Cfib} makes the even subspace the adverse one for the pair exchange. On each adverse subspace we bound the magnitude of the contribution by its value at zero shift. We obtain bounded positive operators $H,L$ for the two odd contributions at $c=a,b$, and $B$ for the even pair contribution. The ordinary form kernel for each single operator is
 \begin{equation}\label{oddker}
  O_{c,\tau}(x,y)=\tfrac12\big(K_{c,\tau}(x,y)-K_{c,\tau}(x,-y)\big).
 \end{equation}
@@ -97,12 +97,12 @@ The first three terms are defined on all of $\HH_D$. The full inequality is appl
 \section{Single-exchange bounds}\label{sec:single}
 
 \subsection{Reflection and the sharp row}
-One can retain the sharp degree-one constant without a partial-wave decomposition. For an arbitrary radial factor $0<w\le1$ put $n=x/|x|$ and
+Coordinate reflections suffice to recover the sharp degree-one constant without a partial-wave decomposition. For an arbitrary radial factor $0<w\le1$ put $n=x/|x|$ and
 \begin{equation}\label{row}
  R_w(x)=\frac{|x|^2}{w(|x|)}
  \int K_{c,\tau}(x,y)\frac{w(|y|)\,n\cdot y}{|y|^3}\dd y .
 \end{equation}
-We use measurable $w$. Each row is absolutely convergent at $x\ne0$. The odd form on $u$ is bounded by $\int R_w(x)|u(x)|^2\dd x$ whenever this last expression is finite.
+We use measurable $w$. Each row is absolutely convergent at $x\ne0$. For $u$ in the weighted space on the slice, the form with kernel \eqref{oddker} is bounded by $\int R_w(x)|u(x)|^2\dd x$ whenever this last expression is finite.
 
 To prove it, decompose into the eight joint parity spaces for the three coordinate reflections. Each component odd under inversion is odd in some coordinate $i$. On that component replace $K$ by $\tfrac12(K(x,y)-K(x,R_i y))$, where $R_i$ reflects the $i$-th coordinate. The difference has the sign of $x_i y_i$. Use Schur's test on its absolute value with weight $w(|y|)|y_i|/|y|^3$. By reflection its row divided by the weight at $x$ is
 \[
@@ -112,17 +112,17 @@ To prove it, decompose into the eight joint parity spaces for the three coordina
 The equality holds off a null plane since the vector integral is parallel to $x$ by rotation invariance. The row is radial and nonnegative, so the component estimates add, including the inactive even part.
 \lean{Directional, Mirror, MirrorSchur, OddSchur}
 
-For the evaluation, take any unit $n$ and $0<d<1$. Then
+To evaluate the row, let $n$ be a unit vector and $0<d<1$. We shall use
 \begin{equation}\label{vectorrow}
  \int\frac{-n\cdot z}{|z|^3(1+z^2+2d\,n\cdot z)}\dd z
  =\frac{4\pi}{d}\left(1-\frac{\sqrt{1-d^2}}d\arcsin d\right).
 \end{equation}
-Indeed insert
+To prove this identity, insert
 \[
  \frac1{A^{3/2}B}=\int_0^1\frac{3t^2\dd t}{(t^2 A+(1-t^2)B)^{5/2}},
  \qquad A=z^2,\quad B=1+z^2+2d\,n\cdot z .
 \]
-Differentiate $t^3/\{B(t^2 A+(1-t^2)B)^{3/2}\}$ to check it. Absolute convergence follows from \eqref{twores} with $A=0$, $B=1$, and a factor $1/(1-d)$. The mixed denominator inside the power is $|z+(1-t^2)dn|^2+\delta$, where $\delta=(1-t^2)(1-d^2+d^2t^2)$. Its power $-5/2$ has integral $4\pi/(3\delta)$ and zero centered first moment for $0<t<1$. This leaves $4\pi d\int_0^1 t^2/(1-d^2+d^2t^2)\dd t$, as required.
+Differentiate $t^3/\{B(t^2 A+(1-t^2)B)^{3/2}\}$ to check it. Absolute convergence follows from \eqref{twores} with $A=0$, $B=1$, and a factor $1/(1-d)$. The mixed denominator inside the power is $|z+(1-t^2)dn|^2+\delta$, where $\delta=(1-t^2)(1-d^2+d^2t^2)$. The power $-5/2$ of this expression has integral $4\pi/(3\delta)$ and zero centered first moment for $0<t<1$. This leaves $4\pi d\int_0^1 t^2/(1-d^2+d^2t^2)\dd t$, as required.
 
 Use $y=-\sqrt{x^2+\tau}\,z$ in \eqref{row} with $d=c|x|/\sqrt{x^2+\tau}$. At $w=1$ the result is
 \begin{equation}\label{singleprice}
@@ -133,7 +133,7 @@ Thus $h_c(1)=\Lambda(c)$ and $h_c(X)\le X\Lambda(c)$ by convexity. The row for $
 \lean{SingleExact, BestSingle}
 
 \subsection{An estimate centered at the untranslated light momentum}
-From now on $X,Y$ without subscripts refer to the heavy chart. Put $Y^2=1-X^2=U_a^2 k^2/D^2$, where $k$ is the original light spectator and $U_a^2=2a/(1+a)$.
+We reserve $X,Y$ without subscripts for the heavy chart. Put $Y^2=1-X^2=U_a^2 k^2/D^2$, where $k$ is the original light spectator and $U_a^2=2a/(1+a)$.
 \begin{lemma}\label{light}
 For all $f\in\HH_D$,
 \[
@@ -145,22 +145,22 @@ In the light chart set $h=bp/(1+b)$, $y=k+h$, $z=k'+h$, $\tau=2b p^2/(1+b)$, $R^
 \[
  \frac{b}{\pi^2(1-b^2)}\,\frac{|y\cdot z|}{(R^2+z^2)^2}.
 \]
-Use the Schur weight $|k'|^{-2}=|z-h|^{-2}$. We claim
+Use the Schur weight $|k'|^{-2}=|z-h|^{-2}$. We show that
 \begin{equation}\label{conv}
  R\int\frac{|y\cdot z|\dd z}{(R^2+z^2)^2|z-h|^2}\le\pi\,\frac{126}{125}.
 \end{equation}
-Here and below a zero value of $R$ can be discarded. Scale by $R$ and rotate the first axis to $y$. Set $\ell=|y|/R$, $H=h/R$ in these coordinates, and $v=|H|^2$. The left side becomes
+The set $R=0$ is null, and the integral vanishes if $y=0$ and $R>0$. Otherwise scale by $R$ and take the first axis along $y$. Set $\ell=|y|/R$, $H=h/R$ in these coordinates, and $v=|H|^2$. The left side becomes
 \[
  \ell\int\frac{|z_1|\dd z}{(1+z^2)^2|z-H|^2}
  =\pi\ell\int_0^1\frac{1+u\arctan u}{1+(1-t)v}\dd t,\qquad
  u=\frac{(1-t)|H_1|}{\sqrt{t(1+(1-t)v)}}.
 \]
-For the equality use $1/(A^2B)=\int_0^1 2t/(tA+(1-t)B)^3\dd t$, translate by $(1-t)H$, and integrate the two transverse coordinates first. The remaining integral uses $\int_\R |s+u|(1+s^2)^{-2}\dd s=1+u\arctan u$ for $u\ge0$.
+To obtain the equality, use $1/(A^2B)=\int_0^1 2t/(tA+(1-t)B)^3\dd t$, translate by $(1-t)H$, and integrate the two transverse coordinates first. The remaining integral uses $\int_\R |s+u|(1+s^2)^{-2}\dd s=1+u\arctan u$ for $u\ge0$.
 For $0\le u\le1$ we have $\arctan u\le u\le\sqrt u$. For $u\ge1$ the inequality $\arctan u\le\sqrt u$ follows by comparing derivatives, since $1+u^2\ge2\sqrt u$. Accordingly the integrand is at most $1+v^{3/4}t^{-3/4}$. Now $\ell\le1-15v$, so
 \[
  \ell(1+4v^{3/4})\le 1+4v^{3/4}-15v\le1+1/125 .
 \]
-The last maximum occurs at $v=1/625$. This proves \eqref{conv}. Finally $D\le R$ in this chart and
+The middle expression reaches its maximum at $v=1/625$. This proves \eqref{conv}. Finally $D\le R$ in this chart and
 \[
  \frac{126b}{125\pi(1-b^2)}\le\frac{23}{1000}U_a^2
 \]
@@ -169,11 +169,11 @@ by the upper bound for $b$. Division by the Schur weight at the output gives the
 \lean{Feynman, LightIntegral, LightRow, LightSchur, LightForm}
 
 \subsection{An inverse bound at the critical mass}
-Take $\epsilon=3/40$. The heavy gap after reserving $\epsilon DY^2$ for the light exchange is
+Set $\epsilon=3/40$. After reserving $\epsilon DY^2$ for the light exchange, the gap in the heavy estimate is
 \[
  G=D(1-h_a(X)-\epsilon Y^2).
 \]
-It is positive almost everywhere by \eqref{singleprice}, and we need the following quantitative estimate.
+By \eqref{singleprice}, $G>0$ almost everywhere. We need an explicit upper bound on its reciprocal.
 \begin{lemma}\label{inverse}
 At $0\le X<1$ one has
 \[
@@ -181,7 +181,7 @@ At $0\le X<1$ one has
 \]
 \end{lemma}
 \begin{proof}
-Use polynomials, written here by coefficients in ascending order,
+In ascending order of degree, the coefficient lists of $N$ and $J$ are
 \[
  \begin{aligned}
  N&=(0,0,0,152255,0,125565,0,9180),\\
@@ -202,9 +202,9 @@ By the root enclosure $(u,v)\in[656234,656235]\times[123329,123330]$. At each of
  -p\ge0 &[1/2,3/4],\ [3/4,7/8],\ [7/8,1].
 \end{array}
 \]
-For a reproducible test on $[l,r']$ substitute $X=(l+r't)/(1+t)$ in the polynomial being tested, clear $(1+t)^{\deg}$ and check nonnegative coefficients. The signs extend by affinity, so the derivative can only change from positive to negative. This proves the comparison.
+For a reproducible test on $[l,r']$ substitute $X=(l+r't)/(1+t)$ in the polynomial being tested, clear $(1+t)^{\deg}$ and check nonnegative coefficients. Continuity includes the right endpoint. The signs extend to the parameter box by affinity in $(u,v)$. Thus $p$ is nonincreasing on the middle interval, and the derivative of $N/J-h_a$ can change sign only from positive to negative. This proves the comparison.
 
-After replacing $h_a$ by $N/J$, the desired inequality is
+It remains to show that the smaller denominator obtained by replacing $h_a$ by $N/J$ is positive and gives the claimed bound. Both follow for $X<1$ from
 \[
  (1-X^2)J\le\left(\frac{37+3X^2}{40}J-N\right)\frac{109+27X^2}{100}.
 \]

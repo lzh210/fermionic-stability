@@ -2,7 +2,7 @@
 
 \subsection{Source conventions and the domain}
 
-We spell out the normalization since the powers of the reduced mass in this problem affect both the critical equation and the energy bound. Use Lebesgue measure and complex Hilbert spaces, with inner products linear in the second slot. Our Fourier convention is
+The normalization fixes the powers of the reduced mass in the critical equation and the energy bound. We use Lebesgue measure and complex Hilbert spaces with inner products linear in the second variable. Our Fourier convention is
 \[
  \widehat f(p)=(2\pi)^{-d/2}\int_{\R^d}\e^{-\ii p\cdot x}f(x)\dd x ,
 \]
@@ -13,22 +13,22 @@ The Hilbert space is the closed subspace of $L^2(\R^{12})$ antisymmetric under e
  \mathbf p=(p_1,p_2,k_1,k_2),\quad Q=(P,p,k),\quad
  h_0(\mathbf p)=p_1^2+p_2^2+\frac{k_1^2+k_2^2}{m}.
 \]
-Use initial charges in
+The initial charge space is
 \[
  \gD=\left\{\xi\in L^2(\R^9):\int \sqrt{1+P^2+p^2+k^2}\,|\xi(Q)|^2\dd Q<\infty\right\}.
 \]
-This is Fourier $H^{1/2}$. The two spectators belong to different species, so no symmetry is imposed on $\xi$. For a charge $v$ write
+This is the Fourier image of $H^{1/2}(\R^9)$. The two spectators belong to different species, so no symmetry is imposed on $\xi$. For a charge $v$ write
 \begin{equation}\label{numerator}
  v_{ij}=v(p_i+k_j,p_{3-i},k_{3-j}),\qquad
  \Xi(v)=v_{11}-v_{12}-v_{21}+v_{22}.
 \end{equation}
-These pullbacks are well defined up to null sets. For instance $\mathbf p\mapsto(p_1+k_1,p_2,k_2,p_1)$ is a volume-preserving bijection. A null set in the first three blocks remains null on taking its product with $\R^3$. Permuting labels handles every $i,j$.
+These pullbacks are well defined up to null sets. For example, $\mathbf p\mapsto(p_1+k_1,p_2,k_2,p_1)$ is a volume-preserving bijection. A null set in the first three blocks remains null on taking its product with $\R^3$. Permuting labels handles every $i,j$.
 
 For the auxiliary shift $\mu_4>0$ consider the decomposition
 \begin{equation}\label{MSsplit}
  \psi=\varphi+\frac{\Xi(v)}{h_0+\mu_4},\qquad v\in\gD ,
 \end{equation}
-with regular part $\varphi$ in the antisymmetric Fourier $H^1$ space. We address two tensor product conventions for $\varphi$ below. The source form, in the notation of \cite[Eqs.~(2.1)--(2.9)]{MS}, is
+where the regular part $\varphi$ belongs to one of the three antisymmetric spaces in \eqref{regularweights} below. All three embed in Fourier $H^1$. The source form, in the notation of \cite[Eqs.~(2.1)--(2.9)]{MS}, is
 \begin{align}
  D^\ms_{\mu_4}(Q)&=\sqrt{P^2/(1+m)+p^2+k^2/m+\mu_4},\notag\\
  T^\ms_{\mu_4}[v]&=2\pi^2\left(\frac{m}{m+1}\right)^{3/2}
@@ -37,29 +37,29 @@ with regular part $\varphi$ in the antisymmetric Fourier $H^1$ space. We address
  F_\gamma^\ms[\psi]&=\int(h_0+\mu_4)|\varphi|^2\dd\mathbf p
        -\mu_4\norm\psi_2^2+4T^\ms_{\mu_4}[v]+4\gamma\norm v_2^2 .\label{msfull}
 \end{align}
-We use $\gamma$ for the form coupling called $\alpha$ in \cite[Eq.~(2.4)]{MS}. The value $\gamma=0$ is unitarity. This definition, in the charge formulation of \cite{FT,MS}, is the starting point. In particular one need not assign a value to a three-dimensional delta potential by itself.
+We use $\gamma$ for the form coupling called $\alpha$ in \cite[Eq.~(2.4)]{MS}. Unitarity corresponds to $\gamma=0$. The charge formulation \cite{FT,MS} defines the interaction directly at the level of the form.
 
-Write $P_0=p_1^2+p_2^2$, $K_0=k_1^2+k_2^2$. In the regular norm $\int W|\varphi|^2$, we allow the three weights
+Write $P_0=p_1^2+p_2^2$, $K_0=k_1^2+k_2^2$. The three weights we consider for the squared norm $\int W|\varphi|^2$ of the regular part are
 \begin{equation}\label{regularweights}
  W_1=1+P_0+K_0,\quad W_2=(1+P_0)(1+K_0),\quad
  W_4=\prod_{i=1}^2(1+p_i^2)(1+k_i^2).
 \end{equation}
-Indeed \cite[Eq.~(2.2) and the text following (2.3)]{MS} uses a tensor product between species, refers to a tensor product within each species, and invokes $H^1(\R^{12})$ for uniqueness. The single kinetic weight is $W_1$. Taking Hilbert products of the two antisymmetric $H^1(\R^6)$ spaces gives $W_2$. Taking products of one-particle $H^1(\R^3)$ spaces inside them gives $W_4$.
+Moser and Seiringer \cite[Eq.~(2.2) and the text following (2.3)]{MS} use a tensor product between species, refer to a tensor product within each species and invoke $H^1(\R^{12})$ for uniqueness. The single kinetic weight is $W_1$. Taking Hilbert products of the two antisymmetric $H^1(\R^6)$ spaces gives $W_2$. Taking products of one-particle $H^1(\R^3)$ spaces inside them gives $W_4$.
 
-To see the identifications directly, the map $f\mapsto\sqrt w\,\widehat f$ for a Sobolev weight $w\ge1$ is an isometry onto ordinary $L^2$ in the Bessel potential convention. Its inverse is division by $\sqrt w$ followed by inverse Fourier transformation. For product weights these coordinates preserve simple tensors, first by Fubini on integrable waves and then by density. Their scalar products factor, and the span of simple tensors is dense in $L^2$ by approximation on rectangles. The coordinate maps intertwine permutations preserving the weights. Applying the corresponding orthogonal antisymmetrizers gives density in each indicated sector. This proves the tensor identifications, since the Gram matrices of simple tensors determine the Hilbert completion.
+For a Sobolev weight $w\ge1$, the Bessel potential norm makes $f\mapsto\sqrt w\,\widehat f$ an isometry onto ordinary $L^2$. Its inverse is division by $\sqrt w$ followed by inverse Fourier transformation. For product weights these coordinates preserve simple tensors, first by Fubini on integrable waves and then by density. Their scalar products factor, and the span of simple tensors is dense in $L^2$ by approximation on rectangles. The coordinate maps intertwine permutations preserving the weights. Applying the corresponding orthogonal antisymmetrizers gives density in each indicated sector. This proves the tensor identifications, since the Gram matrices of simple tensors determine the Hilbert completion.
 \lean{PhysicalModel, PositionSpec, FourierPlancherel, FourierUnits, PositionAudit, TensorSpec, TensorAudit}
 
 \begin{lemma}[Common regular core]\label{core}
 At a fixed shift the three choices in \eqref{regularweights} give the same lower bounds. If the form with $W_1$ is semibounded and closable, the other choices give the same closure.
 \end{lemma}
 \begin{proof}
-Assume for the moment the well-definedness proved just below. Since $W_1\le W_2\le W_4$, we only need approximation in one direction. Replace $\varphi$ by $\varphi_n=\mathbf1_{\{W_1<n\}}\varphi$ and retain $v$. Both antisymmetries are preserved and $\varphi_n$ has finite norm with every weight. The waves converge in $L^2$ and \eqref{msfull} gives convergence of the energies. Hence every lower bound for the smaller domain holds on the larger one. If $F_\gamma^\ms+s\norm{\cdot}_2^2$ is a positive squared form norm dominating the squared Hilbert norm, the cost of the difference of the waves is precisely
+We use the uniqueness of the decomposition proved in Lemma~\ref{well} below. Since $W_1\le W_2\le W_4$, we only need approximation in one direction. Replace $\varphi$ by $\varphi_n=\mathbf1_{\{W_1<n\}}\varphi$ and retain $v$. Both antisymmetries are preserved and $\varphi_n$ has finite norm with every weight. The waves converge in $L^2$ and \eqref{msfull} gives convergence of the energies. Hence every lower bound for the smaller domain holds on the larger one. If $F_\gamma^\ms+s\norm{\cdot}_2^2$ is a positive squared form norm dominating the squared Hilbert norm, the squared form norm of the difference is
 \[
  \int_{\{W_1\ge n\}}(h_0+s)|\varphi|^2\dd\mathbf p\longrightarrow0 .
 \]
 This proves density in the form norm. The same argument allows one to approximate the regular part further by finite sums of simple tensors in the stronger norm.
 \end{proof}
-We work with $W_1$ until returning to the source form. Shift independence for $W_2,W_4$ will be used only for lower bounds and closed forms.
+We work with $W_1$ until returning to the source form. For $W_2$ and $W_4$ we assert independence of the shift only for the set of lower bounds and, in the stable regime, the closure. We make no such assertion for the initial product domains.
 \lean{RegularCore, ProductRegular, ModelDomainFour, ModelClosure}
 
 \subsection{Normalization}
@@ -69,7 +69,7 @@ Set
  a=\frac1{1+m},\quad b=1-a,\quad \alpha=\frac ab=\frac1m,\quad
  E=E_a=b h_0,\quad \mu=b\mu_4,\quad \xi=bv,\quad \nu=\frac{\gamma}{2\pi^2b}.
 \]
-Use $L_\mu=E+\mu$, $D_{a,\mu}^2=abP^2+bp^2+ak^2+\mu$ and $G_\mu\xi=\Xi(\xi)/L_\mu$. The normalized forms are
+Write $L_\mu=E+\mu$, $D_{a,\mu}^2=abP^2+bp^2+ak^2+\mu$ and $G_\mu\xi=\Xi(\xi)/L_\mu$. The normalized forms are
 \begin{align}
  \F_\nu[\psi]&=\norm{L_\mu^{1/2}\varphi}_2^2-\mu\norm{\psi}_2^2+
  8\pi^2\big(\T_{a,\mu}[\xi]+\nu\norm{\xi}_2^2\big),
@@ -83,11 +83,11 @@ All square roots used for energies are nonnegative. Since $D_{a,\mu}=\sqrt b\,D^
 \[
  T^\ms_{\mu_4}[v]=2\pi^2 b\,\T_{a,\mu}[v].
 \]
-For the wave, the factor $b$ in the denominator of $G_\mu$ requires the charge $bv$. Thus
+Since $L_\mu=b(h_0+\mu_4)$, the normalized charge for the same wave is $bv$. Hence
 \begin{equation}\label{scaling}
  G_\mu(bv)=\frac{\Xi(v)}{h_0+\mu_4},\qquad \F_\nu[\psi]=b F_\gamma^\ms[\psi].
 \end{equation}
-The change is invertible and does not rescale the wave or its norm. In particular a normalized lower bound of $-2500\max(0,-\nu)^2$ gives exactly \eqref{sourcebound}.
+The change $(\mu_4,v,\gamma)\mapsto(\mu,\xi,\nu)$ is invertible and does not rescale the wave or its norm. In particular a normalized lower bound of $-2500\max(0,-\nu)^2$ gives exactly \eqref{sourcebound}.
 \lean{MSForm, MSDomain, MSEquality, ModelFour, ModelGraphFour}
 
 
@@ -108,20 +108,20 @@ follows by radial integration and partial fractions, with continuity for $A=B$. 
  16\pi^2\int\frac{|\xi|^2}{D_{a,\mu}}\dd Q
  \le\frac{16\pi^2}{\sqrt\mu}\norm\xi_2^2 .
 \end{equation}
-We used $|\Xi(\xi)|^2\le4\sum_{i,j}|\xi_{ij}|^2$ and permutation symmetry. The numerator changes sign under either swap.
+We used $|\Xi(\xi)|^2\le4\sum_{i,j}|\xi_{ij}|^2$ and permutation symmetry. The sign change of the numerator under either swap gives both antisymmetries.
 
 \begin{lemma}\label{well}
 For $\xi\in\gD$ each exchange integral in \eqref{charge} converges absolutely and is real. For any $\xi\in L^2(\R^9)$, $G_\mu\xi\in H^1$ in the Fourier sense implies $\xi=0$.
 \end{lemma}
 \begin{proof}
-For either exchange that swaps the first species, $ij=21$ or $22$, one has
+For $ij=21,22$ the exchange swaps the first species and
 \begin{equation}\label{abs}
  \int_{\R^{12}}\frac{|\xi_{11}\xi_{ij}|}{L_\mu}\dd\mathbf p
  \le\frac{2\pi^2}{b}\int |p|\,|\xi(Q)|^2\dd Q.
 \end{equation}
 Bound the product by the average of $|\xi_{11}|^2p^2/t^2$ and $|\xi_{ij}|^2t^2/p^2$ off the null planes. The two integrals are identical by the relevant permutation. Use $L_\mu\ge b(t^2+p^2)$ and \eqref{twores} at $A=0$, $B=|p|$. For $ij=12$ or $22$, the analogous estimate using the second species has $|k|/a$ in place of $|p|/b$. In particular we may use \emph{either} estimate for $ij=22$. The diagonal is integrable because $D_{a,\mu}$ is comparable to the weight defining $\gD$. Each permutation exchanges the two charge factors in its integral, taking the integral to its complex conjugate.
 
-For uniqueness we only require $\xi\in L^2$. At almost every fixed $Q$, all three summands in $\Xi(\xi)-\xi_{11}$ belong to $L^2(\dd t)$. Indeed, for $ij=21,22$ one has
+Uniqueness requires only $\xi\in L^2$. For almost every $Q$, all three summands in $\Xi(\xi)-\xi_{11}$ belong to $L^2(\dd t)$. Indeed, for $ij=21,22$ one has
 \[
  \int\frac{|\xi_{ij}|^2}{(1+p^2)^2}\dd Q\,\dd t=\pi^2\norm\xi_2^2 .
 \]
@@ -134,7 +134,7 @@ Thus \eqref{full} is single valued, even at masses where it will be unbounded be
 \subsection{The concavity identity}
 
 \begin{lemma}\label{concavity}
-For a fixed charge in $\gD$, the map $(a,\mu)\mapsto\T_{a,\mu}[\xi]$ is jointly concave and nondecreasing in $\mu$. More precisely let $0\le\theta\le1$,
+For a fixed charge in $\gD$ and $(a,\mu)\in(0,1)\times(0,\infty)$, the map $(a,\mu)\mapsto\T_{a,\mu}[\xi]$ is jointly concave and nondecreasing in $\mu$. More precisely, let $(a_i,\mu_i)$ belong to this set for $i=1,2,3$, with $0\le\theta\le1$ and
 \[
  a_3=\theta a_1+(1-\theta)a_2,\qquad
  \mu_3\ge\theta\mu_1+(1-\theta)\mu_2.
@@ -147,11 +147,11 @@ Write $\T_i=\T_{a_i,\mu_i}$ and $L_i=E_{a_i}+\mu_i$. Then
 \end{align}
 \end{lemma}
 \begin{proof}
-Since $L_3\ge\theta L_1+(1-\theta)L_2$, the pointwise inequality follows from convexity and monotonicity of the reciprocal. We first establish the diagonal cancellation. At fixed $Q$ and $D_i=D_{a_i,\mu_i}(Q)$ we have
+The reciprocal is convex and decreasing on $(0,\infty)$. Thus $L_3\ge\theta L_1+(1-\theta)L_2$ gives $J\ge0$. We first establish the diagonal cancellation. At fixed $Q$ and $D_i=D_{a_i,\mu_i}(Q)$ we have
 \begin{equation}\label{diagcancel}
  \int_{\R^3} J\dd t=2\pi^2(D_3-\theta D_1-(1-\theta)D_2).
 \end{equation}
-Individual resolvents would give divergent integrals. Use the Laplace representation with parameter $s>0$. The combined integrand
+The individual resolvents have divergent integrals. We keep the combination intact and use the Laplace representation with parameter $s>0$. The combined integrand
 \[
  \theta\e^{-sL_1}+(1-\theta)\e^{-sL_2}-\e^{-sL_3}
 \]
@@ -170,8 +170,8 @@ With the regular weight $W_1$, the domain and value of the particle form are ind
 Fix $a$ and take $0<\mu_1\le\mu_3$ and $\theta=1$. Put $d=\mu_3-\mu_1$ and $\zeta=J\Xi(\xi)=G_{\mu_1}\xi-G_{\mu_3}\xi$. Then $L_3J^2\le(d/\mu_1)J$, so $\zeta$ is regular. Change $\varphi$ to $\varphi+\zeta$. The difference of the two energies by \eqref{labjensen} is
 \[
  d(\norm\varphi_2^2-\norm\psi_2^2)+
- 2\re\int \overline{\varphi}L_3\zeta+
- \int|\Xi(\xi)|^2(L_3J^2+J).
+ 2\re\int \overline{\varphi}L_3\zeta\dd\mathbf p+
+ \int|\Xi(\xi)|^2(L_3J^2+J)\dd\mathbf p.
 \]
 Since $L_3\zeta=dG_{\mu_1}\xi$ and $L_3J^2+J=d/L_1^2$, this vanishes by $\psi=\varphi+G_{\mu_1}\xi$. Subtracting $\zeta$ reverses the change.
 \end{proof}
@@ -179,12 +179,12 @@ Since $L_3\zeta=dG_{\mu_1}\xi$ and $L_3J^2+J=d/L_1^2$, this vanishes by $\psi=\v
 
 \subsection{Reduction to one mass}
 
-The central estimate for the rest of the paper is
+It remains to prove the endpoint estimate
 \begin{equation}\label{shift}
  \T_{a_*,\mu}[\xi]\ \ge\ \frac{\sqrt\mu}{50}\norm{\xi}_2^2
        \qquad(\xi\in\gD,\ \mu>0).
 \end{equation}
-The other endpoint follows by interchanging the two species. By Lemma~\ref{concavity} at fixed $\mu$ this gives the same estimate for $1-a_*\le a\le a_*$. In this interval, if $\nu<0$ choose $\sqrt\mu=-50\nu$ in \eqref{full}. If $\nu\ge0$, let $\mu$ tend to zero in $\F_\nu[\psi]\ge-\mu\norm\psi_2^2$. Corollary~\ref{shiftind} justifies both steps, giving
+Interchanging the two species sends $(a,\xi(P,p,k))$ to $(1-a,\xi(P,k,p))$ at fixed normalized shift and preserves the charge norm. This gives the other endpoint. By Lemma~\ref{concavity} at fixed $\mu$ this gives the same estimate for $1-a_*\le a\le a_*$. In this interval, if $\nu<0$ choose $\sqrt\mu=-50\nu$ in \eqref{full}. If $\nu\ge0$, let $\mu$ tend to zero in $\F_\nu[\psi]\ge-\mu\norm\psi_2^2$. Corollary~\ref{shiftind} justifies both steps, giving
 \begin{equation}\label{normbound}
  \F_\nu[\psi]\ge-2500\max(0,-\nu)^2\norm\psi_2^2.
 \end{equation}

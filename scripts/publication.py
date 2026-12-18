@@ -23,8 +23,9 @@ from clean_verify import CLOSURE_FILE, INPUTS, ROOT, collect, require
 from model_verify import EXTRA_INPUTS, SOURCE
 
 PAPER = ROOT / "paper"
-# The PC-1130 companion has its own software release. The paper still cites v1.0.1.
-REPOSITORY_VERSION = "1.1.0"
+# SoftwareVersion in the manuscript cites the original Lean sources.
+REPOSITORY_VERSION = "1.1.1"
+RELEASE_DATE = "2026-12-18"
 AUXILIARY = (
     "PhysicalAudit.lean", "PhysicalClosureAudit.lean", "PositionAudit.lean", "TensorAudit.lean",
     "ModelDependencies.lean", "ExportRoots.lean", "DependencyAudit.lean", "Replay.lean",
@@ -244,9 +245,10 @@ def cite(fields):
             'type: software\n'
             f'title: {json.dumps("Lean 4 proof of " + fields["PaperTitle"].lower())}\n'
             f'authors:\n{authors}license: Apache-2.0\n')
-    text += f'version: {json.dumps(REPOSITORY_VERSION)}\n'
+    text += f'version: {json.dumps(REPOSITORY_VERSION)}\ndate-released: {RELEASE_DATE}\n'
     if fields["RepositoryURL"]:
         text += f'repository-code: {json.dumps(fields["RepositoryURL"])}\n'
+        text += f'url: {json.dumps(fields["RepositoryURL"] + "/releases/tag/v" + REPOSITORY_VERSION)}\n'
     text += ('preferred-citation:\n'
              '  type: unpublished\n'
              '  status: preprint\n'
@@ -318,7 +320,7 @@ def compile_paper(source, fields):
 def submission(fields, pages):
     comments = f"{pages} pages, 0 figures. Lean 4 proofs and verification scripts in ancillary files."
     if fields["RepositoryURL"]:
-        comments += " Code at " + fields["RepositoryURL"] + "/releases/tag/v" + fields["SoftwareVersion"]
+        comments += " Paper and code at " + fields["RepositoryURL"] + "/releases/tag/v" + REPOSITORY_VERSION
     rows = [
         ("Title", fields["PaperTitle"]),
         ("Authors", byline(fields)),

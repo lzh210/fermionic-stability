@@ -2,7 +2,7 @@
 
 **Zih-Heng Liang** (Peking University) and **Yiheng Fan** (Peking University)
 
-[Release v1.1.0](https://github.com/lzh210/fermionic-stability/releases/tag/v1.1.0) · [PC-1130 proofs and checks](pc1130/README.md) · [Article (PDF)](output/pdf/cartesian.pdf) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
+[Release v1.1.1](https://github.com/lzh210/fermionic-stability/releases/tag/v1.1.1) · [Revised article (PDF)](output/pdf/cartesian.pdf) · [arXiv source ZIP](https://github.com/lzh210/fermionic-stability/releases/download/v1.1.1/stability-arxiv.zip) · [PC-1130 proofs and checks](pc1130/README.md) · [Lean theorem](formal/Stability/TensorAudit.lean) · [Model audit](MODEL_AUDIT.md) · [Verification](VERIFICATION.md) · [Literature](LITERATURE.md)
 
 For the three-dimensional $2+2$ contact form of [Moser and Seiringer](https://research-explorer.ista.ac.at/download/154/5729#page=3), stability holds **if and only if the larger mass divided by the smaller one is at most the critical trimer ratio**. Equality is included. For masses $1/2$ and $m/2$ the criterion is
 
@@ -20,6 +20,12 @@ $$
 
 Stability means bounded energy from below on the unit sphere for a **fixed, finite real form coupling**. The choice of coupling does not change the mass criterion. The theorem gives a lower bound throughout the stable interval, a closed form and its self-adjoint Hamiltonian there, and normalized waves with arbitrarily negative energy outside. It concerns the specified quadratic form. A finite-range limit and a classification of other extensions lie outside its scope.
 
+## Revised manuscript in v1.1.1
+
+The [30-page manuscript](output/pdf/cartesian.pdf) clarifies how the three regular domains give the same lower bounds and, in the stable interval, the same closure. It expands the proofs of the signed moment identity, the endpoint estimate and collapse at fixed shift. Section 11 distinguishes the sharper intermediate coefficient derived in the paper from the bound used in Lean.
+
+The mass threshold and the Lean proofs are unchanged. The article cites [v1.0.1](https://github.com/lzh210/fermionic-stability/releases/tag/v1.0.1) for the Lean sources. This release retains the [v1.1.0 companion](pc1130/README.md) in the GitHub package. The arXiv source archive contains the revised article and the original ancillary files.
+
 ## Correspondence with Physics Commons PC-1130
 
 The [PC-1130](https://openrsi.foundation/openrsi-physics/#commons/p/PC-1130) Lean milestone asks for **one direction**. Inside the closed subsystem window, every admissible charge must have nonnegative form value for each positive shift. Our proof covers the entire charge domain, including both endpoints.
@@ -32,7 +38,7 @@ These are local checks. No Physics Commons verdict is claimed. The [official inp
 
 ## Related work
 
-[Bo Chen (`bochencs`), Physics Commons PC-1130, #792](https://github.com/OpenRSI-Foundation/physics-commons/issues/792) established nonnegativity of the charge form in all sectors up to a mass ratio of $51/5=10.2$. Chen also proved positivity throughout the closed trimer window for charges odd under simultaneous reversal of the centered spectator momenta. The theorem here covers both reflection sectors throughout that window. See the [pinned proof and certificate](https://github.com/bochencs/pc1130-fermion-stability-102/tree/2aca71dfedc6675e29e6e61564689b256924e703) and our [reproduction notes](LITERATURE.md#bo-chens-partial-solution).
+[Bo Chen (`bochencs`), Physics Commons PC-1130, #792](https://github.com/OpenRSI-Foundation/physics-commons/issues/792) established nonnegativity of the charge form in all sectors up to a mass ratio of $51/5=10.2$. Chen also proved nonnegativity throughout the closed trimer window for charges odd under simultaneous reversal of the centered spectator momenta. The theorem here covers both reflection sectors throughout that window. See the [pinned proof and certificate](https://github.com/bochencs/pc1130-fermion-stability-102/tree/2aca71dfedc6675e29e6e61564689b256924e703) and our [reproduction notes](LITERATURE.md#bo-chens-partial-solution).
 
 ## Verification reports
 
@@ -44,7 +50,7 @@ These are local checks. No Physics Commons verdict is claimed. The [official inp
 | Article theorem and independent transcription | [Article](results/lean-article.txt) · [Source equations](results/lean-journal.txt) |
 | Second toolchain and negative controls | [Lean 4.37](results/lean437-model-report.txt) · [Endpoint and invalid proof](results/lean437-controls.txt) · [Exchange sign](results/lean437-journal.txt) |
 
-The [verification guide](VERIFICATION.md) explains how to reproduce these checks and what they establish. The v1.1.0 GitHub package adds the PC-1130 companion. The [v1.0.1 article package](https://github.com/lzh210/fermionic-stability/releases/tag/v1.0.1) and the underlying Lean proof are unchanged.
+The [verification guide](VERIFICATION.md) explains how to reproduce these checks and what they establish. The reports record the original verification runs. The [manuscript checks](VERIFICATION.md#manuscript-revision-in-v111) describe the additional checks for this revision.
 
 ## Start with the statements
 
@@ -66,7 +72,7 @@ Stability.audited_source_model :
 | How are position and momentum related? | [PositionSpec.lean](formal/Stability/PositionSpec.lean) |
 | How are the regular Sobolev tensor products interpreted? | [TensorSpec.lean](formal/Stability/TensorSpec.lean) |
 
-[Section 11 of the paper](output/pdf/cartesian.pdf#page=26) maps the argument to Lean declarations. The [model audit](MODEL_AUDIT.md) compares the sources equation by equation. Neither kernel replay nor an automated comparison can decide which physical model to use.
+[Section 11 of the paper](output/pdf/cartesian.pdf#page=27) maps the argument to Lean declarations. The [model audit](MODEL_AUDIT.md) compares the sources equation by equation. Neither kernel replay nor an automated comparison can decide which physical model to use.
 
 ## Reproduce the result
 
@@ -98,6 +104,6 @@ The integer programs in [cert](cert) recompute the inequalities. The two [genera
 
 ## Article and citation
 
-[LaTeX sources](paper/cartesian.tex) · [Citation metadata](CITATION.cff) · [Building the release](RELEASE.md)
+[LaTeX sources](paper/cartesian.tex) · [Citation metadata](CITATION.cff) · [Building the release](RELEASE.md) · [Download checksums](https://github.com/lzh210/fermionic-stability/releases/download/v1.1.1/SHA256SUMS)
 
 Please cite the article if you use this work. Code and certificate data are distributed under the [Apache License 2.0](LICENSE). The paper and research notes are licensed under [CC BY 4.0](paper/LICENSE). See [NOTICE](NOTICE) for attributions and the paper for the disclosure of AI assistance.

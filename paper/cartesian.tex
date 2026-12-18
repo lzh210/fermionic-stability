@@ -23,76 +23,77 @@
 \newcommand{\as}{\mathrm{as}}
 \newcommand{\tr}{\mathrm{tr}}
 \newcommand{\leanTag}[1]{\textsf{\color{accent}#1}}
-\newcommand{\lean}[1]{\par\smallskip\noindent{\footnotesize\raggedright\leanTag{Lean}\hspace{.8em}\texttt{#1}.\par}}
+\newcommand{\lean}[1]{\par\nobreak\smallskip\nobreak\noindent{\footnotesize\raggedright\leanTag{Lean}\hspace{.8em}\texttt{#1}.\par}}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine when the three-dimensional $2+2$ contact form of Moser and Seiringer is bounded below. For every finite real form coupling, stability holds exactly when the larger mass divided by the smaller one is at most the critical trimer ratio $\alpha_*\simeq13.606965697899$, including equality. In the stable regime the form is closable and its closure determines a self-adjoint Hamiltonian. The proof treats all angular momenta at once. At the critical mass, a single exchange and the disjoint exchange can each exhaust the diagonal bound. We estimate the single exchanges on the range of the disjoint one by retaining a correlation between two momentum evaluations. The resulting strict inequality reduces to two integrals over a rectangle. A finite proof by rational arithmetic controls both integrals. A separate estimate at positive shift gives the uniform charge bound needed for attractive coupling. The accompanying Lean~4 proof starts from the particle energy graphs, including their domains, and verifies the integral estimates and the endpoint conclusions.
+We prove that the three-dimensional $2+2$ contact form of Moser and Seiringer is bounded below if and only if the larger mass divided by the smaller one is at most the critical trimer ratio $\alpha_*\simeq13.606965697899$. The criterion holds for every finite real coupling and includes equality. Throughout the stable interval the form is closable, and its closure defines a self-adjoint Hamiltonian.
+At the critical mass, a single exchange and the disjoint exchange can each saturate the diagonal bound. To control their sum, we estimate the single exchanges on the range of the disjoint exchange, keeping the cross term between two momentum evaluations. This treats all angular momenta simultaneously and reduces the required strict inequality to bounds on two integrals over a rectangle. We prove both bounds by rational arithmetic. A separate estimate at positive shift gives a uniform lower bound on the charge form for use at attractive coupling. The accompanying Lean~4 formalization starts from the particle energy graphs and their domains and verifies the integral bounds and the stability criterion, including the endpoints.
 \end{abstract}
 
 \section{The stability threshold}\label{sec:main}
 
-Let two identical fermions of mass $1/2$ and two of mass $m/2$, with $m>0$, move in $\R^3$. There is a contact interaction of the same strength between each of the four unlike pairs. We use the quadratic form $F_\gamma^\ms$ of Moser and Seiringer \cite[Sec.~2]{MS}, recalled in Section~\ref{sec:model}. Stability means boundedness below on its unit sphere. For a form $F$ on a linear domain this amounts to
+Consider two identical fermions of mass $1/2$ and two of mass $m/2$, with $m>0$, in $\R^3$. Each of the four unlike pairs has the same contact interaction. We use the quadratic form $F_\gamma^\ms$ of Moser and Seiringer \cite[Sec.~2]{MS}, defined in Section~\ref{sec:model}. Stability means that the energy is bounded below on the unit sphere. Equivalently, a quadratic form $F$ on a linear domain is stable if
 \[
  F[\psi]\ge B\norm\psi_2^2\quad\text{for all domain vectors }\psi
 \]
-with some $B\in\R$. The question is whether the four-body problem can be unstable while both three-body subsystems are stable.
+for some $B\in\R$. Can the four-body system be unstable when both three-body subsystems are stable?
 
 For $0<c<1$ define
 \begin{equation}\label{lambda}
  \Lambda(c)=\frac{2}{\pi c^2}
  \left(\frac{c}{\sqrt{1-c^2}}-\arcsin c\right).
 \end{equation}
-Write $a_*$ for the unique root of $\Lambda(a_*)=1$, and $\alpha_*=a_*/(1-a_*)$. The scalar analysis in Section~\ref{sec:scalar} gives
+Write $a_*$ for the unique root of $\Lambda(a_*)=1$, and $\alpha_*=a_*/(1-a_*)$. In Section~\ref{sec:scalar} we prove
 \begin{equation}\label{bracket}
  13.6069656978993<\alpha_*<13.6069656978995 .
 \end{equation}
-All endpoint assertions use the exact equation \eqref{lambda}.
+We use the exact root, including at the endpoints of the stability interval.
 
 \begin{theorem}[Sharp threshold]\label{main}
-Let the couplings be arbitrary finite real numbers and the auxiliary shifts arbitrary positive numbers, independently for the three forms. The following are equivalent.
+Fix $m>0$ and any of the three regular domains in \eqref{regularweights} for the four-body form. Choose a finite real coupling and a positive auxiliary shift independently for the four-body form and each of the two trimers. The following are equivalent.
 \begin{enumerate}[label=\textnormal{(\roman*)}]
 \item The $2+2$ form $F_\gamma^\ms$ is stable.
 \item Both relative $2+1$ forms of \cite{CDFMT} are stable, with mass parameters $m$ and $1/m$ respectively.
 \item $\alpha_*^{-1}\le m\le\alpha_*$.
 \end{enumerate}
-For $m\le 1$ it suffices in \textnormal{(ii)} to test the trimer with the first species repeated. In the stable interval, with $b=m/(1+m)$ and $\gamma_-=\max(0,-\gamma)$,
+If $m\le 1$, condition \textnormal{(ii)} reduces to stability of the trimer with two particles of the first species. In the stable interval, with $b=m/(1+m)$ and $\gamma_-=\max(0,-\gamma)$,
 \begin{equation}\label{sourcebound}
  F_\gamma^\ms[\psi]\ \ge\ -\frac{625\,\gamma_-^2}{\pi^4 b^3}\,\norm\psi_2^2 .
 \end{equation}
-Each stable form is closable. Its closure determines a unique self-adjoint operator by the variational equation, with the same set of lower bounds. These conclusions include both endpoints. Outside the interval there are unit four-body waves of arbitrarily negative energy, even with zero regular part at a prescribed shift.
+Each of the three particle forms is closable whenever it is stable. Its closure determines a unique self-adjoint operator by the variational equation, with the same set of lower bounds. These conclusions include both endpoints. Outside the interval there are unit four-body waves of arbitrarily negative energy, even with zero regular part at any prescribed positive shift. Each unstable trimer likewise has arbitrarily negative energy on its unit sphere.
 \end{theorem}
 
-The bound \eqref{sourcebound} results from a uniform estimate in normalized units. The sharp assertion concerns the mass interval. The theorem treats stability of the first kind for a specified zero-range model. Uniqueness of the operator is relative to the stated form closure. Other choices of boundary conditions and limits of finite-range potentials are separate questions.
+The mass interval is sharp. We obtain the explicit lower bound \eqref{sourcebound} from a uniform estimate in normalized units and make no optimality claim for its coefficient. The theorem concerns stability of the first kind for the specified zero-range form. The closure fixes the Hamiltonian uniquely. Other boundary conditions and limits of finite-range potentials raise separate questions.
 
 \subsection{Background}
 
-Correggi, Dell'Antonio, Finco, Michelangeli and Teta \cite[Thms.~2.2 and 2.3]{CDFMT} obtained the three-body criterion on the two sides of the critical mass, as part of the analysis of $N$ fermions and a different particle. For $N=2$ their threshold function is \eqref{lambda} with $c=1/(m+1)$. We will need the exact one-channel estimate and a positive-shift version that remains effective at equality. In trimer problems the onset of discrete binding and the loss of a lower bound are different questions, see also \cite{BMO}. The predicted instability with three identical fermions and a fourth particle in \cite{CMP} illustrates the sensitivity to statistics.
+Correggi, Dell'Antonio, Finco, Michelangeli and Teta \cite[Thms.~2.2 and 2.3]{CDFMT} studied $N$ fermions and a distinguishable particle. In the trimer case they proved stability for masses strictly above the critical impurity mass and instability strictly below it. For $N=2$ their threshold function is \eqref{lambda} with $c=1/(m+1)$. Our argument uses the sharp one-channel estimate and a positive-shift estimate valid also at equality. The onset of discrete binding in a trimer is a separate question from the loss of a lower bound \cite{BMO}. For three identical fermions and a lighter particle, Castin, Mora and Pricoupenko \cite{CMP} predicted a four-body Efimov effect below the trimer threshold.
 
-For two pairs, Endo and Castin \cite{EC} analyzed the continuous spectrum of the scale-invariant integral equation and investigated the discrete spectrum numerically at scaling exponent zero through angular momentum 12. Their results suggest that the trimer instability is the first one encountered as the masses separate. Michelangeli and Pfeiffer \cite{MP} investigated the two-pair contact condition using self-adjoint extensions. Moser and Seiringer \cite{MS} proved a sufficient condition for stability of the form considered here. They gave an interval of about $[0.58,1.73]$ from numerical evaluation of an upper bound, and identified a limitation near $7.189$ for their method \cite[Eq.~(3.7)]{MS}. They explicitly raised the sharp threshold question. For equal masses see the charge estimate in \cite{equal} and Goto's treatment of general particle numbers \cite{Goto}.
+For two pairs, Endo and Castin \cite{EC} analyzed the continuous spectrum of the scale-invariant integral equation and studied the discrete spectrum numerically at scaling exponent zero for angular momenta up to 12. Their results suggest that the trimer instability occurs first as the mass ratio increases. Michelangeli and Pfeiffer \cite{MP} studied the two-pair contact condition by means of self-adjoint extensions. Moser and Seiringer \cite{MS} proved a sufficient condition for stability of the form considered here. Numerical evaluation of their upper bound gives the approximate interval $[0.58,1.73]$. They also identified a limitation of their method near $7.189$ \cite[Eq.~(3.7)]{MS} and asked whether the trimer threshold is sharp for two pairs. For equal masses see the charge estimate in \cite{equal} and Goto's treatment of general particle numbers \cite{Goto}.
 
-In a partial solution to Physics Commons PC-1130, Bo Chen \cite{Chen} established nonnegativity of the charge form without a symmetry restriction for $5/51\le m\le51/5$ by a rational Schur estimate. Chen also obtained positivity throughout the closed trimer window for charges odd under simultaneous reversal of the two centered spectator momenta at fixed total momentum. Theorem~\ref{main} covers both reflection sectors up to and including the critical ratio. Our proof does not use Chen's bounds.
+In a partial solution to Physics Commons PC-1130, Bo Chen \cite{Chen} established nonnegativity of the charge form without a symmetry restriction for $5/51\le m\le51/5$ by a rational Schur estimate. For charges odd under simultaneous reversal of the two centered spectator momenta at fixed total momentum, Chen proved nonnegativity throughout the closed trimer window. Theorem~\ref{main} covers both reflection sectors up to and including the critical ratio. Our proof does not use Chen's bounds.
 
-\subsection{Mechanism of the proof}\label{sec:strategy}
+\subsection{Outline of the proof}\label{sec:strategy}
 
-Normalize the kinetic coefficients to sum to one. A concavity identity in these coefficients, valid for laboratory charges, reduces the lower bound to $a=a_*$. On a total-momentum fiber, denote the zero-shift diagonal by $D$ and put $\HH_D=L^2(D\,\dd p\,\dd k)$. After discarding nonnegative terms, the homogeneous energy in this metric is bounded below by
+We normalize the kinetic coefficients to sum to one. Concavity of the charge form in these coefficients reduces the proof of the lower bound to $a=a_*$. On a total-momentum fiber, denote the zero-shift diagonal by $D$ and put $\HH_D=L^2(D\,\dd p\,\dd k)$. After discarding nonnegative terms, the homogeneous energy in this metric is bounded below by
 \[
  \norm f_D^2-\ip f{(H+L)f}_D-\ip f{Bf}_D .
 \]
-Here $H$ and $L$ are the adverse parts of exchanges of a single particle of the first and second species. The operator $B$ comes from exchanging both pairs of labels. The individual estimates $H\le\id$ and $B\le\id$ are sharp at the endpoint. Adding such estimates loses the whole lower bound.
+Here $H$ and $L$ describe the negative contributions from exchanging the labels of the first and second species, respectively. The operator $B$ describes the negative contribution from exchanging both pairs of labels. The individual estimates $H\le\id$ and $B\le\id$ are sharp at the endpoint in the sense of operator norms. Estimating the two contributions separately therefore gives no useful bound on their sum.
 
-Instead set $\Ac=H+L$, $h=Bf$ and $W=\ip f{B(\id-B)f}_D$. We prove the following inequality for every $f,z\in\HH_D$,
+Set $\Ac=H+L$, $h=Bf$ and $W=\ip f{B(\id-B)f}_D$. We prove that for every $f,z\in\HH_D$,
 \begin{equation}\label{introestimate}
  \ip{h+z}{\Ac(h+z)}_D-\norm z_D^2
        \ \le\ \frac{11977}{13000}\,W .
 \end{equation}
-The coefficient of $W$ is smaller than $(24/25)^2$. Taking $z=(24/25)(f-h)$ leaves a positive fraction of two separate nonnegative differences. These are the single-exchange deficit of $f-h$ and the double-exchange deficit of $h$.
+The coefficient of $W$ is smaller than $(24/25)^2$. Taking $z=(24/25)(f-h)$ leaves a positive fraction of each of two nonnegative terms, the single-exchange deficit of $f-h$ and the double-exchange deficit of $h$.
 
-Sections~\ref{sec:fiber} and~\ref{sec:single} derive the one-channel estimates. Section~\ref{sec:pair} proves the two-point estimate on $h$ that allows \eqref{introestimate}. Its essential feature is the joint evaluation at momenta associated with the centers $S$ and $-S$ of a pair. The cross term cancels a singularity in the final two-dimensional integral. Sections~\ref{sec:integration} and~\ref{sec:finite} prove the required strict bound, including the finite arithmetic. Section~\ref{sec:shift} recovers a multiple of the unweighted charge norm at positive shift from the two deficits. Section~\ref{sec:finish} treats the trimer and constructs four-body collapse. Section~\ref{sec:operator} proves the assertions about closures and Hamiltonians.
+Sections~\ref{sec:fiber} and~\ref{sec:single} derive the one-channel estimates. Section~\ref{sec:pair} proves the two-point estimate on $h$ that allows \eqref{introestimate}. We evaluate $h$ jointly at momenta corresponding to the pair centers $S$ and $-S$. The cross term cancels the diagonal contributions at one edge of the rectangle. A bound on the rate of cancellation controls the apparent singularity there. Sections~\ref{sec:integration} and~\ref{sec:finite} prove the required strict bound, including the finite arithmetic. Section~\ref{sec:shift} recovers a multiple of the unweighted charge norm at positive shift from the two deficits. Section~\ref{sec:finish} treats the trimer and constructs four-body collapse. Section~\ref{sec:operator} proves the assertions about closures and Hamiltonians.
 
-Section~\ref{sec:verification} describes the computer verification. The small annotations at the ends of arguments name Lean source modules. They may be skipped when reading the mathematical proof.
+Section~\ref{sec:verification} describes the formal verification. The annotations throughout the paper refer to Lean source modules.
 
 \input{cartesian_model}
 \input{cartesian_rows}

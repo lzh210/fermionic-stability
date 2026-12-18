@@ -1,9 +1,9 @@
 \section{A positive shift at the endpoint}\label{sec:shift}
 
-The first term on the right of \eqref{Tlower} after the homogeneous part is of order $\lambda/D$ at large $D$. We recover the uniform order $\sqrt\lambda$ from \eqref{sep}. The proof uses a bounded modification of two homogeneous Schur weights.
+At large $D$, the diagonal increment $\sqrt{D^2+\lambda}-D$ in \eqref{Tlower} is of order $\lambda/D$. To obtain a uniform bound of order $\sqrt\lambda$, we modify the two homogeneous Schur weights and use the deficits in \eqref{sep}.
 
 \subsection{Reciprocal radii}
-In the heavy chart write $X=\kappa |x|/D$, $\kappa=\sqrt{1-a^2}$. In the pair chart put $v=|q|/D$. By Laplace order, in the heavy odd form we can discard $\tau$ and use \eqref{row} at $\tau=0$. In the pair form we can discard $2\omega^2$ in \eqref{Ppair} and apply Schur directly. The resulting two radial laws are induced by probability densities on $\R^3$. For $|n|=1$, $t=|z|$, and $r=a/\kappa$ they are
+In the heavy chart write $X=\kappa |x|/D$, $\kappa=\sqrt{1-a^2}$. In the pair chart put $v=|q|/D$. The Laplace representations in Section~\ref{sec:fiber} show that setting $\tau=0$ in the heavy odd form and $\omega=0$ in the even pair form gives upper bounds. We use \eqref{row} for the former and \eqref{schur} for the latter. The two resulting radial laws come from probability densities on $\R^3$. For $|n|=1$, $t=|z|$ and $r=a/\kappa$, these densities are
 \begin{equation}\label{laws}
  p_a(z)=\frac{r}{\pi^2}\frac{(n\cdot z)^2}
  {t^3((1+t^2)^2-4a^2(n\cdot z)^2)},\qquad
@@ -11,7 +11,7 @@ In the heavy chart write $X=\kappa |x|/D$, $\kappa=\sqrt{1-a^2}$. In the pair ch
 \end{equation}
 For $p_a$ scale $y=|x|z$ and average the integrand of \eqref{row} at $z,-z$. The mass is $\Lambda(a)=1$ by \eqref{singleprice}. For $p_B$ use weight $|q|^{-2}$ and \eqref{twores}. Each density satisfies $p(z/t^2)=t^6p(z)$, so $t$ and $1/t$ have the same law.
 
-For either density write $\mathbb E$ for expectation. With $Q(t)=((t-1)/(t+1))^2$,
+For either probability density write $\mathbb E$ for expectation. With $Q(t)=((t-1)/(t+1))^2$,
 \begin{equation}\label{mom}
  \tfrac3{40}\le\mathbb E Q(t)\le\tfrac7{25}.
 \end{equation}
@@ -20,7 +20,7 @@ For $p_B$ the integral is $4/\pi-1$ since $\int_0^\infty Q(t)/(1+t^2)\dd t=2-\pi
  \frac{4r}{3\pi}\int_0^\infty\frac{t Q(t)}{(1+t^2)^2}\dd t
  \le\mathbb E Q(t)\le\frac{4r}{3\pi}\int_0^\infty\frac{t}{(1+t)^4}\dd t .
 \]
-The integrals are $(\pi-3)/2$ and $1/6$. For the first use the primitive $\arctan t+1/(2(1+t^2))+1/(1+t)$. Now apply the enclosure of $r$.
+The integrals are $(\pi-3)/2$ and $1/6$. For the first integral a primitive is $\arctan t+1/(2(1+t^2))+1/(1+t)$. The enclosure of $r$ in Section~\ref{sec:scalar} gives \eqref{mom}.
 \lean{Kelvin, ShiftIntegrals, HeavyMoment, DoubleMoment, ReciprocalLaw}
 
 \subsection{A signed Schur comparison}
@@ -31,12 +31,12 @@ Let $\phi(y)=(2+y)/(2(1+y))$, and set
  -\dfrac7{50}\dfrac{y-1}{2+y},&y\ge1 .
  \end{cases}
 \]
-Fix $\sigma>0$. In the heavy row take $w(|x|)=\phi(\sigma/(\kappa |x|))$. In the pair row replace $|q|^{-2}$ by $|q|^{-2}\phi(\sigma/|q|)$. For each operator the resulting upper bound on its quadratic form is integration against the multiplier
+Fix $\sigma>0$. In the heavy row take $w(|x|)=\phi(\sigma/(\kappa |x|))$. In the pair row replace $|q|^{-2}$ by $|q|^{-2}\phi(\sigma/|q|)$. The resulting upper bounds for $H$ and $B$ are multiplication forms with respective multipliers
 \[
  D Z\,\mathbb E\left[\frac{\phi(y/(Zt))}{\phi(y/Z)}\right],\qquad
  y=\sigma/D,\quad Z=X\ \text{or}\ v ,
 \]
-respectively. This holds for arbitrary inputs, since these nonnegative multipliers commute with the corresponding parity projections. Define $d(y)=1-\mathbb E[\phi(y/t)/\phi(y)]$. By reciprocal symmetry,
+with $Z=X$ for $H$ and $Z=v$ for $B$. These bounds hold for arbitrary inputs because the nonnegative multipliers commute with the corresponding parity projections. Define $d(y)=1-\mathbb E[\phi(y/t)/\phi(y)]$. By reciprocal symmetry,
 \[
  d(y)=\mathbb E\left[
  \frac{y(1-y)}{2+y}\frac{2Q(t)}{(1+y)^2-(1-y)^2Q(t)}\right]\ge q_0(y).
@@ -46,13 +46,13 @@ Use the upper bound $(1+y)^2$ on the last denominator if $y\le1$ and the lower b
  1-\frac{Z\phi(y)}{\phi(y/Z)}(1-q_0(y))
  \ \ge\ q_0(y)+\tfrac34(1-Z).
 \]
-Indeed $1-Z\phi(y)/\phi(y/Z)=(1-Z)(1-yZ/((1+y)(2Z+y)))\ge4(1-Z)/5$ and $-7/50\le q_0\le1/50$.
+Indeed $1-Z\phi(y)/\phi(y/Z)=(1-Z)(1-yZ/((1+y)(2Z+y)))\ge4(1-Z)/5$ and $-7/50\le q_0\le1/50$. For the first estimate use $(1+y)(2Z+y)-5yZ=(y-Z)^2+(1-Z)(y+Z)+Z\ge0$. For the upper bound on $q_0$ use $y(1-y)\le1/4$ on $[0,1]$.
 
 Let $d_H(g)=\norm g_D^2-H[g]$. By Lemma~\ref{light} and $1-h_a(X)\ge Y^2/2$,
 \[
  L[g]\le\tfrac{23}{1000}\int DY^2|g|^2\le\tfrac{46}{1000}d_H(g).
 \]
-Consequently $d_A(g)\ge\tfrac89 d_H(g)$. Since $d_B(h)\ge0$, we can lower the coefficient of $d_B(h)$ to $8/9$ as well. We do this \emph{before} substituting the signed estimates, obtaining
+Consequently $d_A(g)\ge\tfrac89 d_H(g)$. Since $d_B(h)\ge0$, we may reduce its coefficient to $8/9$ as well. We factor out $8/9$ before applying the signed estimates to obtain
 \begin{equation}\label{priceshift}
  d_A(g)+d_B(h)\ge \frac89\int D\big(m|g|^2+n|h|^2\big),
  \quad m=q_0(y)+\tfrac34(1-X),\quad n=q_0(y)+\tfrac34(1-v).
@@ -71,17 +71,21 @@ The two rows giving $\mathbf Y$ and $\sqrt{2ab}S/D$ have Gram eigenvalues $1\pm 
  \ge \frac{mn}{m+n}|f|^2
  \ge \frac{q_0(q_0+3/10)}{2q_0+3/10}|f|^2 .
 \]
-The first step follows by adding the nonnegative square $|mg-nh|^2/(m+n)$ to the middle expression. The second uses $(m-q_0)(n-q_0)\ge0$ and the fact that $q_0-q_0^2/(m+n)$ increases with $m+n>0$. Either individual multiplier may be negative.
+The difference in the first inequality is the nonnegative square $|mg-nh|^2/(m+n)$. The second uses $(m-q_0)(n-q_0)\ge0$ and the fact that $q_0-q_0^2/(m+n)$ increases with $m+n>0$. Either individual multiplier may be negative.
 
-Choose $\sigma=10\sqrt\lambda$ in \eqref{priceshift}. By \eqref{Tlower} and \eqref{sep} the remaining scalar assertion is
+Choose $\sigma=10\sqrt\lambda$ in \eqref{priceshift}. By \eqref{Tlower} and \eqref{sep}, it suffices to prove
 \begin{equation}\label{scalarshift}
  \sqrt{1+(y/10)^2}-1+\frac8{225}
  \frac{q_0(y)(q_0(y)+3/10)}{2q_0(y)+3/10}\ \ge\ \frac{y}{500}.
 \end{equation}
-For $0<y\le1$ the square-root difference is at least $y^2/210$ and the quotient at least $9q_0/10$. After dividing by $y/10$ it suffices that
+Rationalizing the square-root difference gives $(y/10)^2/(\sqrt{1+(y/10)^2}+1)$. For $0<y\le1$ this difference is at least $y^2/210$ and the quotient at least $9q_0/10$. After dividing by $y/10$ it suffices that
 \[
  \frac y{21}+\frac{3(1-y)}{125(1+y/2)(1+y)^2}\ge\frac1{50}.
 \]
-Clear the positive denominator to get $250y^4+895y^3+830y^2-277y+42\ge0$. The last three terms give a positive quadratic since $277^2<4\cdot830\cdot42$. For $y\ge1$ the square-root difference is at least $y/210$ and the negative of the quotient is $7(y-1)(8y+37)/(50(y+2)(y+44))\le y/20$. Indeed the last inequality reduces to $5y^3+118y^2+34y+518\ge0$. This proves \eqref{scalarshift}. Multiplication by $D|f|^2$ and integration yield $\sqrt\lambda\norm f_2^2/50$. Finally $\lambda\ge\mu$ on every fiber, proving \eqref{shift}.
+Clearing the positive denominator gives $250y^4+895y^3+830y^2-277y+42\ge0$. The last three terms give a positive quadratic since $277^2<4\cdot830\cdot42$. For $y\ge1$ the square-root difference divided by $y$ is increasing, so the difference is at least $y/210$ and the negative of the quotient is $7(y-1)(8y+37)/(50(y+2)(y+44))\le y/20$. Indeed the last inequality reduces to $5y^3+118y^2+34y+518\ge0$. This proves \eqref{scalarshift}. The multipliers in \eqref{priceshift} are bounded multiples of $D$, so the signed estimates are integrable even when $g,h$ are only in $\HH_D$. For $f$ with finite shifted diagonal, multiplication of \eqref{scalarshift} by $D|f|^2$ and integration give
+\[
+  \T^{\rm fib}_{a_*,\lambda}[f]\ge\frac{\sqrt\lambda}{50}\norm f_2^2 .
+\]
+Integrate \eqref{fiberidentity} using $\lambda\ge\mu$ and $\int\norm{f_K}_2^2\dd K=\norm\xi_2^2$ to obtain \eqref{shift}.
 \lean{InternalGeometry, Shift, InternalShift, Separation, Sharp}
 

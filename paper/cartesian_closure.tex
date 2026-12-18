@@ -1,6 +1,6 @@
 \section{Closability and the associated Hamiltonian}\label{sec:operator}
 
-A lower bound on a dense form alone does not imply closability. At the critical masses we have control of the charge $L^2$ norm but do not require control of the initial $H^{1/2}$ norm by the charge energy. We give the closure argument in some detail.
+A densely defined semibounded form need not be closable. At the critical masses our argument uses control of the charge in $L^2$ and requires no coercive estimate in the initial $H^{1/2}$ norm.
 
 \subsection{Charges}
 
@@ -8,28 +8,28 @@ A lower bound on a dense form alone does not imply closability. At the critical 
 At every stable mass and positive shift, the normalized four-body charge form on $\gD$ is closable in $L^2(\R^9)$. The analogous assertion holds for the trimer charge form on Fourier $H^{1/2}(\R^3)$ at its stable masses.
 \end{lemma}
 \begin{proof}
-Fix $a,\mu$ and abbreviate $\T_{a,\mu}$ by $\T$. It defines a positive squared norm by \eqref{shift} and the endpoint interpolation. Polarize with the first slot conjugate-linear. If a test charge $v$ is supported where $1+P^2+p^2+k^2<R^2$, the functional $u\mapsto\T(v,u)$ on initial charges is continuous for the unweighted $L^2$ norm of $u$. Indeed, the diagonal multiplier is bounded on the support of $v$. For $ij=21,12,22$ we have
+Fix $a,\mu$ and abbreviate $\T_{a,\mu}$ by $\T$. It defines a positive squared norm by \eqref{shift} and the endpoint interpolation. Polarize with the first slot conjugate-linear. If a test charge $v$ is supported in the region $1+P^2+p^2+k^2<R^2$, the functional $u\mapsto\T(v,u)$ on initial charges is continuous for the unweighted $L^2$ norm of $u$. Indeed, the diagonal multiplier is bounded on the support of $v$. For $ij=21,12,22$ we have
 \[
  \left|\int\frac{\overline{v_{11}}u_{ij}}{L_\mu}\dd\mathbf p\right|
  \le\left(\int\frac{|v_{11}|^2}{L_\mu^2}\dd\mathbf p\right)^{1/2}
       \left(\int_{\{v_{11}\ne0\}}|u_{ij}|^2\dd\mathbf p\right)^{1/2}.
 \]
-The first factor is bounded by \eqref{twores}. For $ij=21,22$ the free pair variable $p_2$ in the second integral lies in the ball of radius $R$. For $ij=12$ take $k_2$ instead. Integrating first in that variable bounds the square of the second factor by $|B_R|\norm u_2^2$. Here polarization gives the displayed ordering of the mixed factors because each exchange is a measure-preserving involution.
+The first factor is bounded by \eqref{twores}. For $ij=21,22$ use $(p_i+k_j,p_{3-i},k_{3-j},p_2)$ as coordinates. The change preserves volume, $u_{ij}$ is independent of the last variable, and $v_{11}\ne0$ implies $|p_2|<R$. For $ij=12$ take $k_2$ as the last variable instead. Integrating first in that variable bounds the square of the second factor by $|B_R|\norm u_2^2$. Here polarization gives the displayed ordering of the mixed factors because each exchange is a measure-preserving involution.
 
-These tests are dense in the charge norm. In fact $u-\mathbf1_{\{1+P^2+p^2+k^2<R^2\}}u$ has diagonal cost tending to zero and the absolute estimate \eqref{abs} and its second-species version make the three exchange terms tend to zero as well. Suppose now that $u_n$ is Cauchy in the charge norm and $u_n\to0$ in $L^2$. The element it defines in the abstract charge completion is orthogonal to all the bounded-support tests by the preceding continuity. It is therefore zero, proving $\T[u_n]\to0$.
+The test charges are dense in the charge norm. Indeed, $u-\mathbf1_{\{1+P^2+p^2+k^2<R^2\}}u$ has diagonal cost tending to zero and the absolute estimate \eqref{abs} and its second-species version make the three exchange terms tend to zero as well. Suppose now that $u_n$ is Cauchy in the charge norm and $u_n\to0$ in $L^2$. The element it defines in the abstract charge completion is orthogonal to all the bounded-support tests by the preceding continuity. It is therefore zero, proving $\T[u_n]\to0$.
 
-For the trimer replace \eqref{shift} by \eqref{trishift}. The diagonal is again bounded on the support of a test, and the single off-diagonal integral has $v(p)$ and $u(t)$ in the two slots. The restriction $|p|<R$ bounds the second squared factor by $|B_R|\norm u_2^2$ and the first follows by translating the denominator in $t$ and using \eqref{twores}. The truncations converge by the absolute exchange estimate in Section~\ref{sec:finish}. The same argument in the completion proves the trimer assertion.
+For the trimer replace \eqref{shift} by \eqref{trishift}. The diagonal is again bounded on the support of a test, and the single off-diagonal integral has $v(p)$ and $u(t)$ in the two slots. The restriction $|p|<R$ bounds the second squared factor by $|B_R|\norm u_2^2$ and the first follows by translating the denominator in $t$ and using \eqref{twores}. The truncations converge by the absolute exchange estimate in Section~\ref{sec:finish}. Orthogonality to the test charges in the completion proves closability as before.
 \end{proof}
 \lean{ChargeCutoff, CompactTests, ChargeDual, ChargeClosable, TrioChargeClosed}
 
 \subsection{Particle waves}
 
-Consider either particle form in normalized units. Let $\beta$ denote $\nu$ or the normalized trimer coupling $\eta$, and write $F$ for that particle form. Take
+Consider a stable trimer or a stable four-body form in normalized units. For the latter use the regular domain with weight $W_1$ throughout this argument. Let $\beta$ denote $\nu$ or the normalized trimer coupling $\eta$, and write $F$ for that particle form. Take
 \[
  s=\big(100(1+|\beta|)\big)^2,\qquad
  q[\psi]=F[\psi]+s\norm\psi_2^2 .
 \]
-By shift independence use the decomposition at shift $s$. With $K_s$ the shifted free energy, $T_s$ the normalized charge energy and $c_4=8\pi^2$, $c_3=4\pi^2$, we have
+Shift independence allows us to decompose the wave at shift $s$. With $K_s$ the shifted free energy, $T_s$ the normalized charge energy and $c_4=8\pi^2$, $c_3=4\pi^2$, we have
 \begin{equation}\label{coercive}
  q[\psi]=\int K_s|\varphi|^2+c_j\big(T_s[u]+\beta\norm u_2^2\big),
  \qquad j=4\ \text{or}\ 3 .
@@ -37,21 +37,21 @@ By shift independence use the decomposition at shift $s$. With $K_s$ the shifted
 In both cases $T_s[u]\ge 2(1+|\beta|)\norm u_2^2$. In particular the expression in parentheses dominates $\frac12 T_s[u]+\norm u_2^2$. Also $q[\psi]\ge\norm\psi_2^2$ by the particle lower bounds \eqref{normbound} and \eqref{tribound}.
 
 \begin{proposition}\label{particleclose}
-Each normalized particle form at a stable mass is closable on the stated Hilbert space.
+The normalized trimer form and the normalized four-body form with regular weight $W_1$ are each closable at their respective stable masses.
 \end{proposition}
 \begin{proof}
-Suppose $\psi_n\to0$ in $L^2$ and $q[\psi_n-\psi_j]\to0$ as $n,j\to\infty$. By uniqueness and linearity of the decomposition, \eqref{coercive} applies to the componentwise differences. The regular parts converge in Fourier $H^1$ to $\varphi$. The charges are Cauchy in $T_s$ and converge in $L^2$ to $u$. The potential map is bounded on bare $L^2$ by \eqref{Gbound} or its trimer counterpart. Consequently $\varphi+G_s u=0$. Uniqueness for bare charges in Lemma~\ref{well} and the corresponding trimer observation force $\varphi=u=0$. By Lemma~\ref{chargeclosable}, $T_s[u_n]\to0$. Formula \eqref{coercive} gives $q[\psi_n]\to0$.
+Suppose $\psi_n\to0$ in $L^2$ and $q[\psi_n-\psi_j]\to0$ as $n,j\to\infty$. By uniqueness and linearity of the decomposition, \eqref{coercive} applies to the componentwise differences. Since the shifted kinetic symbol $K_s$ is comparable to the Fourier $H^1$ weight at fixed mass and shift, the regular parts converge in Fourier $H^1$ to some $\varphi$. The charges are Cauchy in $T_s$ and converge in $L^2$ to $u$. The singular map is bounded on $L^2$ by \eqref{Gbound} or its trimer counterpart. Consequently $\varphi+G_s u=0$. Uniqueness for $L^2$ charges in Lemma~\ref{well} and the corresponding trimer observation force $\varphi=u=0$. By Lemma~\ref{chargeclosable}, $T_s[u_n]\to0$. Formula \eqref{coercive} gives $q[\psi_n]\to0$.
 \end{proof}
 \lean{ParticleClosable, TrioUnique, TrioClosable}
 
 \subsection{Completion and representation}
 
-Let $\HH$ be the physical antisymmetric subspace, $\mathcal V$ the completion of the initial domain in the norm $q^{1/2}$, and $J:\mathcal V\to\HH$ the extension of inclusion. This map is bounded. Proposition~\ref{particleclose} is exactly injectivity of $J$. Its range is dense since regular waves are dense. The closed form is
+Let $\HH$ be the physical antisymmetric subspace, $\mathcal V$ the completion of the initial domain in the norm $q^{1/2}$, and $J:\mathcal V\to\HH$ the extension of inclusion. The estimate $q[\psi]\ge\norm\psi_2^2$ makes $J$ bounded, and Proposition~\ref{particleclose} gives injectivity. Its range is dense since regular waves are dense. The closed form is
 \begin{equation}\label{closure}
  \gD(\overline F)=\operatorname{ran}J,\qquad
  \overline F[Jv]=\norm v_{\mathcal V}^2-s\norm{Jv}_2^2.
 \end{equation}
-Indeed the shifted norm is complete by construction and the initial domain is dense for that norm. Equivalently, $(x,e)$ belongs to the real energy graph of the closure if and only if there are initial waves $x_n$ with
+The shifted norm is complete by construction, and the initial domain is dense in that norm. Equivalently, $(x,e)$ belongs to the real energy graph of the closure if and only if there are initial waves $x_n$ with
 \begin{equation}\label{closureseq}
  x_n\longrightarrow x\ \text{in }L^2,\qquad
  F[x_n-x_j]\longrightarrow0,\qquad F[x_n]\longrightarrow e .
@@ -59,11 +59,11 @@ Indeed the shifted norm is complete by construction and the initial domain is de
 The first two conditions imply that $x_n$ is $q$-Cauchy. Its energy limit therefore exists. Conversely approximate the unique preimage of $x$ in $\mathcal V$. This also proves that closing the resulting graph again leaves it unchanged.
 \lean{FormEmbedding, FormLimit, ClosedEnergy, TrioClosedEnergy, ModelCauchy, ModelLimit, ModelComplete}
 
-For clarity we construct the associated operator. Put $R=JJ^*$. It is positive and bounded self-adjoint. Its kernel is trivial by density of $\operatorname{ran}J$, whence its range is dense. Define
+To construct the associated operator, set $R=JJ^*$. It is positive and bounded self-adjoint. Its kernel is trivial by density of $\operatorname{ran}J$, whence its range is dense. Define
 \[
  A=R^{-1}-s\id,\qquad \gD(A)=\operatorname{ran}R .
 \]
-The inverse is self-adjoint on that domain. Indeed a pair $(x,y)$ belongs to the graph of its adjoint precisely when $\ip y{Rz}=\ip xz$ for every $z\in\HH$, or $Ry=x$. This is the graph of the inverse itself. For any $x=Jv$,
+The inverse is self-adjoint on that domain. Indeed a pair $(x,y)$ belongs to the graph of its adjoint precisely when $\ip y{Rz}=\ip xz$ for every $z\in\HH$, or $Ry=x$. This is the graph of the inverse itself. For $x=Jv$ and $y\in\HH$,
 \begin{align*}
  Ax=y
  &\quad\Longleftrightarrow\quad v=J^*(y+sx)\\
@@ -71,7 +71,7 @@ The inverse is self-adjoint on that domain. Indeed a pair $(x,y)$ belongs to the
  \ip vw_{\mathcal V}-s\ip x{Jw}=\ip y{Jw}
                       \quad(w\in\mathcal V).
 \end{align*}
-The first line includes the requirement $x\in\gD(A)$. The second is the polarized equation $\overline F(x,z)=\ip yz$ for all $z\in\gD(\overline F)$. This determines the operator uniquely. In a definition using just the real energies one can equivalently require
+The first line includes the requirement $x\in\gD(A)$. The second is the polarized equation $\overline F(x,z)=\ip yz$ for all $z\in\gD(\overline F)$. The requirement $y\in\HH$ and density of the form domain in $\HH$ determine $y$ uniquely. The equation thus fixes both the operator domain and its action. In terms of the real energies alone, the equivalent condition is
 \[
  \overline F[x+z]=\overline F[x]+\overline F[z]+2\re\ip yz
                    \quad(z\in\gD(\overline F)),
@@ -79,6 +79,6 @@ The first line includes the requirement $x\in\gD(A)$. The second is the polarize
 since testing $\ii z$ recovers the imaginary part. Finally $\operatorname{ran}J^*$ is dense in $\mathcal V$ by injectivity of $J$. Thus $\gD(A)=J\operatorname{ran}J^*$ is a form core. All lower bounds on the initial domain, the completed form and the operator agree.
 \lean{FormResolvent, FormOperator, FormVariational, HamiltonianSharp, TrioOperator, ModelOperator}
 
-For the four-body form in the units of \cite{MS}, \eqref{scaling} replaces the operator by $A/b$. The shift in the squared form norm is then $s/b$. Lemma~\ref{core} proves closability and equality of the completed forms for all three choices of regular weight. Their equality across shifts follows via $W_1$. In the trimer problem the normalized particle energy already equals the relative energy in \cite{CDFMT}. Outside the stable mass range any form extending the initial one retains the negative unit trials. This completes the proof of Theorem~\ref{main}.
+For the four-body form in the units of \cite{MS}, \eqref{scaling} replaces the operator by $A/b$. The shift in the squared form norm is then $s/b$. Lemma~\ref{core} proves closability and equality of the completed forms for all three choices of regular weight. Shift independence for $W_1$ therefore gives the same closure at every positive shift. In the trimer problem the normalized particle energy already equals the relative energy in \cite{CDFMT}. Outside the stable mass range any form extending the initial one retains the negative unit trials. This completes the proof of Theorem~\ref{main}.
 \lean{Units, PhysicalClosure, ModelClosure, TensorAudit}
 
