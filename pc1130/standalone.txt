@@ -1,0 +1,56 @@
+PC-1130  |  Single-file comparison  |  2026-12-18 UTC  |  Linux x86-64
+Local result  PASS
+Reproduction  pc1130/README.md, Lean 4.35.0 and the single-file proof
+Authority     Local comparison of exports. No Physics Commons verdict.
+
+Provenance
+  Project base       c3cb96f1ce8ff22333fd31ce9f7b224481feb24d (v1.0.1)
+  Dataset revision   dae5be249ad02623ba54ac2201d97532e498ae38
+  Lean 4.35.0        eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+  Mathlib            56a005855ea17e0b0958f73ec801ae140b0a1679
+  Exporter           bundled leanexport, format 3.1.0
+  Comparator         bundled lake comparator, Lean default kernel
+
+SHA-256 of local files (inputs and exports are not distributed)
+4229da59f931f954e1d5a37b3cbd7eab5cbbbc62fa3f06df592639f81769d909  Challenge.lean
+21583f35d0c86178ddbbb7d522e8763228d0998e155d1d393f12283032a4f0ba  Solution.lean
+472a1535ee32a6d9ce1175d4828b5738eec8e0e9eadbd550e936bc0dbbee4370  Challenge.ndjson
+65e5b2843606dc30aa56e1c6c438f51f8375a177007089d8e36f0592f2d51ed9  Solution.ndjson
+
+Build
+  Pinned supplied file, 2,507 bytes. Reassembled proof, 1,012,974 bytes.
+  Definition block and target signature match the supplied bytes.
+  The closure of Stability.MSSharp contributes 206 project modules.
+  The private flat solution imports only Mathlib, without a challenge
+  import or any compiled Stability module. Compiled as one unit.
+  lean -j8 -o Solution.olean Solution.lean
+  Exit 0 after 32 min 19 s. 28 deprecation warnings, 2 unused tactic
+  warnings and 4 suggestions. No elaboration errors.
+  The input module was compiled separately with its placeholder warning.
+
+Lean axiom queries
+'stability_of_fermi_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.source_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.mass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.reassociate_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.exchange_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Comparator
+  Bundled leanexport ran separately on the two compiled modules.
+  Negative control, same original challenge export on both sides
+    Rejected with a nonzero exit and Illegal axiom detected: 'sorryAx'
+  Positive comparison, original challenge versus single-file proof
+    lake comparator --config=comparator.json --challenge-from-export=Challenge.ndjson --solution-from-export=Solution.ndjson
+    Running Lean default kernel on solution
+    Lean default kernel accepts the solution
+    Your solution is okay!
+    Exit 0. Statement comparison, allowed-axiom check and kernel replay passed.
+
+Scope
+  This proves the requested direction using the charge theorem.
+  The position-space equivalence is checked separately in journal.txt.
+  These checks did not exercise the official wrapper, sandbox, time
+  limits or submission service. Working files remain private.

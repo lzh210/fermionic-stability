@@ -1,0 +1,92 @@
+namespace PC1130Proof
+noncomputable section
+open PC001130 Stability Real Set MeasureTheory
+set_option maxHeartbeats 900000
+
+def exchangeDensity (m μ : ℝ) (ξ : PC001130.Charge) (z : ParticleMomenta) : ℝ :=
+-- @local-integrand@
+
+
+lemma source_score {m : ℝ} (hm : 0 < m) :
+    threeBodyMassParameter m = trimerLambda (1/(m+1)) := by
+  have hd : 1 - (1/(m+1))^2 = m*(m+2)/(m+1)^2 := by
+    field_simp
+    ring
+  have he : 1/(m+1)/√(1 - (1/(m+1))^2) = 1/√(m*(m+2)) := by
+    rw [hd,Real.sqrt_div (by positivity),Real.sqrt_sq (by positivity)]
+    field_simp
+  rw [threeBodyMassParameter,trimerLambda,he]
+  congr 1
+  field_simp
+
+/-- Compare the exact trimer function, without decimal cutoffs. -/
+theorem mass_test {m α : ℝ} (hm : 0 < m) (hα : CriticalRatio α) :
+    threeBodyMassParameter m ≤ 1 ↔ 1/m ≤ α := by
+  obtain ⟨r,⟨hr,he⟩,_⟩ := root_exists_unique
+  let a := 1 / (m+1)
+  have ha : 0 < a := by unfold a; positivity
+  have hb : a < 1 := (div_lt_one (by positivity)).mpr (by linarith)
+  have ht : 0 < tangent a := by
+    have : 0 < 1 - a^2 := by nlinarith
+    unfold tangent; positivity
+  have hratio : ratio (tangent a) = 1/m := by
+    rw [ratio_tangent ha hb]
+    rw [div_eq_div_iff (sub_pos.mpr hb).ne' hm.ne']
+    unfold a
+    field_simp
+    ring
+  rw [source_score hm, lambda_closed ha hb, (critical_ratio_characterization hr he α).mp hα]
+  calc
+    row (tangent a) ≤ 1 ↔ row (tangent a) ≤ row r := by rw [he]
+    _ ↔ tangent a ≤ r := row_strict.le_iff_le ht hr
+    _ ↔ ratio (tangent a) ≤ ratio r := (ratio_strict.le_iff_le ht hr).symm
+    _ ↔ 1/m ≤ ratio r := by rw [hratio]
+
+theorem window_iff {m α : ℝ} (hm : 0 < m) (hα : CriticalRatio α) :
+    InSubsystemStabilityWindow m ↔ m ∈ Icc (1/α) α := by
+  rw [InSubsystemStabilityWindow, and_iff_right hm, mass_test hm hα,
+    mass_test (by positivity : 0 < 1/m) hα, one_div_one_div, mem_Icc,
+    div_le_iff₀ hm, div_le_iff₀ hα.1, mul_comm α m]
+
+/-- The particle tuples differ by a measure-preserving reassociation. -/
+def reassociate : Lab ≃ᵐ ParticleMomenta := MeasurableEquiv.prodAssoc
+
+lemma reassociate_preserves : MeasurePreserving reassociate volume volume :=
+  measurePreserving_prodAssoc (volume : Measure PC001130.Momentum) (volume : Measure PC001130.Momentum)
+    (volume : Measure (PC001130.Momentum × PC001130.Momentum))
+
+lemma exchange_eq (Q : MSPoint) (ξ : PC001130.Charge) (x : Lab) :
+    exchangeDensity Q.m Q.μ ξ (reassociate x) =
+      msB Q * labCross (msLab Q) ξ x := by
+  change _ / (msH Q x + Q.μ) = _
+  rw [labCross, ms_lab_energy, ← mul_assoc, one_div, mul_inv, ← mul_assoc,
+    mul_inv_cancel₀ (ms_B_pos Q).ne', one_mul, div_eq_mul_inv, mul_comm]
+  rfl
+
+/-- The normalization factor is strictly positive. -/
+theorem form_eq (Q : MSPoint) (ξ : PC001130.Charge) :
+    chargeForm Q.m Q.μ ξ = 2*π^2*msB Q * labT (msLab Q) ξ := by
+  have hd : labDiag (msLab Q) ξ = fun q => √(msB Q)*(‖ξ q‖^2*msD Q q) := by
+    funext q
+    rw [labDiag, ms_lab_diag]
+    ring
+  have hx : exchangeTerm Q.m Q.μ ξ = msB Q * ∫ x, labCross (msLab Q) ξ x := by
+    change (∫ z : ParticleMomenta, exchangeDensity Q.m Q.μ ξ z) = _
+    rw [← reassociate_preserves.integral_comp', ← integral_const_mul]
+    exact integral_congr_ae (Filter.Eventually.of_forall (exchange_eq Q ξ))
+  rw [chargeForm, hx, labT, hd, integral_const_mul]
+  change 2*π^2*msB Q*√(msB Q)*(∫ q, ‖ξ q‖^2*msD Q q) + _ = _
+  field_simp
+
+
+/-- The public description allows a.e. strongly measurable charges. The released
+proof works with measurable representatives. Both directions hold. -/
+theorem domain_iff (ξ : PC001130.Charge) :
+    InChargeDomain ξ ↔ ∃ u : LabCharge, Initial u ∧ ξ =ᵐ[volume] u := by
+  constructor
+  · rintro ⟨ha, hi⟩
+    refine ⟨ha.mk ξ, ⟨ha.stronglyMeasurable_mk.measurable, ?_⟩, ha.ae_eq_mk⟩
+    exact hi.congr (ha.ae_eq_mk.mono fun _ h => by simp only [h, initialWeight])
+  · rintro ⟨u, hu, he⟩
+    refine ⟨hu.measurable.aestronglyMeasurable.congr he.symm, ?_⟩
+    exact hu.finite.congr (he.symm.mono fun _ h => by simp only [h, initialWeight])

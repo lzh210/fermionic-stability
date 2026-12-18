@@ -10,6 +10,10 @@ A second standalone statement, [JournalProblem.lean](formal/JournalProblem.lean)
 
 The [physical model audit](MODEL_AUDIT.md) describes the remaining human judgment in identifying the source equations. The [short verification guide](VERIFY-MODEL.md) gives the direct commands without Make.
 
+## PC-1130 companion in v1.1.0
+
+The [proof correspondence and reproduction guide](pc1130/README.md) and the local [4.24](pc1130/journal.txt) and [4.35](pc1130/standalone.txt) records cover a separate comparison with an authorized problem input. The hosted run below covers the underlying model proof. Public CI does not have the gated file and does not check the private assembly.
+
 ## Hosted verification for v1.0.0
 
 Version 1.0.1 updates the byline and publication metadata. All Lean files, mathematical results and verification reports are unchanged from v1.0.0.

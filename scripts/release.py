@@ -20,7 +20,12 @@ DOCS = (
     "README.md", "LITERATURE.md", "VERIFICATION.md", "RELEASE.md",
     "Makefile", ".gitignore", ".gitattributes", ".github/workflows/verify.yml", "requirements.txt",
 )
+# Only original proof templates, local tooling, documentation and safe reports.
+# Complete PC inputs, assembled Lean modules and exports stay outside the repo.
 EXTRAS = (
+    "pc1130/README.md", "pc1130/Bridge.lean.in", "pc1130/Journal.lean.inc",
+    "pc1130/Standalone.lean.inc", "pc1130/Compare.lean", "pc1130/prepare.py",
+    "pc1130/journal.txt", "pc1130/standalone.txt",
     "CITATION.cff", "output/pdf/cartesian.pdf",
     "scripts/publication.py", "scripts/release.py",
     "tests/test_cartesian.py", "tests/test_rectangle.py",
@@ -39,7 +44,21 @@ PINNED = {
 }
 
 
+# Companion reports cover only this version of the assembly and proof code.
+PC_PINNED = {
+    "pc1130/Bridge.lean.in": "ae780190e4b036e67ef89570b8d22f98863d50a41e9cc6e6177dba81fb5197f4",
+    "pc1130/Journal.lean.inc": "14ed71f00beab8b6fd437fa3a0f1cf7e0f65fceafb2190fc6ae415432ca94fd9",
+    "pc1130/Standalone.lean.inc": "720eb7d28401c47bbf9ef7a6aa388f2576193f15942af2beb6de3f0c78cd8c36",
+    "pc1130/Compare.lean": "3276aee1d0ea063da3ebe4c312b8fc0bfd8176943bdd3cfd7bd4e522639c4af2",
+    "pc1130/prepare.py": "eb39fe266fd0379eb0c0f37474befe77a1c293a41eb1dede37c404857aa19532",
+    "scripts/lean437.patch": "556f526ce6c02546a8ca6377bea3274cb93b3f34ad037f7019625118ce686006",
+    "scripts/lean437-model.patch": "a07934b36428af5b651bd4f5e5cbcf36dfcb91d1779dd9aff3366667e9a976fe",
+}
+
+
 def verify_sources(files):
+    for name, digest in PC_PINNED.items():
+        require(p.checksum(files[name]) == digest, f"repeat the PC-1130 checks for {name}")
     for name, digest in PINNED.items():
         require(p.checksum(files[name]) == digest, f"review {name} and repeat verification")
     lines = files["results/lean-model-sources.txt"].decode().splitlines()

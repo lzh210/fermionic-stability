@@ -1,0 +1,63 @@
+PC-1130  |  Journal comparison  |  2026-12-18 UTC  |  Linux x86-64
+Local result  PASS
+Reproduction  pc1130/README.md, Lean 4.24.0 and the journal theorem
+Authority     Local checks only. No Physics Commons verdict.
+
+Provenance
+  Project base       c3cb96f1ce8ff22333fd31ce9f7b224481feb24d (v1.0.1)
+  Dataset revision   dae5be249ad02623ba54ac2201d97532e498ae38
+  Lean 4.24.0        797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+  Mathlib            f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+  lean4checker       da26eb05e9959402afcb9bd6dfe5dc4f700f70d6
+  lean4export        f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd
+  Nanoda             nanoda_bin from the Lean 4.37.0 Linux distribution
+
+SHA-256 of local files (inputs and exports are not distributed)
+4229da59f931f954e1d5a37b3cbd7eab5cbbbc62fa3f06df592639f81769d909  Challenge.lean
+8bd266ee2456e03c699bfb99d5b869d5d68b4870453af886f9ee9ff72ff7f068  Solution.lean
+8e8cbcf4ad9c46db77395d1ae45ab1a1dcb132a676b856db62e25f17214837da  Solution.ndjson
+
+Build and comparison
+  Reused compiled Stability modules with full Mathlib after checking all
+  309 entries of results/lean-model-sources.txt against the release.
+  Compiled Challenge separately. Its expected placeholder warning is
+  confined to that input. Recompiled JournalProblem, JournalAudit and
+  the privately assembled Solution.lean (10,538 bytes).
+  The supplied definition block and target signature were kept verbatim.
+  Solution imports JournalAudit and Mathlib. It does not import Challenge.
+  lean --run pc1130/Compare.lean
+  Alpha comparison passed for 14 definitions, 3 auxiliary proofs and 1 target type.
+  Counts include three generated match definitions. Binder names and
+  annotations are ignored by Lean.Expr.eqv. The target proof is excluded
+  from equality comparison. The checker rejected a control with an
+  altered numeric literal in the target type.
+  lean4checker --verbose Solution
+  replaying Solution
+  Exit 0. This is module replay against imports.
+
+Lean axiom queries
+'stability_of_fermi_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.source_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.mass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.reassociate_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.exchange_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.form_eq_msT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.terms_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.all_charges_iff_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.all_charges_iff_journal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC1130Proof.all_charges_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent export checks
+  lean4export was given the three axioms and all 13 theorem roots above.
+  A separate census found all 13 theorems and 60,091 distinct declarations.
+  46,353 theorems, 10,658 definitions, 1,070 constructors, 978 recursors,
+  976 inductive types, 49 opaque, 4 quotient and 3 axiom declarations.
+  The axiom set was exactly propext, Classical.choice and Quot.sound.
+  nanoda_bin nanoda.json
+  Checked 60091 declarations with no errors
+  Exit 0, empty stderr. Hard rejection of unpermitted axioms was enabled.
+  The first run type-checked but lacked an output file for pretty printing.
+  The recorded final run used a private output file on the same export.

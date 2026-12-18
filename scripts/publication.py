@@ -23,6 +23,8 @@ from clean_verify import CLOSURE_FILE, INPUTS, ROOT, collect, require
 from model_verify import EXTRA_INPUTS, SOURCE
 
 PAPER = ROOT / "paper"
+# The PC-1130 companion has its own software release. The paper still cites v1.0.1.
+REPOSITORY_VERSION = "1.1.0"
 AUXILIARY = (
     "PhysicalAudit.lean", "PhysicalClosureAudit.lean", "PositionAudit.lean", "TensorAudit.lean",
     "ModelDependencies.lean", "ExportRoots.lean", "DependencyAudit.lean", "Replay.lean",
@@ -242,7 +244,7 @@ def cite(fields):
             'type: software\n'
             f'title: {json.dumps("Lean 4 proof of " + fields["PaperTitle"].lower())}\n'
             f'authors:\n{authors}license: Apache-2.0\n')
-    text += f'version: {json.dumps(fields["SoftwareVersion"])}\n'
+    text += f'version: {json.dumps(REPOSITORY_VERSION)}\n'
     if fields["RepositoryURL"]:
         text += f'repository-code: {json.dumps(fields["RepositoryURL"])}\n'
     text += ('preferred-citation:\n'
